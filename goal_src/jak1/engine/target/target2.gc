@@ -6,6 +6,9 @@
 (require "engine/target/target.gc")
 (declare-type first-person-hud process)
 
+;; og:preserve-this - Deckbuilder mod: forward-declare input gate
+(define-extern deck-should-block-input? (function symbol))
+
 ;; DECOMP BEGINS
 
 (defstate target-load-wait (target)
@@ -591,7 +594,9 @@
   :trans
     (behavior ()
       ;; og:preserve-this - High FPS Fix
-      (when (and (recently-pressed? x)
+      ;; og:preserve-this - Deckbuilder mod: gate pole-cycle jump
+      (when (and (not (deck-should-block-input?))
+                 (recently-pressed? x)
                  (not (logtest? (-> self state-flags) (state-flags prevent-jump)))
                  (time-elapsed? (-> self state-time) (seconds 0.1)))
         (set! (-> self control transv quad) (the-as uint128 0))
@@ -746,7 +751,9 @@
         (send-event *camera* 'damp-up)))
   :trans
     (behavior ()
-      (when (and (time-elapsed? (-> self state-time) (seconds 0.2))
+      ;; og:preserve-this - Deckbuilder mod: gate edge-grab jump
+      (when (and (not (deck-should-block-input?))
+                 (time-elapsed? (-> self state-time) (seconds 0.2))
                  ;; og:preserve-this - High FPS Fix
                  (recently-pressed? x)
                  (not (logtest? (-> self state-flags) (state-flags prevent-jump))))
@@ -1255,7 +1262,9 @@
       (if (and (recently-pressed? x) (can-jump? #f) (time-elapsed? (-> self water enter-swim-time) (seconds 0.1)))
         (go target-swim-jump (-> *TARGET-bank* swim-jump-height-min) (-> *TARGET-bank* swim-jump-height-max)))
       ;; og:preserve-this - High FPS Fix
-      (if (and (recently-pressed? square) (< (-> *TARGET-bank* min-dive-depth) (target-height-above-ground)))
+      ;; og:preserve-this - Deckbuilder mod: gate swim dive
+      (if (and (not (deck-should-block-input?))
+               (recently-pressed? square) (< (-> *TARGET-bank* min-dive-depth) (target-height-above-ground)))
         (go target-swim-down))
       (if (and (!= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0)
                (let ((gp-0 (ja-group)))
@@ -1313,7 +1322,9 @@
       (if (and (recently-pressed? x) (can-jump? #f) (time-elapsed? (-> self water enter-swim-time) (seconds 0.1)))
         (go target-swim-jump (-> *TARGET-bank* swim-jump-height-min) (-> *TARGET-bank* swim-jump-height-max)))
       ;; og:preserve-this - High FPS Fix
-      (if (and (recently-pressed? square) (< (-> *TARGET-bank* min-dive-depth) (target-height-above-ground)))
+      ;; og:preserve-this - Deckbuilder mod: gate swim dive
+      (if (and (not (deck-should-block-input?))
+               (recently-pressed? square) (< (-> *TARGET-bank* min-dive-depth) (target-height-above-ground)))
         (go target-swim-down))
       (cond
         ((= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0)

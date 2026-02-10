@@ -7,6 +7,9 @@
 (require "engine/common-obs/process-drawable-h.gc")
 (define-extern target-collide-set! (function symbol float int :behavior target))
 
+;; og:preserve-this - Deckbuilder mod: forward-declare input gate
+(define-extern deck-should-block-input? (function symbol))
+
 ;; DECOMP BEGINS
 
 (defskelgroup *jchar-sg*
@@ -560,6 +563,8 @@
        (not (logtest? (-> self water flags) (water-flags wt09)))))
 
 (defbehavior can-jump? target ((arg0 symbol))
+  ;; og:preserve-this - Deckbuilder mod: block jump when active
+  (when (deck-should-block-input?) (return #f))
   (and (or (logtest? (-> self control status) (cshape-moving-flags onsurf))
            (not (time-elapsed? (-> self control unknown-dword11) (-> *TARGET-bank* ground-timeout)))
            (and (logtest? (-> self control status) (cshape-moving-flags onsurf)) (< 0.866 (-> self control surface-angle))))
@@ -604,11 +609,15 @@
             (or arg0 (not (logtest? (-> self control status) (cshape-moving-flags t-act)))))))
 
 (defbehavior can-wheel? target ()
+  ;; og:preserve-this - Deckbuilder mod: block roll when active
+  (when (deck-should-block-input?) (return #f))
   (and (logtest? (-> self control status) (cshape-moving-flags onsurf))
        (or (not (logtest? (-> self control status) (cshape-moving-flags twall))) (>= 0.7 (-> self control touch-angle)))
        (and (< (-> self control unknown-float61) 0.7) (not (logtest? (-> self state-flags) (state-flags prevent-duck))))))
 
 (defbehavior can-duck? target ()
+  ;; og:preserve-this - Deckbuilder mod: block duck when active
+  (when (deck-should-block-input?) (return #f))
   (and (logtest? (-> self control status) (cshape-moving-flags onsurf))
        (>= (-> self control unknown-float60) 0.7)
        (not (logtest? (-> self water flags) (water-flags wt11 wt12)))
@@ -636,6 +645,8 @@
     (if (fill-and-probe-using-spheres *collide-cache* gp-0) #f #t)))
 
 (defbehavior can-hands? target ((arg0 symbol))
+  ;; og:preserve-this - Deckbuilder mod: block punch/attack when active
+  (when (deck-should-block-input?) (return #f))
   (cond
     ((or (not (cpad-pressed? (-> self control unknown-cpad-info00 number) square))
          (or (and (logtest? (-> self state-flags) (state-flags prevent-attack))
@@ -654,6 +665,8 @@
     (else (set-time! (-> self control unknown-dword32)) #f)))
 
 (defbehavior can-feet? target ()
+  ;; og:preserve-this - Deckbuilder mod: block kick/attack when active
+  (when (deck-should-block-input?) (return #f))
   (cond
     ((or (logtest? (-> self state-flags) (state-flags prevent-attack))
          (logtest? (-> self control unknown-surface01 flags) (surface-flags prevent-attacks-during-launch-jump surf09)))

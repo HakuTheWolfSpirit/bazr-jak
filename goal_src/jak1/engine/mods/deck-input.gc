@@ -1,0 +1,23 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-input.gc
+;; name in dgo: deck-input
+;; dgos: GAME
+
+;; Input gating layer for the Deckbuilder mod.
+;; When the deckbuilder is active, this blocks all button-mapped actions
+;; so Jak can only walk/run with the analog stick.
+;;
+;; Phase 1: Total block (all buttons disabled).
+;; Phase 2 will extend this to allow actions based on hand slot cards.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Master gate
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-should-block-input? ()
+  "Returns #t when the deckbuilder should block all button-mapped actions."
+  (and *deckbuilder-enabled* (-> *deck* initialized)))
+
+(none)

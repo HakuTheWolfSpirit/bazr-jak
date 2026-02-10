@@ -1,0 +1,135 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-types.gc
+;; name in dgo: deck-types
+;; dgos: GAME
+
+;; Type definitions for the Deckbuilder mod.
+;; Card enums, card structures, deck state, and card database types.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Enums
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defenum card-rarity
+  :type int32
+  (card-rarity-common 0)
+  (card-rarity-uncommon 1)
+  (card-rarity-rare 2))
+
+(defenum card-category
+  :type int32
+  (card-cat-base-movement 0)
+  (card-cat-speedrun-tech 1)
+  (card-cat-trash 2)
+  (card-cat-passive 3))
+
+;; All 36 card types. card-none = empty/invalid.
+(defenum card-action
+  :type int32
+  (card-none 0)
+  ;; base movement (1-11)
+  (card-jump 1)
+  (card-double-jump 2)
+  (card-punch 3)
+  (card-spin-kick 4)
+  (card-dive 5)
+  (card-roll 6)
+  (card-roll-jump 7)
+  (card-crouch-uppercut 8)
+  (card-punch-uppercut 9)
+  (card-high-jump 10)
+  (card-crouch 11)
+  ;; speedrun tech (12-27)
+  (card-boosted-uppercut 12)
+  (card-fly 13)
+  (card-launchpad-jump 14)
+  (card-quad-jump 15)
+  (card-blue-eco-charge 16)
+  (card-blue-eco-full 17)
+  (card-yellow-eco-shot 18)
+  (card-green-eco-consume 19)
+  (card-red-eco-punch 20)
+  (card-red-eco-spin-kick 21)
+  (card-zoomer-spawn 22)
+  (card-flutflut-spawn 23)
+  (card-zoomer-jump 24)
+  (card-flutflut-jump 25)
+  (card-flutflut-ground-pound 26)
+  (card-flutflut-punch 27)
+  ;; trash (28-31)
+  (card-trip 28)
+  (card-despair-trap 29)
+  (card-ice 30)
+  (card-green-eco-pill 31)
+  ;; passives (32-36)
+  (card-orb-magnet 32)
+  (card-fast-walk 33)
+  (card-ledge-grab 34)
+  (card-jump-boost 35)
+  (card-swimming 36))
+
+(defconstant CARD-ACTION-COUNT 37)
+(defconstant DECK-MAX-CARDS 200)
+(defconstant HAND-SIZE 4)
+
+;; Slot-to-button mapping:
+;; Slot 0 = Cross (x)
+;; Slot 1 = Square
+;; Slot 2 = Circle
+;; Slot 3 = L1/R1
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Structures
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; A single card instance (in deck or hand)
+(deftype deck-card (structure)
+  ((action      card-action)
+   (charges     int32)
+   (max-charges int32)))
+
+;; A hand slot (one of 4 button-mapped slots)
+(deftype hand-slot (structure)
+  ((card       deck-card :inline)
+   (occupied   symbol)
+   (timer      time-frame)
+   (timer-max  time-frame)))
+
+;; The complete deck state for a run
+(deftype deck-state (structure)
+  ((cards          deck-card 200 :inline)  ;; draw pile
+   (card-count     int32)
+   (hand           hand-slot 4 :inline)    ;; 4 button slots
+   (passive        deck-card :inline)      ;; equipped passive
+   (passive-active symbol)
+   (hand-backup    hand-slot 4 :inline)    ;; saved hand for vehicle swap
+   (hand-backup-valid symbol)
+   (seed           uint)
+   (rng-state      uint)
+   (on-vehicle     symbol)
+   (eco-card-active  symbol)               ;; bypass eco nullification
+   (eco-card-timer   time-frame)           ;; eco effect remaining
+   (ice-timer        time-frame)           ;; ice trash card effect
+   (fly-active       symbol)               ;; fly card active
+   (fly-charges-left int32)                ;; fly charges remaining
+   (initialized      symbol)))
+
+;; Static card definition (database entry for lookup)
+(deftype card-def (structure)
+  ((action      card-action)
+   (category    card-category)
+   (rarity      card-rarity)
+   (base-charges int32)
+   (shop-cost   int32)
+   (name        string)
+   (short-name  string)))
+
+;; Shop inventory for one hub
+(deftype shop-inventory (structure)
+  ((cards       card-action 8)    ;; up to 8 cards in stock
+   (prices      int32 8)
+   (sold        symbol 8)         ;; track what's been bought
+   (count       int32)
+   (hub-id      int32)))

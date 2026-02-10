@@ -1,0 +1,86 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-config.gc
+;; name in dgo: deck-config
+;; dgos: GAME
+
+;; All tunable constants for the Deckbuilder mod.
+;; Adjust these values for balance during playtesting.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Base Movement card charges
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-charges-jump* 10)
+(define *deck-charges-double-jump* 8)
+(define *deck-charges-punch* 8)
+(define *deck-charges-spin-kick* 8)
+(define *deck-charges-dive* 6)
+(define *deck-charges-roll* 8)
+(define *deck-charges-roll-jump* 6)
+(define *deck-charges-crouch-uppercut* 5)
+(define *deck-charges-punch-uppercut* 5)
+(define *deck-charges-high-jump* 6)
+(define *deck-charges-crouch* 8)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Speedrun Tech card charges
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-charges-boosted-uppercut* 3)
+(define *deck-charges-fly* 10)            ;; 1 charge = 1 second of flight
+(define *deck-charges-launchpad-jump* 3)
+(define *deck-charges-quad-jump* 3)
+(define *deck-charges-blue-eco-charge* 3)
+(define *deck-charges-blue-eco-full* 2)
+(define *deck-charges-yellow-eco-shot* 10)
+(define *deck-charges-green-eco-consume* 3)
+(define *deck-charges-red-eco-punch* 5)
+(define *deck-charges-red-eco-spin-kick* 5)
+(define *deck-charges-zoomer-spawn* 2)
+(define *deck-charges-flutflut-spawn* 2)
+(define *deck-charges-zoomer-jump* 8)
+(define *deck-charges-flutflut-jump* 8)
+(define *deck-charges-flutflut-ground-pound* 5)
+(define *deck-charges-flutflut-punch* 5)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Trash card charges (all 1)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-charges-trip* 1)
+(define *deck-charges-despair-trap* 1)
+(define *deck-charges-ice* 1)
+(define *deck-charges-green-eco-pill* 1)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Timers
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-vehicle-timer* (seconds 30))   ;; vehicle despawn timer
+(define *deck-ice-timer* (seconds 5))        ;; ice slippery duration
+(define *deck-fly-tick* (seconds 1))         ;; 1 charge per this duration
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Shop pricing by rarity
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-shop-price-common* 10)
+(define *deck-shop-price-uncommon* 25)
+(define *deck-shop-price-rare* 50)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Shop stock size per hub
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-shop-stock-count* 6)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Card drop weights (for loot box)
+;; Higher = more likely to appear
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-weight-common* 60)
+(define *deck-weight-uncommon* 30)
+(define *deck-weight-rare* 10)

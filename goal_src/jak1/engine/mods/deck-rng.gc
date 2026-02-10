@@ -1,0 +1,70 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-rng.gc
+;; name in dgo: deck-rng
+;; dgos: GAME
+
+;; Seeded PRNG for the Deckbuilder mod.
+;; Uses xorshift64 for deterministic, reproducible randomization.
+;; Do NOT use rand-vu-int-range (it uses VU random, not seeded).
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; RNG State
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-rng-state* (the uint 1))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Core RNG functions
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-rng-init ((seed uint))
+  "Initialize the RNG with a seed. If seed is 0, use 1 (xorshift requires non-zero)."
+  (if (= seed (the uint 0))
+    (set! *deck-rng-state* (the uint 1))
+    (set! *deck-rng-state* seed))
+  (none))
+
+(defun deck-rng-next ()
+  "Advance the xorshift64 state and return the new value."
+  (let ((s *deck-rng-state*))
+    ;; xorshift64 algorithm
+    (set! s (logxor s (shl s 13)))
+    (set! s (logxor s (shr s 7)))
+    (set! s (logxor s (shl s 17)))
+    (set! *deck-rng-state* s)
+    s))
+
+(defun deck-rng-int-range ((min-val int) (max-val int))
+  "Return a random integer in [min-val, max-val) using seeded RNG."
+  (let* ((range (- max-val min-val))
+         (raw (the int (deck-rng-next)))
+         (positive (logand raw #x7FFFFFFF)))  ;; clear sign bit to guarantee non-negative
+    (if (<= range 0)
+      min-val
+      (+ min-val (mod positive range)))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Deck shuffle (Fisher-Yates)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-shuffle-cards! ((cards (inline-array deck-card)) (count int))
+  "Fisher-Yates shuffle of an inline-array of deck-card."
+  (let ((temp-action (card-action card-none))
+        (temp-charges (the int 0))
+        (temp-max (the int 0)))
+    (countdown (i (- count 1))
+      (let ((j (deck-rng-int-range 0 (+ i 1))))
+        (when (!= i j)
+          ;; swap cards[i] and cards[j]
+          (set! temp-action (-> cards i action))
+          (set! temp-charges (-> cards i charges))
+          (set! temp-max (-> cards i max-charges))
+          (set! (-> cards i action) (-> cards j action))
+          (set! (-> cards i charges) (-> cards j charges))
+          (set! (-> cards i max-charges) (-> cards j max-charges))
+          (set! (-> cards j action) temp-action)
+          (set! (-> cards j charges) temp-charges)
+          (set! (-> cards j max-charges) temp-max)))))
+  (none))

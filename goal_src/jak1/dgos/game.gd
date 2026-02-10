@@ -352,6 +352,14 @@
   "orb-placer.o" ;; added
   "mod-custom-code.o" ;; added
   "mod-debug.o" ;; added
+  ;; deckbuilder mod (order matters: types -> config -> rng -> data -> core)
+  "deck-types.o"
+  "deck-config.o"
+  "deck-rng.o"
+  "deck-data.o"
+  "deck-core.o"
+  "deck-debug.o"
+  "deck-input.o"
   ;; keep zoomer stuff loaded
   "target-racer-h.o"
   "racer-part.o"

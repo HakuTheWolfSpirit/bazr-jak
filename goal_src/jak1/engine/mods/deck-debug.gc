@@ -1,0 +1,68 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-debug.gc
+;; name in dgo: deck-debug
+;; dgos: GAME
+
+;; Debug menu entries for the Deckbuilder mod.
+(declare-file (debug))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Debug menu callback functions
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug deck-debug-init-default ((arg0 object) (arg1 object))
+  "Init deck with seed 12345 and the current preset."
+  (deck-init! (the uint 12345) *deck-starter-preset*)
+  (the-as object #t))
+
+(defun-debug deck-debug-init-random ((arg0 object) (arg1 object))
+  "Init deck with a random seed."
+  (let ((seed (the uint (+ (timer-count (the-as timer-bank #x10000800)) 1))))
+    (deck-init! seed *deck-starter-preset*))
+  (the-as object #t))
+
+(defun-debug deck-debug-print ((arg0 object) (arg1 object))
+  "Print the current deck state."
+  (deck-print-state)
+  (the-as object #t))
+
+(defun-debug deck-debug-add-jump ((arg0 object) (arg1 object))
+  "Add a Jump card to the deck."
+  (deck-add-card! (card-action card-jump))
+  (the-as object #t))
+
+(defun-debug deck-debug-add-random ((arg0 object) (arg1 object))
+  "Add a random weighted card to the deck."
+  (deck-add-card! (card-random-weighted))
+  (the-as object #t))
+
+(defun-debug deck-debug-preset-callback ((arg0 (pointer int32)) (arg1 debug-menu-msg))
+  "Callback for preset int-var."
+  (when (= arg1 (debug-menu-msg press))
+    (set! *deck-starter-preset* (-> arg0 0)))
+  *deck-starter-preset*)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Build debug menu
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug debug-menu-make-deckbuilder-menu ((ctx debug-menu-context))
+  (let ((deck-menu (new 'debug 'debug-menu ctx "Deckbuilder")))
+    ;; enable/disable toggle
+    (debug-menu-append-item deck-menu (new-dm-bool "Enabled?" *deckbuilder-enabled* dm-boolean-toggle-pick-func))
+    ;; init functions
+    (debug-menu-append-item deck-menu (new-dm-func "Init (seed 12345)" #f deck-debug-init-default))
+    (debug-menu-append-item deck-menu (new-dm-func "Init (random seed)" #f deck-debug-init-random))
+    ;; deck operations
+    (debug-menu-append-item deck-menu (new-dm-func "Print Deck" #f deck-debug-print))
+    (debug-menu-append-item deck-menu (new-dm-func "Add Jump Card" #f deck-debug-add-jump))
+    (debug-menu-append-item deck-menu (new-dm-func "Add Random Card" #f deck-debug-add-random))
+    ;; return as submenu item
+    (new-dm-submenu "Deckbuilder" deck-menu)))
+
+;; Append to root debug menu
+(when (-> *debug-menu-context* root-menu)
+  (debug-menu-append-item (-> *debug-menu-context* root-menu)
+                          (debug-menu-make-deckbuilder-menu *debug-menu-context*)))

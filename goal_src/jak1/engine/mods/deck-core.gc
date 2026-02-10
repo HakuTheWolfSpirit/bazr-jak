@@ -1,0 +1,330 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-core.gc
+;; name in dgo: deck-core
+;; dgos: GAME
+
+;; Core deck operations for the Deckbuilder mod.
+;; Init, draw, shuffle, charge management, hand/slot operations.
+;;
+;; IMPORTANT: Always access the cards array through a local typed as
+;; (inline-array deck-card) to ensure correct element stride.
+;; Direct (-> *deck* cards i ...) may use wrong stride.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Global state
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck* (new 'global 'deck-state))
+(define *deckbuilder-enabled* #f)
+(define *deck-starter-preset* PRESET-STANDARD)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Helper: get typed cards pointer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defmacro deck-cards ()
+  `(the (inline-array deck-card) (-> *deck* cards)))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; State reset
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-clear-state! ()
+  "Reset the entire deck state to empty."
+  ;; clear entire cards array via typed inline-array pointer
+  (let ((cards (deck-cards)))
+    (dotimes (i DECK-MAX-CARDS)
+      (set! (-> cards i action) (card-action card-none))
+      (set! (-> cards i charges) 0)
+      (set! (-> cards i max-charges) 0)))
+  (set! (-> *deck* card-count) 0)
+  (dotimes (i HAND-SIZE)
+    (set! (-> *deck* hand i occupied) #f)
+    (set! (-> *deck* hand i card action) (card-action card-none))
+    (set! (-> *deck* hand i card charges) 0)
+    (set! (-> *deck* hand i card max-charges) 0)
+    (set! (-> *deck* hand i timer) 0)
+    (set! (-> *deck* hand i timer-max) 0))
+  (set! (-> *deck* passive action) (card-action card-none))
+  (set! (-> *deck* passive charges) 0)
+  (set! (-> *deck* passive-active) #f)
+  (set! (-> *deck* hand-backup-valid) #f)
+  (set! (-> *deck* on-vehicle) #f)
+  (set! (-> *deck* eco-card-active) #f)
+  (set! (-> *deck* eco-card-timer) 0)
+  (set! (-> *deck* ice-timer) 0)
+  (set! (-> *deck* fly-active) #f)
+  (set! (-> *deck* fly-charges-left) 0)
+  (set! (-> *deck* initialized) #f)
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Card drawing
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-draw-top-card! ((out deck-card))
+  "Draw the top card from the deck into the given card struct. Returns #t if a card was drawn."
+  (when (<= (-> *deck* card-count) 0)
+    (return #f))
+  ;; take the last card (top of deck)
+  (let ((cards (deck-cards))
+        (idx (- (-> *deck* card-count) 1)))
+    (set! (-> out action) (-> cards idx action))
+    (set! (-> out charges) (-> cards idx charges))
+    (set! (-> out max-charges) (-> cards idx max-charges))
+    ;; clear the slot in the deck
+    (set! (-> cards idx action) (card-action card-none))
+    (set! (-> cards idx charges) 0)
+    (set! (-> cards idx max-charges) 0)
+    ;; decrement count
+    (set! (-> *deck* card-count) idx))
+  #t)
+
+(define-extern deck-draw-into-slot! (function int none))
+(defun deck-draw-into-slot! ((slot-idx int))
+  "Draw the next card from the deck into a hand slot. Handles passives (auto-equip + redraw)."
+  (let ((temp (new 'stack-no-clear 'deck-card)))
+    (when (not (deck-draw-top-card! temp))
+      ;; deck is empty - slot becomes empty
+      (set! (-> *deck* hand slot-idx occupied) #f)
+      (set! (-> *deck* hand slot-idx card action) (card-action card-none))
+      (set! (-> *deck* hand slot-idx card charges) 0)
+      (set! (-> *deck* hand slot-idx card max-charges) 0)
+      (return 0))
+    ;; check if drawn card is a passive
+    (when (card-is-passive? (-> temp action))
+      ;; auto-equip the passive (replacing old one)
+      (set! (-> *deck* passive action) (-> temp action))
+      (set! (-> *deck* passive charges) (-> temp charges))
+      (set! (-> *deck* passive max-charges) (-> temp max-charges))
+      (set! (-> *deck* passive-active) #t)
+      (format 0 "Deckbuilder: equipped passive ~S~%" (card-get-name (-> temp action)))
+      ;; redraw for this slot (recursive, will get next non-passive or empty)
+      (deck-draw-into-slot! slot-idx)
+      (return 0))
+    ;; check if drawn card is a trash card (instant effect)
+    (when (card-is-trash? (-> temp action))
+      ;; trash cards still go into the slot but with 1 charge
+      ;; the execution system will handle the effect and auto-draw
+      (set! (-> *deck* hand slot-idx card action) (-> temp action))
+      (set! (-> *deck* hand slot-idx card charges) 1)
+      (set! (-> *deck* hand slot-idx card max-charges) 1)
+      (set! (-> *deck* hand slot-idx occupied) #t)
+      (set! (-> *deck* hand slot-idx timer) 0)
+      (set! (-> *deck* hand slot-idx timer-max) 0)
+      (return 0))
+    ;; normal card - place in slot
+    (set! (-> *deck* hand slot-idx card action) (-> temp action))
+    (set! (-> *deck* hand slot-idx card charges) (-> temp charges))
+    (set! (-> *deck* hand slot-idx card max-charges) (-> temp max-charges))
+    (set! (-> *deck* hand slot-idx occupied) #t)
+    (set! (-> *deck* hand slot-idx timer) 0)
+    (set! (-> *deck* hand slot-idx timer-max) 0))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Deck initialization
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-init! ((seed uint) (preset int))
+  "Initialize the deck from a seed and starter preset."
+  (deck-clear-state!)
+  ;; seed the RNG
+  (set! (-> *deck* seed) seed)
+  (set! (-> *deck* rng-state) seed)
+  (deck-rng-init seed)
+  ;; fill the deck based on preset
+  (let ((cards (deck-cards))
+        (count 0))
+    (case preset
+      ((PRESET-CASUAL) (set! count (deck-fill-starter-casual! cards)))
+      ((PRESET-STANDARD) (set! count (deck-fill-starter-standard! cards)))
+      ((PRESET-HARD) (set! count (deck-fill-starter-hard! cards)))
+      ((PRESET-SPEEDRUNNER) (set! count (deck-fill-starter-speedrunner! cards)))
+      (else (set! count (deck-fill-starter-standard! cards))))
+    (set! (-> *deck* card-count) count)
+    ;; shuffle the deck
+    (deck-shuffle-cards! cards count))
+  ;; draw initial hand (4 cards)
+  (dotimes (i HAND-SIZE)
+    (deck-draw-into-slot! i))
+  (set! (-> *deck* initialized) #t)
+  (format 0 "Deckbuilder: initialized with seed ~D, preset ~D, ~D cards~%" seed preset (-> *deck* card-count))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Charge management
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-use-charge! ((slot-idx int))
+  "Consume 1 charge from the card in the given slot. If charges hit 0, trigger auto-draw."
+  (when (and (-> *deck* hand slot-idx occupied)
+             (> (-> *deck* hand slot-idx card charges) 0))
+    (set! (-> *deck* hand slot-idx card charges)
+          (- (-> *deck* hand slot-idx card charges) 1))
+    ;; if charges hit 0, draw next card
+    (when (<= (-> *deck* hand slot-idx card charges) 0)
+      (set! (-> *deck* hand slot-idx occupied) #f)
+      (deck-draw-into-slot! slot-idx)))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Slot queries
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-slot-has-action? ((slot-idx int) (action card-action))
+  "Check if the given slot has a card with the given action and charges > 0."
+  (and (-> *deck* hand slot-idx occupied)
+       (= (-> *deck* hand slot-idx card action) action)
+       (> (-> *deck* hand slot-idx card charges) 0)))
+
+(defun deck-any-slot-has-action? ((action card-action))
+  "Check if any hand slot has the given card action with charges."
+  (dotimes (i HAND-SIZE)
+    (when (deck-slot-has-action? i action)
+      (return #t)))
+  #f)
+
+(defun deck-slot-get-action ((slot-idx int))
+  "Get the card action for a slot, or card-none if empty."
+  (if (-> *deck* hand slot-idx occupied)
+    (-> *deck* hand slot-idx card action)
+    (card-action card-none)))
+
+(defun deck-slot-get-charges ((slot-idx int))
+  "Get remaining charges for a slot."
+  (if (-> *deck* hand slot-idx occupied)
+    (-> *deck* hand slot-idx card charges)
+    0))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Hand clearing (death penalty)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-clear-hand! ()
+  "Clear all 4 hand slots (cards are lost). Used on death."
+  (dotimes (i HAND-SIZE)
+    (set! (-> *deck* hand i occupied) #f)
+    (set! (-> *deck* hand i card action) (card-action card-none))
+    (set! (-> *deck* hand i card charges) 0)
+    (set! (-> *deck* hand i card max-charges) 0)
+    (set! (-> *deck* hand i timer) 0)
+    (set! (-> *deck* hand i timer-max) 0))
+  (none))
+
+(defun deck-refill-hand! ()
+  "Draw cards from deck to fill all empty hand slots."
+  (dotimes (i HAND-SIZE)
+    (when (not (-> *deck* hand i occupied))
+      (deck-draw-into-slot! i)))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Adding cards (shop/lootbox)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-add-card! ((action card-action))
+  "Add a new card to the deck (shuffled into a random position)."
+  (when (>= (-> *deck* card-count) DECK-MAX-CARDS)
+    (format 0 "Deckbuilder: deck is full! Cannot add card.~%")
+    (return 0))
+  ;; add card at end
+  (let ((cards (deck-cards))
+        (idx (-> *deck* card-count))
+        (charges (card-get-base-charges action)))
+    (set! (-> cards idx action) action)
+    (set! (-> cards idx charges) charges)
+    (set! (-> cards idx max-charges) charges)
+    (set! (-> *deck* card-count) (+ idx 1))
+    ;; shuffle it into a random position (swap with a random card in the deck)
+    (let* ((count (-> *deck* card-count))
+           (new-idx (- count 1))
+           (swap-idx (deck-rng-int-range 0 count)))
+      (when (!= new-idx swap-idx)
+        (let ((ta (-> cards new-idx action))
+              (tc (-> cards new-idx charges))
+              (tm (-> cards new-idx max-charges)))
+          (set! (-> cards new-idx action) (-> cards swap-idx action))
+          (set! (-> cards new-idx charges) (-> cards swap-idx charges))
+          (set! (-> cards new-idx max-charges) (-> cards swap-idx max-charges))
+          (set! (-> cards swap-idx action) ta)
+          (set! (-> cards swap-idx charges) tc)
+          (set! (-> cards swap-idx max-charges) tm)))))
+  (format 0 "Deckbuilder: added ~S to deck (now ~D cards)~%" (card-get-name action) (-> *deck* card-count))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Vehicle deck swap
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-vehicle-swap! ()
+  "Save current hand and swap to vehicle deck. Called when mounting."
+  (when (-> *deck* hand-backup-valid)
+    ;; already in vehicle mode
+    (return 0))
+  ;; backup current hand
+  (dotimes (i HAND-SIZE)
+    (set! (-> *deck* hand-backup i card action) (-> *deck* hand i card action))
+    (set! (-> *deck* hand-backup i card charges) (-> *deck* hand i card charges))
+    (set! (-> *deck* hand-backup i card max-charges) (-> *deck* hand i card max-charges))
+    (set! (-> *deck* hand-backup i occupied) (-> *deck* hand i occupied))
+    (set! (-> *deck* hand-backup i timer) (-> *deck* hand i timer))
+    (set! (-> *deck* hand-backup i timer-max) (-> *deck* hand i timer-max)))
+  (set! (-> *deck* hand-backup-valid) #t)
+  ;; clear hand and draw new cards (vehicle cards may draw from main deck)
+  (deck-clear-hand!)
+  (deck-refill-hand!)
+  (set! (-> *deck* on-vehicle) #t)
+  (format 0 "Deckbuilder: vehicle deck swap~%")
+  (none))
+
+(defun deck-vehicle-restore! ()
+  "Restore saved hand after dismounting vehicle."
+  (when (not (-> *deck* hand-backup-valid))
+    (return 0))
+  ;; restore backed up hand
+  (dotimes (i HAND-SIZE)
+    (set! (-> *deck* hand i card action) (-> *deck* hand-backup i card action))
+    (set! (-> *deck* hand i card charges) (-> *deck* hand-backup i card charges))
+    (set! (-> *deck* hand i card max-charges) (-> *deck* hand-backup i card max-charges))
+    (set! (-> *deck* hand i occupied) (-> *deck* hand-backup i occupied))
+    (set! (-> *deck* hand i timer) (-> *deck* hand-backup i timer))
+    (set! (-> *deck* hand i timer-max) (-> *deck* hand-backup i timer-max)))
+  (set! (-> *deck* hand-backup-valid) #f)
+  (set! (-> *deck* on-vehicle) #f)
+  (format 0 "Deckbuilder: hand restored from vehicle swap~%")
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Debug printing
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-print-state ()
+  "Print the current deck state to stdout."
+  (format 0 "=== Deckbuilder State ===~%")
+  (format 0 "Seed: ~D  Deck: ~D cards  Initialized: ~A~%"
+          (-> *deck* seed) (-> *deck* card-count) (-> *deck* initialized))
+  (format 0 "--- Hand ---~%")
+  (dotimes (i HAND-SIZE)
+    (let ((btn (cond ((= i 0) "Cross") ((= i 1) "Square") ((= i 2) "Circle") (else "L1/R1"))))
+      (if (-> *deck* hand i occupied)
+        (format 0 "  Slot ~D [~S]: ~S x~D/~D~%"
+                i btn
+                (card-get-short-name (-> *deck* hand i card action))
+                (-> *deck* hand i card charges)
+                (-> *deck* hand i card max-charges))
+        (format 0 "  Slot ~D [~S]: EMPTY~%" i btn))))
+  (when (-> *deck* passive-active)
+    (format 0 "--- Passive ---~%")
+    (format 0 "  ~S~%" (card-get-name (-> *deck* passive action))))
+  (let ((cards (deck-cards)))
+    (format 0 "--- Deck (~D remaining) ---~%" (-> *deck* card-count))
+    (dotimes (i (-> *deck* card-count))
+      (format 0 "  ~D. ~S x~D~%"
+              i
+              (card-get-short-name (-> cards i action))
+              (-> cards i charges))))
+  (format 0 "========================~%")
+  (none))

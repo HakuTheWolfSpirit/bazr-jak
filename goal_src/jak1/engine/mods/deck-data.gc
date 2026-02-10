@@ -1,0 +1,382 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-data.gc
+;; name in dgo: deck-data
+;; dgos: GAME
+
+;; Static card database and starter deck presets for the Deckbuilder mod.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Card database lookup
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun card-get-category ((action card-action))
+  "Return the category for a card action."
+  (cond
+    ((and (>= (the int action) 1) (<= (the int action) 11))
+     (card-category card-cat-base-movement))
+    ((and (>= (the int action) 12) (<= (the int action) 27))
+     (card-category card-cat-speedrun-tech))
+    ((and (>= (the int action) 28) (<= (the int action) 31))
+     (card-category card-cat-trash))
+    ((and (>= (the int action) 32) (<= (the int action) 36))
+     (card-category card-cat-passive))
+    (else (card-category card-cat-base-movement))))
+
+(defun card-get-rarity ((action card-action))
+  "Return the rarity for a card action."
+  (case action
+    ;; base movement = common
+    (((card-action card-jump) (card-action card-double-jump) (card-action card-punch)
+      (card-action card-spin-kick) (card-action card-dive) (card-action card-roll)
+      (card-action card-roll-jump) (card-action card-crouch-uppercut)
+      (card-action card-punch-uppercut) (card-action card-high-jump)
+      (card-action card-crouch))
+     (card-rarity card-rarity-common))
+    ;; trash = common
+    (((card-action card-trip) (card-action card-despair-trap)
+      (card-action card-ice) (card-action card-green-eco-pill))
+     (card-rarity card-rarity-common))
+    ;; speedrun tech uncommon
+    (((card-action card-launchpad-jump) (card-action card-blue-eco-charge)
+      (card-action card-yellow-eco-shot) (card-action card-green-eco-consume)
+      (card-action card-red-eco-punch) (card-action card-red-eco-spin-kick)
+      (card-action card-zoomer-jump) (card-action card-flutflut-jump)
+      (card-action card-flutflut-ground-pound) (card-action card-flutflut-punch))
+     (card-rarity card-rarity-uncommon))
+    ;; speedrun tech rare + passives + vehicles
+    (((card-action card-boosted-uppercut) (card-action card-fly)
+      (card-action card-quad-jump) (card-action card-blue-eco-full)
+      (card-action card-zoomer-spawn) (card-action card-flutflut-spawn)
+      (card-action card-orb-magnet) (card-action card-fast-walk)
+      (card-action card-ledge-grab) (card-action card-jump-boost)
+      (card-action card-swimming))
+     (card-rarity card-rarity-rare))
+    (else (card-rarity card-rarity-common))))
+
+(defun card-get-base-charges ((action card-action))
+  "Return the default charge count for a card action."
+  (case action
+    ;; base movement
+    (((card-action card-jump)) *deck-charges-jump*)
+    (((card-action card-double-jump)) *deck-charges-double-jump*)
+    (((card-action card-punch)) *deck-charges-punch*)
+    (((card-action card-spin-kick)) *deck-charges-spin-kick*)
+    (((card-action card-dive)) *deck-charges-dive*)
+    (((card-action card-roll)) *deck-charges-roll*)
+    (((card-action card-roll-jump)) *deck-charges-roll-jump*)
+    (((card-action card-crouch-uppercut)) *deck-charges-crouch-uppercut*)
+    (((card-action card-punch-uppercut)) *deck-charges-punch-uppercut*)
+    (((card-action card-high-jump)) *deck-charges-high-jump*)
+    (((card-action card-crouch)) *deck-charges-crouch*)
+    ;; speedrun tech
+    (((card-action card-boosted-uppercut)) *deck-charges-boosted-uppercut*)
+    (((card-action card-fly)) *deck-charges-fly*)
+    (((card-action card-launchpad-jump)) *deck-charges-launchpad-jump*)
+    (((card-action card-quad-jump)) *deck-charges-quad-jump*)
+    (((card-action card-blue-eco-charge)) *deck-charges-blue-eco-charge*)
+    (((card-action card-blue-eco-full)) *deck-charges-blue-eco-full*)
+    (((card-action card-yellow-eco-shot)) *deck-charges-yellow-eco-shot*)
+    (((card-action card-green-eco-consume)) *deck-charges-green-eco-consume*)
+    (((card-action card-red-eco-punch)) *deck-charges-red-eco-punch*)
+    (((card-action card-red-eco-spin-kick)) *deck-charges-red-eco-spin-kick*)
+    (((card-action card-zoomer-spawn)) *deck-charges-zoomer-spawn*)
+    (((card-action card-flutflut-spawn)) *deck-charges-flutflut-spawn*)
+    (((card-action card-zoomer-jump)) *deck-charges-zoomer-jump*)
+    (((card-action card-flutflut-jump)) *deck-charges-flutflut-jump*)
+    (((card-action card-flutflut-ground-pound)) *deck-charges-flutflut-ground-pound*)
+    (((card-action card-flutflut-punch)) *deck-charges-flutflut-punch*)
+    ;; trash (all 1)
+    (((card-action card-trip)) *deck-charges-trip*)
+    (((card-action card-despair-trap)) *deck-charges-despair-trap*)
+    (((card-action card-ice)) *deck-charges-ice*)
+    (((card-action card-green-eco-pill)) *deck-charges-green-eco-pill*)
+    ;; passives don't use charges
+    (else 1)))
+
+(defun card-get-shop-cost ((action card-action))
+  "Return the shop cost for a card based on its rarity."
+  (case (card-get-rarity action)
+    (((card-rarity card-rarity-common)) *deck-shop-price-common*)
+    (((card-rarity card-rarity-uncommon)) *deck-shop-price-uncommon*)
+    (((card-rarity card-rarity-rare)) *deck-shop-price-rare*)
+    (else *deck-shop-price-common*)))
+
+(defun card-get-name ((action card-action))
+  "Return the display name for a card."
+  (case action
+    (((card-action card-jump)) "Jump")
+    (((card-action card-double-jump)) "Double Jump")
+    (((card-action card-punch)) "Punch")
+    (((card-action card-spin-kick)) "Spin Kick")
+    (((card-action card-dive)) "Dive")
+    (((card-action card-roll)) "Roll")
+    (((card-action card-roll-jump)) "Roll Jump")
+    (((card-action card-crouch-uppercut)) "Crouch Uppercut")
+    (((card-action card-punch-uppercut)) "Punch Uppercut")
+    (((card-action card-high-jump)) "High Jump")
+    (((card-action card-crouch)) "Crouch")
+    (((card-action card-boosted-uppercut)) "Boosted Uppercut")
+    (((card-action card-fly)) "Fly")
+    (((card-action card-launchpad-jump)) "Launchpad Jump")
+    (((card-action card-quad-jump)) "Quad Jump")
+    (((card-action card-blue-eco-charge)) "Blue Eco Charge")
+    (((card-action card-blue-eco-full)) "Blue Eco Full")
+    (((card-action card-yellow-eco-shot)) "Yellow Eco Shot")
+    (((card-action card-green-eco-consume)) "Green Eco Heal")
+    (((card-action card-red-eco-punch)) "Red Eco Punch")
+    (((card-action card-red-eco-spin-kick)) "Red Eco Spin")
+    (((card-action card-zoomer-spawn)) "Zoomer Spawn")
+    (((card-action card-flutflut-spawn)) "Flut Flut Spawn")
+    (((card-action card-zoomer-jump)) "Zoomer Jump")
+    (((card-action card-flutflut-jump)) "Flut Jump")
+    (((card-action card-flutflut-ground-pound)) "Flut Pound")
+    (((card-action card-flutflut-punch)) "Flut Punch")
+    (((card-action card-trip)) "Trip")
+    (((card-action card-despair-trap)) "Despair Trap")
+    (((card-action card-ice)) "Ice")
+    (((card-action card-green-eco-pill)) "Eco Pill")
+    (((card-action card-orb-magnet)) "Orb Magnet")
+    (((card-action card-fast-walk)) "Fast Walk")
+    (((card-action card-ledge-grab)) "Ledge Grab")
+    (((card-action card-jump-boost)) "Jump Boost")
+    (((card-action card-swimming)) "Swimming")
+    (else "???")))
+
+(defun card-get-short-name ((action card-action))
+  "Return a short 3-4 char name for HUD display."
+  (case action
+    (((card-action card-jump)) "JMP")
+    (((card-action card-double-jump)) "DJMP")
+    (((card-action card-punch)) "PNCH")
+    (((card-action card-spin-kick)) "SPIN")
+    (((card-action card-dive)) "DIVE")
+    (((card-action card-roll)) "ROLL")
+    (((card-action card-roll-jump)) "RJMP")
+    (((card-action card-crouch-uppercut)) "CUPR")
+    (((card-action card-punch-uppercut)) "PUPR")
+    (((card-action card-high-jump)) "HJMP")
+    (((card-action card-crouch)) "CRCH")
+    (((card-action card-boosted-uppercut)) "BUPR")
+    (((card-action card-fly)) "FLY")
+    (((card-action card-launchpad-jump)) "LPJP")
+    (((card-action card-quad-jump)) "QJMP")
+    (((card-action card-blue-eco-charge)) "BECO")
+    (((card-action card-blue-eco-full)) "BECF")
+    (((card-action card-yellow-eco-shot)) "YECO")
+    (((card-action card-green-eco-consume)) "HEAL")
+    (((card-action card-red-eco-punch)) "RPCH")
+    (((card-action card-red-eco-spin-kick)) "RSPN")
+    (((card-action card-zoomer-spawn)) "ZSPN")
+    (((card-action card-flutflut-spawn)) "FSPN")
+    (((card-action card-zoomer-jump)) "ZJMP")
+    (((card-action card-flutflut-jump)) "FJMP")
+    (((card-action card-flutflut-ground-pound)) "FGPD")
+    (((card-action card-flutflut-punch)) "FPCH")
+    (((card-action card-trip)) "TRIP")
+    (((card-action card-despair-trap)) "DSPR")
+    (((card-action card-ice)) "ICE")
+    (((card-action card-green-eco-pill)) "PILL")
+    (((card-action card-orb-magnet)) "OMAG")
+    (((card-action card-fast-walk)) "FWLK")
+    (((card-action card-ledge-grab)) "LGRB")
+    (((card-action card-jump-boost)) "JBST")
+    (((card-action card-swimming)) "SWIM")
+    (else "???")))
+
+(defun card-is-passive? ((action card-action))
+  "Return #t if this card is a passive type."
+  (= (card-get-category action) (card-category card-cat-passive)))
+
+(defun card-is-trash? ((action card-action))
+  "Return #t if this card is a trash type."
+  (= (card-get-category action) (card-category card-cat-trash)))
+
+(defun card-is-vehicle-only? ((action card-action))
+  "Return #t if this card only works while on a vehicle."
+  (or (= action (card-action card-zoomer-jump))
+      (= action (card-action card-flutflut-jump))
+      (= action (card-action card-flutflut-ground-pound))
+      (= action (card-action card-flutflut-punch))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Weighted random card selection
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; Card pools by rarity (for shop and loot box generation)
+;; These are all non-passive, non-trash, non-vehicle-only cards
+
+(defun card-random-by-rarity ((rarity card-rarity))
+  "Return a random card-action of the given rarity."
+  (case rarity
+    (((card-rarity card-rarity-common))
+     ;; 11 base movement + 4 trash = 15 common cards
+     (let ((idx (deck-rng-int-range 0 15)))
+       (cond
+         ((= idx 0)  (card-action card-jump))
+         ((= idx 1)  (card-action card-double-jump))
+         ((= idx 2)  (card-action card-punch))
+         ((= idx 3)  (card-action card-spin-kick))
+         ((= idx 4)  (card-action card-dive))
+         ((= idx 5)  (card-action card-roll))
+         ((= idx 6)  (card-action card-roll-jump))
+         ((= idx 7)  (card-action card-crouch-uppercut))
+         ((= idx 8)  (card-action card-punch-uppercut))
+         ((= idx 9)  (card-action card-high-jump))
+         ((= idx 10) (card-action card-crouch))
+         ((= idx 11) (card-action card-trip))
+         ((= idx 12) (card-action card-despair-trap))
+         ((= idx 13) (card-action card-ice))
+         (else        (card-action card-green-eco-pill)))))
+    (((card-rarity card-rarity-uncommon))
+     ;; 10 uncommon tech cards
+     (let ((idx (deck-rng-int-range 0 10)))
+       (cond
+         ((= idx 0)  (card-action card-launchpad-jump))
+         ((= idx 1)  (card-action card-blue-eco-charge))
+         ((= idx 2)  (card-action card-yellow-eco-shot))
+         ((= idx 3)  (card-action card-green-eco-consume))
+         ((= idx 4)  (card-action card-red-eco-punch))
+         ((= idx 5)  (card-action card-red-eco-spin-kick))
+         ((= idx 6)  (card-action card-zoomer-jump))
+         ((= idx 7)  (card-action card-flutflut-jump))
+         ((= idx 8)  (card-action card-flutflut-ground-pound))
+         (else        (card-action card-flutflut-punch)))))
+    (((card-rarity card-rarity-rare))
+     ;; 11 rare cards (tech + passives + vehicles)
+     (let ((idx (deck-rng-int-range 0 11)))
+       (cond
+         ((= idx 0)  (card-action card-boosted-uppercut))
+         ((= idx 1)  (card-action card-fly))
+         ((= idx 2)  (card-action card-quad-jump))
+         ((= idx 3)  (card-action card-blue-eco-full))
+         ((= idx 4)  (card-action card-zoomer-spawn))
+         ((= idx 5)  (card-action card-flutflut-spawn))
+         ((= idx 6)  (card-action card-orb-magnet))
+         ((= idx 7)  (card-action card-fast-walk))
+         ((= idx 8)  (card-action card-ledge-grab))
+         ((= idx 9)  (card-action card-jump-boost))
+         (else        (card-action card-swimming)))))
+    (else (card-action card-jump))))
+
+(defun card-random-weighted ()
+  "Return a random card-action using the configured rarity weights."
+  (let ((roll (deck-rng-int-range 0 (+ *deck-weight-common* *deck-weight-uncommon* *deck-weight-rare*))))
+    (cond
+      ((< roll *deck-weight-common*)
+       (card-random-by-rarity (card-rarity card-rarity-common)))
+      ((< roll (+ *deck-weight-common* *deck-weight-uncommon*))
+       (card-random-by-rarity (card-rarity card-rarity-uncommon)))
+      (else
+       (card-random-by-rarity (card-rarity card-rarity-rare))))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Starter deck presets
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defconstant PRESET-CASUAL 0)
+(defconstant PRESET-STANDARD 1)
+(defconstant PRESET-HARD 2)
+(defconstant PRESET-SPEEDRUNNER 3)
+
+(defun deck-add-card-to-array! ((cards (inline-array deck-card)) (count int) (action card-action))
+  "Add a card to the array at position count. Returns new count."
+  (when (< count DECK-MAX-CARDS)
+    (let ((charges (card-get-base-charges action)))
+      (set! (-> cards count action) action)
+      (set! (-> cards count charges) charges)
+      (set! (-> cards count max-charges) charges)))
+  (+ count 1))
+
+(defun deck-fill-starter-casual! ((cards (inline-array deck-card)))
+  "Fill cards array with a casual starter deck. Returns card count."
+  (let ((n 0))
+    ;; lots of jumps
+    (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-double-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-double-jump)))
+    ;; punches
+    (set! n (deck-add-card-to-array! cards n (card-action card-punch)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-punch)))
+    ;; kicks
+    (set! n (deck-add-card-to-array! cards n (card-action card-spin-kick)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-spin-kick)))
+    ;; movement
+    (set! n (deck-add-card-to-array! cards n (card-action card-roll)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-roll)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-roll-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-dive)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-high-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-high-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-crouch)))
+    ;; uppercuts
+    (set! n (deck-add-card-to-array! cards n (card-action card-crouch-uppercut)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-punch-uppercut)))
+    ;; some tech
+    (set! n (deck-add-card-to-array! cards n (card-action card-green-eco-consume)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-blue-eco-charge)))
+    ;; a passive
+    (set! n (deck-add-card-to-array! cards n (card-action card-swimming)))
+    ;; minimal trash
+    (set! n (deck-add-card-to-array! cards n (card-action card-trip)))
+    n))
+
+(defun deck-fill-starter-standard! ((cards (inline-array deck-card)))
+  "Fill cards array with a standard starter deck. Returns card count."
+  (let ((n 0))
+    ;; jumps
+    (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-double-jump)))
+    ;; attacks
+    (set! n (deck-add-card-to-array! cards n (card-action card-punch)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-spin-kick)))
+    ;; movement
+    (set! n (deck-add-card-to-array! cards n (card-action card-roll)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-roll-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-dive)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-high-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-crouch)))
+    ;; uppercuts
+    (set! n (deck-add-card-to-array! cards n (card-action card-crouch-uppercut)))
+    ;; trash
+    (set! n (deck-add-card-to-array! cards n (card-action card-trip)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-ice)))
+    ;; tech
+    (set! n (deck-add-card-to-array! cards n (card-action card-green-eco-consume)))
+    n))
+
+(defun deck-fill-starter-hard! ((cards (inline-array deck-card)))
+  "Fill cards array with a hard starter deck. Returns card count."
+  (let ((n 0))
+    ;; minimal moves
+    (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-punch)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-spin-kick)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-roll)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-dive)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-crouch)))
+    ;; lots of trash
+    (set! n (deck-add-card-to-array! cards n (card-action card-trip)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-trip)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-despair-trap)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-ice)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-green-eco-pill)))
+    n))
+
+(defun deck-fill-starter-speedrunner! ((cards (inline-array deck-card)))
+  "Fill cards array with a speedrunner starter deck. Returns card count."
+  (let ((n 0))
+    ;; bare minimum
+    (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-punch)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-roll)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-spin-kick)))
+    ;; some trash
+    (set! n (deck-add-card-to-array! cards n (card-action card-trip)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-despair-trap)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-ice)))
+    n))
