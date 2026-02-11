@@ -361,6 +361,7 @@
   "deck-debug.o"
   "deck-input.o"
   "deck-execute.o"
+  "bitmap-test.o"
   ;; keep zoomer stuff loaded
   "target-racer-h.o"
   "racer-part.o"
