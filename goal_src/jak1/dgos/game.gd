@@ -360,6 +360,7 @@
   "deck-core.o"
   "deck-debug.o"
   "deck-input.o"
+  "deck-execute.o"
   ;; keep zoomer stuff loaded
   "target-racer-h.o"
   "racer-part.o"

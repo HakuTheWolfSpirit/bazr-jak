@@ -1,0 +1,244 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-execute.gc
+;; name in dgo: deck-execute
+;; dgos: GAME
+
+;; Card execution dispatch for the Deckbuilder mod.
+;; Each card auto-executes its full move sequence (no multi-press combos).
+;; Supports "any card in any slot" design.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Auto-chain flags
+;; Set when a card needs a mid-air follow-up (double-jump, flop).
+;; Checked in target-jump :trans to auto-trigger the next state.
+;; Cleared on return to ground (in deck-dispatch-buttons).
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-auto-double-jump* #f)
+(define *deck-auto-flop* #f)
+(define *deck-auto-uppercut* #f)
+(define *deck-auto-roll-jump* #f)
+(define *deck-uppercut-in-place* #f)
+(define *deck-duck-active-slot* -1)
+(define *deck-jump-active-slot* -1)
+(define *deck-attack-active-slot* -1)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Button-held tracking
+;; Maps active slot index to the correct gamepad button.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-slot-button-held? ((slot int))
+  "Check if the button for the given slot index is currently held."
+  (when (< slot 0) (return #f))
+  (let ((pad-num (-> *target* control unknown-cpad-info00 number)))
+    (cond
+      ((= slot 0) (cpad-hold? pad-num x))
+      ((= slot 1) (cpad-hold? pad-num square))
+      ((= slot 2) (cpad-hold? pad-num circle))
+      ((= slot 3) (cpad-hold? pad-num l1 r1))
+      (else #f))))
+
+(defun deck-duck-button-held? ()
+  "Check if the button for the active duck slot is being held."
+  (deck-slot-button-held? *deck-duck-active-slot*))
+
+(defun deck-jump-button-held? ()
+  "Check if the button for the active jump slot is being held.
+   Used by mod-var-jump to extend jump height on the correct button."
+  (deck-slot-button-held? *deck-jump-active-slot*))
+
+(defun deck-attack-button-held? ()
+  "Check if the button for the active attack slot is being held.
+   Used by punch combo to sustain forward velocity on the correct button."
+  (deck-slot-button-held? *deck-attack-active-slot*))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Physics-only guard checks
+;; (no deck gate, no button check)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defbehavior deck-physics-allow-jump? target ()
+  "Can Jak physically jump right now?"
+  (and (or (logtest? (-> self control status) (cshape-moving-flags onsurf))
+           (not (time-elapsed? (-> self control unknown-dword11) (-> *TARGET-bank* ground-timeout))))
+       (not (logtest? (-> self control unknown-surface01 flags) (surface-flags prevent-jump)))
+       (not (logtest? (-> self state-flags) (state-flags prevent-jump)))))
+
+(defbehavior deck-physics-allow-attack? target ()
+  "Can Jak physically punch right now?"
+  (and (not (logtest? (-> self state-flags) (state-flags prevent-attack)))
+       (not (logtest? (-> self control unknown-surface01 flags) (surface-flags prevent-attacks-during-launch-jump surf08)))))
+
+(defbehavior deck-physics-allow-kick? target ()
+  "Can Jak physically kick right now?"
+  (and (not (logtest? (-> self state-flags) (state-flags prevent-attack)))
+       (not (logtest? (-> self control unknown-surface01 flags) (surface-flags prevent-attacks-during-launch-jump surf09)))))
+
+(defbehavior deck-physics-allow-duck? target ()
+  "Can Jak physically duck right now?"
+  (and (logtest? (-> self control status) (cshape-moving-flags onsurf))
+       (not (logtest? (-> self water flags) (water-flags wt11 wt12)))
+       (not (logtest? (-> self state-flags) (state-flags prevent-duck)))))
+
+(defbehavior deck-physics-allow-roll? target ()
+  "Can Jak physically roll right now? (also requires movement)"
+  (and (logtest? (-> self control status) (cshape-moving-flags onsurf))
+       (!= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0)
+       (not (logtest? (-> self state-flags) (state-flags prevent-duck)))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Slot execution
+;; Each card is handled individually with the correct state transition.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defbehavior deck-try-execute-slot target ((slot int))
+  "Try to execute the card in the given hand slot.
+   Each card auto-executes its full move. If the go succeeds, this does not return (longjmp)."
+  (when (not (-> *deck* hand slot occupied)) (return 0))
+  (when (<= (-> *deck* hand slot card charges) 0) (return 0))
+  (let ((action (-> *deck* hand slot card action)))
+    ;; Trash cards: consume immediately (actual effects in Phase 6)
+    (when (card-is-trash? action)
+      (deck-use-charge! slot)
+      (return 0))
+
+    ;; === JUMP (basic single jump) ===
+    (when (= action (card-action card-jump))
+      (when (deck-physics-allow-jump?)
+        (deck-use-charge! slot)
+        (set! *deck-jump-active-slot* slot)
+        (go target-jump
+            (-> *TARGET-bank* jump-height-min)
+            (-> *TARGET-bank* jump-height-max)
+            (the-as surface #f)))
+      (return 0))
+
+    ;; === DOUBLE JUMP (auto-chain: jump → double-jump at apex for max height) ===
+    (when (= action (card-action card-double-jump))
+      (when (deck-physics-allow-jump?)
+        (deck-use-charge! slot)
+        (set! *deck-jump-active-slot* slot)
+        (set! *deck-auto-double-jump* #t)
+        (go target-jump
+            (-> *TARGET-bank* jump-height-min)
+            (-> *TARGET-bank* jump-height-max)
+            (the-as surface #f)))
+      (return 0))
+
+    ;; === HIGH JUMP (direct high-jump from standing) ===
+    (when (= action (card-action card-high-jump))
+      (when (deck-physics-allow-jump?)
+        (deck-use-charge! slot)
+        (set! *deck-jump-active-slot* slot)
+        (go target-high-jump
+            (-> *TARGET-bank* duck-jump-height-min)
+            (-> *TARGET-bank* duck-jump-height-max)
+            'duck))
+      (return 0))
+
+    ;; === ROLL JUMP (auto-chain: roll → wheel-flip jump at end of roll) ===
+    (when (= action (card-action card-roll-jump))
+      (when (deck-physics-allow-roll?)
+        (deck-use-charge! slot)
+        (set! *deck-jump-active-slot* slot)
+        (set! *deck-auto-roll-jump* #t)
+        (go target-wheel))
+      (return 0))
+
+    ;; === PUNCH (running attack, full 3-hit combo) ===
+    (when (= action (card-action card-punch))
+      (when (deck-physics-allow-attack?)
+        (deck-use-charge! slot)
+        (set! *deck-attack-active-slot* slot)
+        (go target-running-attack))
+      (return 0))
+
+    ;; === CROUCH UPPERCUT (direct uppercut in place, no punch) ===
+    ;; Bypasses the ground-phase wind-up (target-attack-uppercut) which doesn't work
+    ;; from standing — goes directly to the jump phase with animation set up in :enter.
+    (when (= action (card-action card-crouch-uppercut))
+      (when (deck-physics-allow-attack?)
+        (deck-use-charge! slot)
+        (set! *deck-uppercut-in-place* #t)
+        (go target-attack-uppercut-jump
+            (-> *TARGET-bank* attack-jump-height-min)
+            (-> *TARGET-bank* attack-jump-height-max)))
+      (return 0))
+
+    ;; === PUNCH UPPERCUT (punch first → auto-chain to uppercut with momentum) ===
+    (when (= action (card-action card-punch-uppercut))
+      (when (deck-physics-allow-attack?)
+        (deck-use-charge! slot)
+        (set! *deck-attack-active-slot* slot)
+        (set! *deck-auto-uppercut* #t)
+        (go target-running-attack))
+      (return 0))
+
+    ;; === SPIN KICK ===
+    (when (= action (card-action card-spin-kick))
+      (when (deck-physics-allow-kick?)
+        (deck-use-charge! slot)
+        (set! *deck-attack-active-slot* slot)
+        (go target-attack))
+      (return 0))
+
+    ;; === DIVE (auto-chain: jump → flop at apex) ===
+    (when (= action (card-action card-dive))
+      (when (deck-physics-allow-jump?)
+        (deck-use-charge! slot)
+        (set! *deck-jump-active-slot* slot)
+        (set! *deck-auto-flop* #t)
+        (go target-jump
+            (-> *TARGET-bank* jump-height-min)
+            (-> *TARGET-bank* jump-height-max)
+            (the-as surface #f)))
+      (return 0))
+
+    ;; === ROLL ===
+    (when (= action (card-action card-roll))
+      (when (deck-physics-allow-roll?)
+        (deck-use-charge! slot)
+        (go target-wheel))
+      (return 0))
+
+    ;; === FALLBACK: unhandled cards (tech cards not yet implemented, crouch, etc.) ===
+    ;; Auto-consume so the slot doesn't stay permanently blocked.
+    (deck-use-charge! slot))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Main button dispatch
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defbehavior deck-dispatch-buttons target ()
+  "Check each button and dispatch to card actions.
+   Called from target-stance and target-walk :trans blocks.
+   If a card executes, this triggers a go (never returns)."
+  ;; Clear auto-chain flags on ground (only valid during air/duck states)
+  (set! *deck-auto-double-jump* #f)
+  (set! *deck-auto-flop* #f)
+  (set! *deck-auto-uppercut* #f)
+  (set! *deck-auto-roll-jump* #f)
+  (set! *deck-uppercut-in-place* #f)
+  (set! *deck-duck-active-slot* -1)
+  (set! *deck-jump-active-slot* -1)
+  (set! *deck-attack-active-slot* -1)
+  (let ((pad-num (-> self control unknown-cpad-info00 number)))
+    ;; X button → slot 0
+    (when (recently-pressed? x)
+      (deck-try-execute-slot 0))
+    ;; Square button → slot 1
+    (when (cpad-pressed? pad-num square)
+      (deck-try-execute-slot 1))
+    ;; Circle button → slot 2
+    (when (recently-pressed? circle)
+      (deck-try-execute-slot 2))
+    ;; L1/R1 → slot 3
+    (when (recently-pressed? l1 r1)
+      (deck-try-execute-slot 3)))
+  (none))
+
+(none)

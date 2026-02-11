@@ -29,6 +29,20 @@
 
 (define-extern target-bonk-event-handler (function process int symbol event-message-block object :behavior target))
 
+;; og:preserve-this - Deckbuilder mod: forward declarations
+(define-extern deck-should-block-input? (function symbol))
+(define-extern deck-dispatch-buttons (function none :behavior target))
+(define-extern *deck-auto-double-jump* symbol)
+(define-extern *deck-auto-flop* symbol)
+(define-extern *deck-auto-uppercut* symbol)
+(define-extern deck-duck-button-held? (function symbol))
+(define-extern deck-jump-button-held? (function symbol))
+(define-extern deck-attack-button-held? (function symbol))
+(define-extern *deck-jump-active-slot* int)
+(define-extern *deck-attack-active-slot* int)
+(define-extern *deck-auto-roll-jump* symbol)
+(define-extern *deck-uppercut-in-place* symbol)
+
 ;; DECOMP BEGINS
 
 (defbehavior target-falling-anim target ((arg0 time-frame) (arg1 time-frame))
@@ -135,7 +149,11 @@
                                (= (-> self next-state name) 'target-flop-hit-ground)
                                (!= (-> self control unknown-spoolanim00) 'stuck)))
                  (set! (-> self event-hook) target-jump-event-handler)
-                 (when (and (cpad-hold? (-> self control unknown-cpad-info00 number) x) (can-jump? #f))
+                 ;; og:preserve-this - Deckbuilder: check dive card's button for flop bounce
+                 ;; Skip can-jump? when deck active (it's gated to #f); frame/state context is sufficient
+                 (when (if (deck-should-block-input?)
+                         (deck-jump-button-held?)
+                         (and (cpad-hold? (-> self control unknown-cpad-info00 number) x) (can-jump? #f)))
                    (ja-channel-set! 0)
                    (go target-high-jump
                        (-> *TARGET-bank* flop-jump-height-min)
@@ -240,6 +258,9 @@
         (set! (-> self control unknown-float81) 0.0)
         (remove-exit)
         (go target-walk))
+      ;; og:preserve-this - Deckbuilder: card-based button dispatch
+      (when (deck-should-block-input?)
+        (deck-dispatch-buttons))
       (when (and (cpad-hold? (-> self control unknown-cpad-info00 number) l1 r1) (can-duck?))
         (set! (-> self control unknown-float81) 0.0)
         (remove-exit)
@@ -388,6 +409,9 @@
         (target-effect-exit)
         (remove-exit)
         (go target-ice-walk))
+      ;; og:preserve-this - Deckbuilder: card-based button dispatch
+      (when (deck-should-block-input?)
+        (deck-dispatch-buttons))
       ;; og:preserve-this - High FPS Fix
       (if (and (recently-pressed? l1 r1)
                (and (time-elapsed? (-> *TARGET-bank* wheel-timeout) (-> self control unknown-dword30))
@@ -748,7 +772,16 @@
   :trans
     (behavior ()
       ((-> self state-hook))
-      (if (and (or (not (cpad-hold? (-> self control unknown-cpad-info00 number) l1 r1))
+      ;; og:preserve-this - Deckbuilder: auto-chain to uppercut from card
+      (when (and *deck-auto-uppercut* (can-exit-duck?))
+        (set! *deck-auto-uppercut* #f)
+        (go target-attack-uppercut
+            (-> *TARGET-bank* attack-jump-height-min)
+            (-> *TARGET-bank* attack-jump-height-max)))
+      ;; og:preserve-this - Deckbuilder: check slot button for duck hold
+      (if (and (or (not (if (deck-should-block-input?)
+                          (deck-duck-button-held?)
+                          (cpad-hold? (-> self control unknown-cpad-info00 number) l1 r1)))
                    (logtest? (-> self state-flags) (state-flags prevent-duck)))
                (let ((v1-13 (ja-group)))
                  (and (not (or (= v1-13 eichar-duck-roll-end-ja) (= v1-13 eichar-duck-roll-ja))) (can-exit-duck?))))
@@ -799,7 +832,16 @@
   :trans
     (behavior ()
       ((-> self state-hook))
-      (if (and (or (not (cpad-hold? (-> self control unknown-cpad-info00 number) l1 r1))
+      ;; og:preserve-this - Deckbuilder: auto-chain to uppercut from card
+      (when (and *deck-auto-uppercut* (can-exit-duck?))
+        (set! *deck-auto-uppercut* #f)
+        (go target-attack-uppercut
+            (-> *TARGET-bank* attack-jump-height-min)
+            (-> *TARGET-bank* attack-jump-height-max)))
+      ;; og:preserve-this - Deckbuilder: check slot button for duck hold
+      (if (and (or (not (if (deck-should-block-input?)
+                          (deck-duck-button-held?)
+                          (cpad-hold? (-> self control unknown-cpad-info00 number) l1 r1)))
                    (logtest? (-> self state-flags) (state-flags prevent-duck))
                    (and (logtest? (-> self water flags) (water-flags wt10))
                         (>= (- (- (-> self control trans y) (- (-> self water base-height) (-> self water wade-height)))) 2457.6)))
@@ -867,13 +909,37 @@
             (fmax (-> self control unknown-float123)
                   (* 0.003921569 (the float (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) abutton (abutton-idx x)))))) ;; og:preserve-this abutton indexing
       (target-falling-trans #f (the-as time-frame (if (ja-group? eichar-jump-loop-ja) 15 -1)))
-      (if (and (cpad-pressed? (-> self control unknown-cpad-info00 number) x)
+      ;; og:preserve-this - Deckbuilder: auto double-jump from card (triggers near apex for max height)
+      (when (and *deck-auto-double-jump*
+                 (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 2048.0)
+                 (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv)))
+                 (not (logtest? (-> self water flags) (water-flags wt09)))
+                 (not (logtest? (-> self state-flags) (state-flags prevent-jump))))
+        (set! *deck-auto-double-jump* #f)
+        (go target-double-jump (-> *TARGET-bank* double-jump-height-min) (-> *TARGET-bank* double-jump-height-max)))
+      ;; og:preserve-this - Deckbuilder: auto flop (dive card, triggers when descending)
+      (when (and *deck-auto-flop*
+                 (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 0.0)
+                 (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv)))
+                 (time-elapsed? (-> self control unknown-dword36) (the-as time-frame (-> *TARGET-bank* stuck-timeout)))
+                 (not (logtest? (-> self state-flags) (state-flags prevent-attack)))
+                 (not (logtest? (-> self control unknown-surface01 flags) (surface-flags prevent-attacks-during-launch-jump surf08))))
+        (set! *deck-auto-flop* #f)
+        (go target-flop
+            (the-as float 65502.96)
+            (the-as float -163840.0)
+            (the-as float (if (= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0) 0.0 68812.8))))
+      ;; og:preserve-this - Deckbuilder mod: gate mid-air double-jump
+      (if (and (not (deck-should-block-input?))
+               (cpad-pressed? (-> self control unknown-cpad-info00 number) x)
                (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 12288.0)
                (and (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv)))
                     (not (logtest? (-> self water flags) (water-flags wt09)))
                     (not (logtest? (-> self state-flags) (state-flags prevent-jump)))))
         (go target-double-jump (-> *TARGET-bank* double-jump-height-min) (-> *TARGET-bank* double-jump-height-max)))
-      (if (and (cpad-pressed? (-> self control unknown-cpad-info00 number) square)
+      ;; og:preserve-this - Deckbuilder mod: gate mid-air flop
+      (if (and (not (deck-should-block-input?))
+               (cpad-pressed? (-> self control unknown-cpad-info00 number) square)
                (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 26624.0)
                (and (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv)))
                     (time-elapsed? (-> self control unknown-dword36) (the-as time-frame (-> *TARGET-bank* stuck-timeout)))
@@ -883,7 +949,12 @@
             (the-as float 65502.96)
             (the-as float -163840.0)
             (the-as float (if (= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0) 0.0 68812.8))))
-      (mod-var-jump #t #t (cpad-hold? (-> self control unknown-cpad-info00 number) x) (-> self control transv))
+      ;; og:preserve-this - Deckbuilder: variable jump uses active slot's button, auto-extend for double-jump chain
+      (mod-var-jump #t #t (or *deck-auto-double-jump*
+                              (if (deck-should-block-input?)
+                                (deck-jump-button-held?)
+                                (cpad-hold? (-> self control unknown-cpad-info00 number) x)))
+                    (-> self control transv))
       (slide-down-test)
       (seek! (-> self control unknown-float122)
              (fmax 0.0 (fmin 1.0 (* 0.000048828126 (+ -10240.0 (-> self control unknown-float01)))))
@@ -955,7 +1026,9 @@
   :trans
     (behavior ()
       (target-falling-trans #f (the-as time-frame (if (ja-group? eichar-jump-loop-ja) 15 -1)))
-      (if (and (cpad-pressed? (-> self control unknown-cpad-info00 number) square)
+      ;; og:preserve-this - Deckbuilder mod: gate mid-air flop from double-jump
+      (if (and (not (deck-should-block-input?))
+               (cpad-pressed? (-> self control unknown-cpad-info00 number) square)
                (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 22118.4)
                (and (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv)))
                     (time-elapsed? (-> self control unknown-dword36) (the-as time-frame (-> *TARGET-bank* stuck-timeout)))
@@ -965,8 +1038,12 @@
             (the-as float 33775.48)
             (the-as float -122880.0)
             (the-as float (if (= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0) 0.0 68812.8))))
+      ;; og:preserve-this - Deckbuilder: variable double-jump uses active slot's button
       (if (!= (-> self state-time) (current-time))
-        (mod-var-jump #t #t (cpad-hold? (-> self control unknown-cpad-info00 number) x) (-> self control transv)))
+        (mod-var-jump #t #t (if (deck-should-block-input?)
+                              (deck-jump-button-held?)
+                              (cpad-hold? (-> self control unknown-cpad-info00 number) x))
+                      (-> self control transv)))
       (seek! (-> self control unknown-float122)
              (fmax 0.0 (fmin 1.0 (* 0.000048828126 (+ -10240.0 (-> self control unknown-float01)))))
              (seconds-per-frame)))
@@ -1012,7 +1089,9 @@
     (behavior ()
       (target-falling-trans #f (the-as time-frame (if (ja-group? eichar-jump-loop-ja) 15 -1)))
       ;; og:preserve-this - High FPS Fix
-      (if (and (recently-pressed? square)
+      ;; og:preserve-this - Deckbuilder mod: gate mid-air flop from wheel-flip
+      (if (and (not (deck-should-block-input?))
+               (recently-pressed? square)
                (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 73728.0)
                (and (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv)))
                     (time-elapsed? (-> self control unknown-dword36) (the-as time-frame (-> *TARGET-bank* stuck-timeout)))
@@ -1022,7 +1101,11 @@
             (the-as float 33775.48)
             (the-as float -122880.0)
             (the-as float (if (= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0) 0.0 68812.8))))
-      (mod-var-jump #t #t (cpad-hold? (-> self control unknown-cpad-info00 number) x) (-> self control transv))
+      ;; og:preserve-this - Deckbuilder: variable high-jump uses active slot's button
+      (mod-var-jump #t #t (if (deck-should-block-input?)
+                            (deck-jump-button-held?)
+                            (cpad-hold? (-> self control unknown-cpad-info00 number) x))
+                    (-> self control transv))
       (seek! (-> self control unknown-float122)
              (fmax 0.0 (fmin 1.0 (* 0.00012207031 (+ -2048.0 (-> self control unknown-float01)))))
              (seconds-per-frame)))
@@ -1226,8 +1309,8 @@
           (effect-control-method-10 (-> self skel effect) 'group-red-eco-spinkick (ja-frame-num 0) 74)
           (cpad-set-buzz! (-> *cpad-list* cpads 0) 1 153 (seconds 0.1))
           (level-hint-spawn (text-id misty-eco-red-first-use) "sksp0072" (the-as entity #f) *entity-pool* (game-task none)))
-        ;; og:preserve-this - High FPS Fix
-        (if (and (recently-pressed? x) (can-jump? #f))
+        ;; og:preserve-this - High FPS Fix, Deckbuilder: gate spin kick → jump interrupt
+        (if (and (not (deck-should-block-input?)) (recently-pressed? x) (can-jump? #f))
           (go target-jump (-> *TARGET-bank* jump-height-min) (-> *TARGET-bank* jump-height-max) (the-as surface #f)))
         (suspend)
         (ja :num! (seek! max (-> self control unknown-surface01 align-speed))))
@@ -1313,7 +1396,16 @@
                          (-> *TARGET-bank* smack-surface-height)
                          (the-as process #f)
                          target-hit))
-        (if (and (cpad-pressed? (-> self control unknown-cpad-info00 number) x)
+        ;; og:preserve-this - Deckbuilder: auto-chain punch → uppercut from card
+        (when (and *deck-auto-uppercut*
+                   (time-elapsed? (-> self state-time) (seconds 0.1))
+                   (not (logtest? (-> self state-flags) (state-flags prevent-jump prevent-attack)))
+                   (not (logtest? (-> self control unknown-surface01 flags) (surface-flags prevent-attacks-during-launch-jump))))
+          (set! *deck-auto-uppercut* #f)
+          (go target-attack-uppercut (-> *TARGET-bank* attack-jump-height-min) (-> *TARGET-bank* attack-jump-height-max)))
+        ;; og:preserve-this - Deckbuilder: gate vanilla X-to-uppercut combo
+        (if (and (not (deck-should-block-input?))
+                 (cpad-pressed? (-> self control unknown-cpad-info00 number) x)
                  (and (< 4096.0 (-> self control unknown-float01))
                       (or (time-elapsed? (-> self state-time) (seconds 0.1))
                           (not (logtest? (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) button0-abs 0) (pad-buttons square))))
@@ -1356,7 +1448,10 @@
               ((and (nonzero? (-> self control unknown-uint30))
                     (>= (the-as uint (- (current-time) (the-as int (-> self control unknown-uint30)))) (the-as uint 12)))
                (set-forward-vel (the-as float 0.0)))
-              ((and (not (cpad-hold? (-> self control unknown-cpad-info00 number) square))
+              ;; og:preserve-this - Deckbuilder: check active slot's button for combo hold
+              ((and (not (if (deck-should-block-input?)
+                           (deck-attack-button-held?)
+                           (cpad-hold? (-> self control unknown-cpad-info00 number) square)))
                     (time-elapsed? (-> self state-time) (seconds 0.05)))
                (if (= (-> self control ground-pat material) (pat-material ice))
                  (set-forward-vel (fmax 32768.0 (* 0.8 (-> self control unknown-float01))))
@@ -1523,6 +1618,13 @@
     (behavior ((arg0 float) (arg1 float))
       (if (and (= (-> self control ground-pat material) (pat-material ice)) (< 32768.0 (-> self control unknown-float01)))
         (set-forward-vel (the-as float 32768.0)))
+      ;; og:preserve-this - Deckbuilder: in-place uppercut bypasses wind-up, set up animation and zero momentum
+      (when *deck-uppercut-in-place*
+        (ja-channel-set! 1)
+        (ja :group! eichar-attack-uppercut-ja :num! (identity (ja-aframe (the-as float 7.0) 0)))
+        (set-forward-vel (the-as float 0.0))
+        (set! (-> self control transv x) 0.0)
+        (set! (-> self control transv z) 0.0))
       (set-time! (-> self state-time))
       (init-var-jump arg0 arg1 (the-as vector #t) (the-as vector #f) (-> self control transv))
       (logclear! (-> self control status) (cshape-moving-flags onsurf onground tsurf))
@@ -1532,8 +1634,14 @@
   :exit target-exit
   :trans
     (behavior ()
-      (if (logtest? (-> self control status) (cshape-moving-flags onsurf)) (go target-hit-ground #f))
-      (when (and (cpad-pressed? (-> self control unknown-cpad-info00 number) square)
+      ;; og:preserve-this - Deckbuilder: grace period for in-place uppercut (no forward vel → needs time to clear ground on slopes)
+      (if (and (logtest? (-> self control status) (cshape-moving-flags onsurf))
+               (or (not *deck-uppercut-in-place*)
+                   (time-elapsed? (-> self state-time) (seconds 0.1))))
+        (go target-hit-ground #f))
+      ;; og:preserve-this - Deckbuilder mod: gate mid-air buttons from uppercut-jump
+      (when (and (not (deck-should-block-input?))
+                 (cpad-pressed? (-> self control unknown-cpad-info00 number) square)
                  (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 22118.4)
                  (and (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv)))
                       (time-elapsed? (-> self control unknown-dword36) (the-as time-frame (-> *TARGET-bank* stuck-timeout)))
@@ -1545,12 +1653,14 @@
             (the-as float 65502.96)
             (the-as float -163840.0)
             (the-as float (if (= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0) 0.0 68812.8))))
-      (if (and (cpad-pressed? (-> self control unknown-cpad-info00 number) circle)
+      (if (and (not (deck-should-block-input?))
+               (cpad-pressed? (-> self control unknown-cpad-info00 number) circle)
                (can-feet?)
                (ja-group? eichar-attack-uppercut-ja)
                (>= (ja-aframe-num 0) 12.0))
         (go target-attack-air 'uppercut))
-      (mod-var-jump #t #t (cpad-hold? (-> self control unknown-cpad-info00 number) x) (-> self control transv))
+      ;; og:preserve-this - Deckbuilder: auto-extend uppercut jump for max height
+      (mod-var-jump #t #t (or (deck-should-block-input?) (cpad-hold? (-> self control unknown-cpad-info00 number) x)) (-> self control transv))
       (when (and (= (-> self fact eco-type) (pickup-type eco-red)) (>= (-> self fact eco-level) 1.0))
         (effect-control-method-10 (-> self skel effect) 'group-red-eco-spinkick (ja-frame-num 0) 23)
         (cpad-set-buzz! (-> *cpad-list* cpads 0) 1 153 (seconds 0.1)))
@@ -1755,7 +1865,8 @@
   :trans
     (behavior ()
       (when (!= (-> self control unknown-spoolanim00) 'stuck)
-        (if (and (cpad-pressed? (-> self control unknown-cpad-info00 number) circle) (can-feet?)) (go target-attack-air 'flop)))
+        ;; og:preserve-this - Deckbuilder: gate circle → attack-air after flop landing
+        (if (and (not (deck-should-block-input?)) (cpad-pressed? (-> self control unknown-cpad-info00 number) circle) (can-feet?)) (go target-attack-air 'flop)))
       (when (and (and (= (-> self fact eco-type) (pickup-type eco-red)) (>= (-> self fact eco-level) 1.0))
                  (not (time-elapsed? (-> self state-time) (seconds 0.25))))
         (effect-control-method-10 (-> self skel effect)
@@ -1829,6 +1940,10 @@
             (suspend)
             (ja :num! (seek!))
             (set! f30-0 (* f30-0 (fmin 1.0 (-> self control unknown-float140))))))
+        ;; og:preserve-this - Deckbuilder: auto-chain roll → wheel-flip for roll-jump card
+        (when *deck-auto-roll-jump*
+          (set! *deck-auto-roll-jump* #f)
+          (go target-wheel-flip (-> *TARGET-bank* wheel-flip-height) (-> *TARGET-bank* wheel-flip-dist)))
         (if (and (or (not (time-elapsed? (the-as time-frame gp-0) (-> *TARGET-bank* wheel-jump-pre-window)))
                      (cpad-pressed? (-> self control unknown-cpad-info00 number) x))
                  (can-jump? 'target-wheel-flip))

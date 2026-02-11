@@ -2124,6 +2124,7 @@
  "mods/deck-core.gc"
  "mods/deck-debug.gc"
  "mods/deck-input.gc"
+ "mods/deck-execute.gc"
 )
 
 (goal-src "levels/test-zone/test-zone-obs.gc" "process-drawable")

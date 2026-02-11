@@ -12,6 +12,23 @@
 ;; Debug menu callback functions
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+(defun-debug deck-debug-init-mono! ((action card-action))
+  "Init deck with DECK-MAX-CARDS copies of a single card action."
+  (deck-clear-state!)
+  (set! (-> *deck* seed) (the uint 12345))
+  (set! (-> *deck* rng-state) (the uint 12345))
+  (deck-rng-init (the uint 12345))
+  (let ((cards (the (inline-array deck-card) (-> *deck* cards)))
+        (n 0))
+    (dotimes (i DECK-MAX-CARDS)
+      (set! n (deck-add-card-to-array! cards n action)))
+    (set! (-> *deck* card-count) n))
+  (dotimes (i HAND-SIZE)
+    (deck-draw-into-slot! i))
+  (set! (-> *deck* initialized) #t)
+  (format 0 "Deckbuilder: mono-init ~S x~D~%" (card-get-name action) (+ (-> *deck* card-count) HAND-SIZE))
+  (none))
+
 (defun-debug deck-debug-init-default ((arg0 object) (arg1 object))
   "Init deck with seed 12345 and the current preset."
   (deck-init! (the uint 12345) *deck-starter-preset*)
@@ -45,8 +62,56 @@
   *deck-starter-preset*)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Test deck callbacks (255x single card)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug deck-debug-test-jump ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-jump)) (the-as object #t))
+
+(defun-debug deck-debug-test-double-jump ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-double-jump)) (the-as object #t))
+
+(defun-debug deck-debug-test-punch ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-punch)) (the-as object #t))
+
+(defun-debug deck-debug-test-spin-kick ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-spin-kick)) (the-as object #t))
+
+(defun-debug deck-debug-test-dive ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-dive)) (the-as object #t))
+
+(defun-debug deck-debug-test-roll ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-roll)) (the-as object #t))
+
+(defun-debug deck-debug-test-roll-jump ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-roll-jump)) (the-as object #t))
+
+(defun-debug deck-debug-test-crouch-uppercut ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-crouch-uppercut)) (the-as object #t))
+
+(defun-debug deck-debug-test-punch-uppercut ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-punch-uppercut)) (the-as object #t))
+
+(defun-debug deck-debug-test-high-jump ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-high-jump)) (the-as object #t))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug debug-menu-make-test-decks-menu ((ctx debug-menu-context))
+  (let ((menu (new 'debug 'debug-menu ctx "Test Decks")))
+    (debug-menu-append-item menu (new-dm-func "255x Jump" #f deck-debug-test-jump))
+    (debug-menu-append-item menu (new-dm-func "255x Double Jump" #f deck-debug-test-double-jump))
+    (debug-menu-append-item menu (new-dm-func "255x Punch" #f deck-debug-test-punch))
+    (debug-menu-append-item menu (new-dm-func "255x Spin Kick" #f deck-debug-test-spin-kick))
+    (debug-menu-append-item menu (new-dm-func "255x Dive" #f deck-debug-test-dive))
+    (debug-menu-append-item menu (new-dm-func "255x Roll" #f deck-debug-test-roll))
+    (debug-menu-append-item menu (new-dm-func "255x Roll Jump" #f deck-debug-test-roll-jump))
+    (debug-menu-append-item menu (new-dm-func "255x Crouch Uppercut" #f deck-debug-test-crouch-uppercut))
+    (debug-menu-append-item menu (new-dm-func "255x Punch Uppercut" #f deck-debug-test-punch-uppercut))
+    (debug-menu-append-item menu (new-dm-func "255x High Jump" #f deck-debug-test-high-jump))
+    (new-dm-submenu "Test Decks" menu)))
 
 (defun-debug debug-menu-make-deckbuilder-menu ((ctx debug-menu-context))
   (let ((deck-menu (new 'debug 'debug-menu ctx "Deckbuilder")))
@@ -59,6 +124,8 @@
     (debug-menu-append-item deck-menu (new-dm-func "Print Deck" #f deck-debug-print))
     (debug-menu-append-item deck-menu (new-dm-func "Add Jump Card" #f deck-debug-add-jump))
     (debug-menu-append-item deck-menu (new-dm-func "Add Random Card" #f deck-debug-add-random))
+    ;; test decks submenu
+    (debug-menu-append-item deck-menu (debug-menu-make-test-decks-menu ctx))
     ;; return as submenu item
     (new-dm-submenu "Deckbuilder" deck-menu)))
 
