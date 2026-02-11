@@ -216,10 +216,62 @@
         (go target-wheel))
       (return 0))
 
+    ;; === LAUNCHPAD JUMP (high vertical launch from standing) ===
+    (when (= action (card-action card-launchpad-jump))
+      (when (deck-physics-allow-jump?)
+        (deck-use-charge! slot)
+        (set! *deck-jump-active-slot* slot)
+        (set-forward-vel (the-as float 0.0))
+        (go target-high-jump
+            *deck-launchpad-jump-height*
+            *deck-launchpad-jump-height*
+            'launch))
+      (return 0))
+
+    ;; === YELLOW ECO SHOT (fire one yellow eco projectile) ===
+    ;; Set eco fields directly (no pickup-collectable!) so eco bar doesn't fill.
+    ;; Short timeout ensures eco clears after the shot animation finishes.
+    (when (= action (card-action card-yellow-eco-shot))
+      (when (deck-physics-allow-attack?)
+        (deck-use-charge! slot)
+        (set! (-> *target* fact eco-type) (pickup-type eco-yellow))
+        (set! (-> *target* fact eco-level) 1.0)
+        (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
+        (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 1)))
+        (go target-yellow-blast))
+      (return 0))
+
+    ;; === BLUE ECO CHARGE (grant single blue eco via vanilla pickup) ===
+    (when (= action (card-action card-blue-eco-charge))
+      (deck-use-charge! slot)
+      (pickup-collectable! (-> *target* fact) (pickup-type eco-blue) 1.0 (the-as handle #f))
+      (return 0))
+
     ;; === FALLBACK: unhandled cards (tech cards not yet implemented, crouch, etc.) ===
     ;; Auto-consume so the slot doesn't stay permanently blocked.
     (deck-use-charge! slot))
   (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Goggles helper
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defbehavior deck-try-goggles-yellow-shot target ()
+  "Check if any slot has a yellow eco shot card and its button was pressed.
+   If found, use the charge and return #t. Otherwise return #f.
+   Called from target-look-around :trans in target2.gc."
+  (let ((pad-num (-> self control unknown-cpad-info00 number)))
+    (dotimes (slot HAND-SIZE)
+      (when (and (-> *deck* hand slot occupied)
+                 (> (-> *deck* hand slot card charges) 0)
+                 (= (-> *deck* hand slot card action) (card-action card-yellow-eco-shot))
+                 (or (and (= slot 0) (cpad-pressed? pad-num x))
+                     (and (= slot 1) (cpad-pressed? pad-num square))
+                     (and (= slot 2) (cpad-pressed? pad-num circle))
+                     (and (= slot 3) (or (cpad-pressed? pad-num l1) (cpad-pressed? pad-num r1)))))
+        (deck-use-charge! slot)
+        (return #t))))
+  #f)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Main button dispatch
@@ -240,17 +292,23 @@
   (set! *deck-jump-active-slot* -1)
   (set! *deck-attack-active-slot* -1)
   (let ((pad-num (-> self control unknown-cpad-info00 number)))
+    ;; Launch pad bypass: if launch flag is set, do vanilla jump (bypasses card dispatch)
+    ;; recently-pressed? provides input buffering for launch pad timing
+    (when (and (= (-> self control unknown-symbol40) 'launch)
+               (recently-pressed? x)
+               (not (logtest? (-> self state-flags) (state-flags prevent-jump))))
+      (go target-jump (-> *TARGET-bank* jump-height-min) (-> *TARGET-bank* jump-height-max) (the-as surface #f)))
     ;; X button → slot 0
-    (when (recently-pressed? x)
+    (when (cpad-pressed? pad-num x)
       (deck-try-execute-slot 0))
     ;; Square button → slot 1
     (when (cpad-pressed? pad-num square)
       (deck-try-execute-slot 1))
     ;; Circle button → slot 2
-    (when (recently-pressed? circle)
+    (when (cpad-pressed? pad-num circle)
       (deck-try-execute-slot 2))
     ;; L1/R1 → slot 3
-    (when (recently-pressed? l1 r1)
+    (when (or (cpad-pressed? pad-num l1) (cpad-pressed? pad-num r1))
       (deck-try-execute-slot 3)))
   (none))
 

@@ -6,8 +6,9 @@
 (require "engine/target/target.gc")
 (declare-type first-person-hud process)
 
-;; og:preserve-this - Deckbuilder mod: forward-declare input gate
+;; og:preserve-this - Deckbuilder mod: forward-declare input gate + goggles helper
 (define-extern deck-should-block-input? (function symbol))
+(define-extern deck-try-goggles-yellow-shot (function symbol :behavior target))
 
 ;; DECOMP BEGINS
 
@@ -350,6 +351,24 @@
              (vf5 :class vf)
              (vf6 :class vf))
         (init-vf0-vector)
+        ;; og:preserve-this - Deckbuilder: yellow eco shot card from goggles
+        (when (and (deck-should-block-input?)
+                   (time-elapsed? (-> self control unknown-dword82) (seconds 0.5))
+                   (not *pause-lock*)
+                   (deck-try-goggles-yellow-shot))
+          (let ((vel (vector-float*! (new-stack-vector0)
+                                     (-> *math-camera* inv-camera-rot vector 2)
+                                     (the-as float (-> *TARGET-bank* yellow-projectile-speed))))
+                (pos (vector-float*! (new-stack-vector0) (-> *math-camera* inv-camera-rot vector 2) 8192.0)))
+            (vector+float*! pos pos (-> *math-camera* inv-camera-rot vector 1) (the-as float -2048.0))
+            (vector+! pos pos (camera-pos))
+            (let ((proc (get-process *default-dead-pool* projectile-yellow #x4000)))
+              (when proc
+                (let ((t9-a (method-of-type projectile-yellow activate)))
+                  (t9-a (the-as projectile-yellow proc) self 'projectile-yellow (the-as pointer #x70004000)))
+                (run-now-in-process proc projectile-init-by-other (-> self entity) pos vel 40 #f)
+                (-> proc ppointer))))
+          (set-time! (-> self control unknown-dword82)))
         ;; og:preserve-this - High FPS Fix
         (when (and (recently-pressed? r2 circle square)
                    (and (= (-> self fact eco-type) (pickup-type eco-yellow)) (>= (-> self fact eco-level) 1.0))
@@ -751,9 +770,9 @@
         (send-event *camera* 'damp-up)))
   :trans
     (behavior ()
-      ;; og:preserve-this - Deckbuilder mod: gate edge-grab jump
-      (when (and (not (deck-should-block-input?))
-                 (time-elapsed? (-> self state-time) (seconds 0.2))
+      ;; og:preserve-this - Deckbuilder mod: edge-grab always allows pull-up/release
+      ;; (card dispatch only runs in stance/walk, so no card conflict here)
+      (when (and (time-elapsed? (-> self state-time) (seconds 0.2))
                  ;; og:preserve-this - High FPS Fix
                  (recently-pressed? x)
                  (not (logtest? (-> self state-flags) (state-flags prevent-jump))))

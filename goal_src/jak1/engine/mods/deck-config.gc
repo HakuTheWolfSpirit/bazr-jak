@@ -33,6 +33,7 @@
 (define *deck-boosted-uppercut-forward-vel* 276480.0) ;; boosted forward velocity for flat ground (ledge scenarios stay natural)
 (define *deck-charges-fly* 10)            ;; 1 charge = 1 second of flight
 (define *deck-charges-launchpad-jump* 3)
+(define *deck-launchpad-jump-height* 163840.0)  ;; same as vanilla launch pad default (meters 40)
 (define *deck-charges-quad-jump* 3)
 (define *deck-charges-blue-eco-charge* 3)
 (define *deck-charges-blue-eco-full* 2)

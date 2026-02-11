@@ -98,6 +98,15 @@
 (defun-debug deck-debug-test-boosted-uppercut ((arg0 object) (arg1 object))
   (deck-debug-init-mono! (card-action card-boosted-uppercut)) (the-as object #t))
 
+(defun-debug deck-debug-test-launchpad-jump ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-launchpad-jump)) (the-as object #t))
+
+(defun-debug deck-debug-test-yellow-eco-shot ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-yellow-eco-shot)) (the-as object #t))
+
+(defun-debug deck-debug-test-blue-eco-charge ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-blue-eco-charge)) (the-as object #t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -115,6 +124,9 @@
     (debug-menu-append-item menu (new-dm-func "255x Punch Uppercut" #f deck-debug-test-punch-uppercut))
     (debug-menu-append-item menu (new-dm-func "255x High Jump" #f deck-debug-test-high-jump))
     (debug-menu-append-item menu (new-dm-func "255x Boosted Uppercut" #f deck-debug-test-boosted-uppercut))
+    (debug-menu-append-item menu (new-dm-func "255x Launchpad Jump" #f deck-debug-test-launchpad-jump))
+    (debug-menu-append-item menu (new-dm-func "255x Yellow Eco Shot" #f deck-debug-test-yellow-eco-shot))
+    (debug-menu-append-item menu (new-dm-func "255x Blue Eco Charge" #f deck-debug-test-blue-eco-charge))
     (new-dm-submenu "Test Decks" menu)))
 
 (defun-debug debug-menu-make-deckbuilder-menu ((ctx debug-menu-context))
