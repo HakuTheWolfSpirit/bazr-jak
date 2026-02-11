@@ -8,6 +8,9 @@
 ;; Debug menu entries for the Deckbuilder mod.
 (declare-file (debug))
 
+;; forward declaration (deck-select.gc compiles after this file)
+(define-extern deck-select-open! (function none))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Debug menu callback functions
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -53,6 +56,11 @@
 (defun-debug deck-debug-add-random ((arg0 object) (arg1 object))
   "Add a random weighted card to the deck."
   (deck-add-card! (card-random-weighted))
+  (the-as object #t))
+
+(defun-debug deck-debug-open-select ((arg0 object) (arg1 object))
+  "Open the card selection screen."
+  (deck-select-open!)
   (the-as object #t))
 
 (defun-debug deck-debug-preset-callback ((arg0 (pointer int32)) (arg1 debug-menu-msg))
@@ -156,6 +164,8 @@
     (debug-menu-append-item deck-menu (new-dm-func "Print Deck" #f deck-debug-print))
     (debug-menu-append-item deck-menu (new-dm-func "Add Jump Card" #f deck-debug-add-jump))
     (debug-menu-append-item deck-menu (new-dm-func "Add Random Card" #f deck-debug-add-random))
+    ;; card selection screen
+    (debug-menu-append-item deck-menu (new-dm-func "Card Select Screen" #f deck-debug-open-select))
     ;; test decks submenu
     (debug-menu-append-item deck-menu (debug-menu-make-test-decks-menu ctx))
     ;; return as submenu item

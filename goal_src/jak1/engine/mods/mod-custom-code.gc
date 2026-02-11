@@ -23,12 +23,17 @@
 
 ;; forward declaration for bitmap overlay (defined in bitmap-test.gc)
 (define-extern bitmap-render (function none))
+;; forward declaration for card selection screen (defined in deck-select.gc)
+(define-extern deck-select-render (function none))
 
 (defun runs-every-frame ()
   ;;(increase-power-cell-by-one) This is a call to increase-power-cell-by-one defined in mod-common-functions.gc
   (if *show-input-display* (input-display-on) (input-display-off))
   ;; bitmap overlay
   (bitmap-render)
+  ;; card selection screen overlay
+  (when *debug-segment*
+    (deck-select-render))
   ;; ensure orb-placer is spawned/killed as requested, debug menu is updated
   (when *debug-segment*
     (orb-placer-maintenance))

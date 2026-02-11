@@ -88,3 +88,10 @@
 (define *deck-weight-common* 60)
 (define *deck-weight-uncommon* 30)
 (define *deck-weight-rare* 10)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Selection screen state
+;; Defined here so all deck files can see it.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-select-active* #f)

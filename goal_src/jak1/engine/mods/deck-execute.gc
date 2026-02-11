@@ -337,6 +337,8 @@
   "Check each button and dispatch to card actions.
    Called from target-stance and target-walk :trans blocks.
    If a card executes, this triggers a go (never returns)."
+  ;; Block dispatch while card selection screen is open
+  (when *deck-select-active* (return 0))
   ;; Clear auto-chain flags on ground (only valid during air/duck states)
   (set! *deck-auto-double-jump* #f)
   (set! *deck-auto-flop* #f)

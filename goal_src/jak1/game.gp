@@ -2125,6 +2125,7 @@
  "mods/deck-debug.gc"
  "mods/deck-input.gc"
  "mods/deck-execute.gc"
+ "mods/deck-select.gc"
  "mods/bitmap-test.gc"
 )
 

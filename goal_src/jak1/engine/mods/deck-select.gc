@@ -1,0 +1,164 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-select.gc
+;; name in dgo: deck-select
+;; dgos: GAME
+
+;; Card selection screen for the Deckbuilder mod.
+;; "Pick 1 of 3" roguelike reward screen.
+(declare-file (debug))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Selection screen state
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; *deck-select-active* is defined in deck-config.gc (early compilation order)
+(define *deck-select-cursor* 0)
+(define *deck-select-choice-0* (card-action card-none))
+(define *deck-select-choice-1* (card-action card-none))
+(define *deck-select-choice-2* (card-action card-none))
+(define *deck-select-input-timer* 0)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Layout constants
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defconstant SELECT-CARD-W 100)
+(defconstant SELECT-CARD-H 100)
+(defconstant SELECT-CARD-Y 55)
+;; Three cards centered: total = 3*100 + 2*30 = 360, left margin = (512-360)/2 = 76
+(defconstant SELECT-CARD-X0 76)
+(defconstant SELECT-CARD-X1 206)
+(defconstant SELECT-CARD-X2 336)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Background colors
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *select-bg-selected* (new 'static 'rgba :r #x20 :g #x60 :b #x80 :a #x80))
+(define *select-bg-normal* (new 'static 'rgba :r #x20 :g #x20 :b #x30 :a #x80))
+(define *select-bg-dim* (new 'static 'rgba :r #x00 :g #x00 :b #x00 :a #x60))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Helpers
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug card-get-rarity-name ((action card-action))
+  "Return a display string for a card's rarity."
+  (case (card-get-rarity action)
+    (((card-rarity card-rarity-common)) "Common")
+    (((card-rarity card-rarity-uncommon)) "Uncommon")
+    (((card-rarity card-rarity-rare)) "Rare")
+    (else "???")))
+
+(defun-debug deck-select-get-choice ((idx int))
+  "Return the card-action for choice index 0-2."
+  (cond
+    ((= idx 0) *deck-select-choice-0*)
+    ((= idx 1) *deck-select-choice-1*)
+    (else *deck-select-choice-2*)))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Open / close
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug deck-select-open! ()
+  "Generate 3 random cards and open the selection screen."
+  (when (not (-> *deck* initialized))
+    (format 0 "Deckbuilder: deck not initialized, cannot open selection~%")
+    (return 0))
+  (set! *deck-select-choice-0* (card-random-weighted))
+  (set! *deck-select-choice-1* (card-random-weighted))
+  (set! *deck-select-choice-2* (card-random-weighted))
+  (set! *deck-select-cursor* 0)
+  (set! *deck-select-input-timer* 10)
+  (set! *deck-select-active* #t)
+  (format 0 "Deckbuilder: selection opened [~S, ~S, ~S]~%"
+          (card-get-name *deck-select-choice-0*)
+          (card-get-name *deck-select-choice-1*)
+          (card-get-name *deck-select-choice-2*))
+  (none))
+
+(defun-debug deck-select-confirm! ()
+  "Confirm the currently highlighted card, add it to the deck, and close."
+  (let ((chosen (deck-select-get-choice *deck-select-cursor*)))
+    (deck-add-card! chosen)
+    (format 0 "Deckbuilder: selected ~S~%" (card-get-name chosen)))
+  (set! *deck-select-active* #f)
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Draw one card panel
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug deck-select-draw-card ((buf dma-buffer) (action card-action) (x int) (y int) (selected symbol))
+  "Draw a single card panel at the given position."
+  ;; background rectangle
+  (let ((bg-color (if selected *select-bg-selected* *select-bg-normal*)))
+    (draw-sprite2d-xy buf x y SELECT-CARD-W SELECT-CARD-H bg-color))
+  ;; cyan border for selected card
+  (when selected
+    (draw-sprite2d-xy buf x y SELECT-CARD-W 2 *color-cyan*)
+    (draw-sprite2d-xy buf x (+ y (- SELECT-CARD-H 2)) SELECT-CARD-W 2 *color-cyan*)
+    (draw-sprite2d-xy buf x y 2 SELECT-CARD-H *color-cyan*)
+    (draw-sprite2d-xy buf (+ x (- SELECT-CARD-W 2)) y 2 SELECT-CARD-H *color-cyan*))
+  ;; text
+  (let ((text-color (if selected (font-color menu-selected) (font-color menu)))
+        (cx (+ x (/ SELECT-CARD-W 2))))
+    ;; card name
+    (draw-string-xy (card-get-name action) buf cx (+ y 20)
+                    text-color (font-flags shadow kerning middle))
+    ;; rarity
+    (draw-string-xy-scaled (card-get-rarity-name action) buf cx (+ y 50)
+                           text-color (font-flags shadow kerning middle) 0.75)
+    ;; charges
+    (let ((charges (card-get-base-charges action)))
+      (draw-string-xy-scaled (string-format "x~D charges" charges) buf cx (+ y 70)
+                             text-color (font-flags shadow kerning middle) 0.6)))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Main render + input
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug deck-select-render ()
+  "Render the card selection screen overlay. Called every frame."
+  (when (not *deck-select-active*)
+    (return 0))
+  ;; decrement input cooldown
+  (when (> *deck-select-input-timer* 0)
+    (+! *deck-select-input-timer* -1))
+  ;; handle input after cooldown
+  (when (<= *deck-select-input-timer* 0)
+    (when (cpad-pressed? 0 left)
+      (+! *deck-select-cursor* -1)
+      (when (< *deck-select-cursor* 0)
+        (set! *deck-select-cursor* 2)))
+    (when (cpad-pressed? 0 right)
+      (+! *deck-select-cursor* 1)
+      (when (> *deck-select-cursor* 2)
+        (set! *deck-select-cursor* 0)))
+    (when (cpad-pressed? 0 x)
+      (deck-select-confirm!)
+      (return 0))
+    (when (cpad-pressed? 0 triangle)
+      (set! *deck-select-active* #f)
+      (return 0)))
+  ;; render
+  (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf))
+                                (bucket-id debug-no-zbuf))
+    ;; dim overlay
+    (draw-sprite2d-xy buf 0 0 512 224 *select-bg-dim*)
+    ;; title
+    (draw-string-xy "CHOOSE A CARD" buf 256 25
+                    (font-color menu-selected) (font-flags shadow kerning middle large))
+    ;; 3 card panels
+    (deck-select-draw-card buf *deck-select-choice-0* SELECT-CARD-X0 SELECT-CARD-Y (= *deck-select-cursor* 0))
+    (deck-select-draw-card buf *deck-select-choice-1* SELECT-CARD-X1 SELECT-CARD-Y (= *deck-select-cursor* 1))
+    (deck-select-draw-card buf *deck-select-choice-2* SELECT-CARD-X2 SELECT-CARD-Y (= *deck-select-cursor* 2))
+    ;; instructions
+    (draw-string-xy-scaled "D-Pad: Navigate    X: Select    Triangle: Cancel"
+                           buf 256 185
+                           (font-color default) (font-flags shadow kerning middle) 0.6))
+  (none))
