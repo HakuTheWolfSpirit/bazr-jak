@@ -29,6 +29,8 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define *deck-charges-boosted-uppercut* 3)
+(define *deck-boosted-uppercut-height-factor* 1.4)   ;; vertical boost (1.0 = normal uppercut height)
+(define *deck-boosted-uppercut-forward-vel* 276480.0) ;; boosted forward velocity for flat ground (ledge scenarios stay natural)
 (define *deck-charges-fly* 10)            ;; 1 charge = 1 second of flight
 (define *deck-charges-launchpad-jump* 3)
 (define *deck-charges-quad-jump* 3)

@@ -42,6 +42,9 @@
 (define-extern *deck-attack-active-slot* int)
 (define-extern *deck-auto-roll-jump* symbol)
 (define-extern *deck-uppercut-in-place* symbol)
+(define-extern *deck-auto-air-attack* symbol)
+(define-extern *deck-boosted-uppercut-height-factor* float)
+(define-extern *deck-boosted-uppercut-forward-vel* float)
 
 ;; DECOMP BEGINS
 
@@ -1402,7 +1405,15 @@
                    (not (logtest? (-> self state-flags) (state-flags prevent-jump prevent-attack)))
                    (not (logtest? (-> self control unknown-surface01 flags) (surface-flags prevent-attacks-during-launch-jump))))
           (set! *deck-auto-uppercut* #f)
-          (go target-attack-uppercut (-> *TARGET-bank* attack-jump-height-min) (-> *TARGET-bank* attack-jump-height-max)))
+          (if *deck-auto-air-attack*
+            ;; Boosted uppercut: higher launch to compensate for missing ledge elevation
+            (go target-attack-uppercut
+                (* *deck-boosted-uppercut-height-factor* (-> *TARGET-bank* attack-jump-height-min))
+                (* *deck-boosted-uppercut-height-factor* (-> *TARGET-bank* attack-jump-height-max)))
+            ;; Normal punch-uppercut: vanilla height
+            (go target-attack-uppercut
+                (-> *TARGET-bank* attack-jump-height-min)
+                (-> *TARGET-bank* attack-jump-height-max))))
         ;; og:preserve-this - Deckbuilder: gate vanilla X-to-uppercut combo
         (if (and (not (deck-should-block-input?))
                  (cpad-pressed? (-> self control unknown-cpad-info00 number) x)
@@ -1595,8 +1606,17 @@
       (set-time! (-> self state-time))
       (target-start-attack)
       (target-danger-set! 'uppercut #f)
-      (set! (-> self control unknown-surface00) *turn-around-mods*))
-  :exit target-exit
+      (set! (-> self control unknown-surface00) *turn-around-mods*)
+      ;; og:preserve-this - Deckbuilder: raise wind-up surface cap for boosted uppercut
+      ;; Only raise transv-max to prevent clamping ledge walk-off momentum.
+      ;; Leave target-speed and fric at vanilla so flat ground velocity stays natural (~40960).
+      (when *deck-auto-air-attack*
+        (set! (-> *turn-around-mods* transv-max) *deck-boosted-uppercut-forward-vel*)))
+  :exit
+    (behavior ()
+      ;; og:preserve-this - Deckbuilder: restore wind-up surface after boosted uppercut
+      (set! (-> *turn-around-mods* transv-max) 40960.0)
+      (target-exit))
   :code
     (behavior ((arg0 float) (arg1 float))
       (let ((s3-0 (ja-group? eichar-duck-stance-ja)))
@@ -1629,9 +1649,31 @@
       (init-var-jump arg0 arg1 (the-as vector #t) (the-as vector #f) (-> self control transv))
       (logclear! (-> self control status) (cshape-moving-flags onsurf onground tsurf))
       (set! (-> self control unknown-surface00) *uppercut-jump-mods*)
+      ;; og:preserve-this - Deckbuilder: boost velocity and surface for boosted uppercut
+      ;; The surface's transv-max (32768) and surface-clamp-speed hook cap velocity every frame.
+      ;; We raise the cap so boosted velocity survives physics integration.
+      ;; Only boost UP when h-speed is low (flat ground ~102k). Leave ledge scenarios (~131k) alone
+      ;; since they already have height advantage from elevation.
+      (when *deck-auto-air-attack*
+        (set! (-> *uppercut-jump-mods* transv-max) *deck-boosted-uppercut-forward-vel*)
+        (set! (-> *uppercut-jump-mods* target-speed) *deck-boosted-uppercut-forward-vel*)
+        (set! (-> *uppercut-jump-mods* fric) 0.08)
+        (let ((tx (-> self control transv x))
+              (tz (-> self control transv z)))
+          (let ((h-speed (sqrtf (+ (* tx tx) (* tz tz)))))
+            (when (and (> h-speed 0.01) (< h-speed 115000.0))
+              (let ((scale (/ *deck-boosted-uppercut-forward-vel* h-speed)))
+                (set! (-> self control transv x) (* scale tx))
+                (set! (-> self control transv z) (* scale tz)))))))
       (target-start-attack)
       (target-danger-set! 'uppercut #f))
-  :exit target-exit
+  :exit
+    (behavior ()
+      ;; og:preserve-this - Deckbuilder: restore surface speed cap after boosted uppercut
+      (set! (-> *uppercut-jump-mods* transv-max) 32768.0)
+      (set! (-> *uppercut-jump-mods* target-speed) 32768.0)
+      (set! (-> *uppercut-jump-mods* fric) 0.2)
+      (target-exit))
   :trans
     (behavior ()
       ;; og:preserve-this - Deckbuilder: grace period for in-place uppercut (no forward vel → needs time to clear ground on slopes)
@@ -1639,6 +1681,12 @@
                (or (not *deck-uppercut-in-place*)
                    (time-elapsed? (-> self state-time) (seconds 0.1))))
         (go target-hit-ground #f))
+      ;; og:preserve-this - Deckbuilder: auto-chain uppercut → spin kick for boosted uppercut card
+      (when (and *deck-auto-air-attack*
+                 (ja-group? eichar-attack-uppercut-ja)
+                 (>= (ja-aframe-num 0) 12.0))
+        (set! *deck-auto-air-attack* #f)
+        (go target-attack-air 'uppercut))
       ;; og:preserve-this - Deckbuilder mod: gate mid-air buttons from uppercut-jump
       (when (and (not (deck-should-block-input?))
                  (cpad-pressed? (-> self control unknown-cpad-info00 number) square)

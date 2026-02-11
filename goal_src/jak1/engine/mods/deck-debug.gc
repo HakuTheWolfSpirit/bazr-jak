@@ -95,6 +95,9 @@
 (defun-debug deck-debug-test-high-jump ((arg0 object) (arg1 object))
   (deck-debug-init-mono! (card-action card-high-jump)) (the-as object #t))
 
+(defun-debug deck-debug-test-boosted-uppercut ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-boosted-uppercut)) (the-as object #t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -111,6 +114,7 @@
     (debug-menu-append-item menu (new-dm-func "255x Crouch Uppercut" #f deck-debug-test-crouch-uppercut))
     (debug-menu-append-item menu (new-dm-func "255x Punch Uppercut" #f deck-debug-test-punch-uppercut))
     (debug-menu-append-item menu (new-dm-func "255x High Jump" #f deck-debug-test-high-jump))
+    (debug-menu-append-item menu (new-dm-func "255x Boosted Uppercut" #f deck-debug-test-boosted-uppercut))
     (new-dm-submenu "Test Decks" menu)))
 
 (defun-debug debug-menu-make-deckbuilder-menu ((ctx debug-menu-context))

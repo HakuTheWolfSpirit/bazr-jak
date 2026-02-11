@@ -21,6 +21,7 @@
 (define *deck-auto-uppercut* #f)
 (define *deck-auto-roll-jump* #f)
 (define *deck-uppercut-in-place* #f)
+(define *deck-auto-air-attack* #f)
 (define *deck-duck-active-slot* -1)
 (define *deck-jump-active-slot* -1)
 (define *deck-attack-active-slot* -1)
@@ -177,6 +178,17 @@
         (go target-running-attack))
       (return 0))
 
+    ;; === BOOSTED UPPERCUT (punch → uppercut → spin kick, full speedrun combo) ===
+    ;; Simulates the ledge walk-off technique with boosted height + forward velocity.
+    (when (= action (card-action card-boosted-uppercut))
+      (when (deck-physics-allow-attack?)
+        (deck-use-charge! slot)
+        (set! *deck-attack-active-slot* slot)
+        (set! *deck-auto-uppercut* #t)
+        (set! *deck-auto-air-attack* #t)
+        (go target-running-attack))
+      (return 0))
+
     ;; === SPIN KICK ===
     (when (= action (card-action card-spin-kick))
       (when (deck-physics-allow-kick?)
@@ -223,6 +235,7 @@
   (set! *deck-auto-uppercut* #f)
   (set! *deck-auto-roll-jump* #f)
   (set! *deck-uppercut-in-place* #f)
+  (set! *deck-auto-air-attack* #f)
   (set! *deck-duck-active-slot* -1)
   (set! *deck-jump-active-slot* -1)
   (set! *deck-attack-active-slot* -1)
