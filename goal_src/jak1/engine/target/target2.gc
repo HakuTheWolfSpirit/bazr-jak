@@ -6,9 +6,10 @@
 (require "engine/target/target.gc")
 (declare-type first-person-hud process)
 
-;; og:preserve-this - Deckbuilder mod: forward-declare input gate + goggles helper
+;; og:preserve-this - Deckbuilder mod: forward-declare input gate + goggles helper + quad-jump flag
 (define-extern deck-should-block-input? (function symbol))
 (define-extern deck-try-goggles-yellow-shot (function symbol :behavior target))
+(define-extern *deck-auto-air-kick* symbol)
 
 ;; DECOMP BEGINS
 
@@ -1037,7 +1038,11 @@
       (until (ja-done? 0)
         (suspend)
         (ja :num! (seek!)))
-      (if (logtest? (-> self control status) (cshape-moving-flags onsurf)) (go target-stance) (go target-falling #f)))
+      ;; og:preserve-this - Deckbuilder: auto air-kick from quad-jump card
+      (cond
+        ((logtest? (-> self control status) (cshape-moving-flags onsurf)) (go target-stance))
+        (*deck-auto-air-kick* (set! *deck-auto-air-kick* #f) (go target-attack-air #f))
+        (else (go target-falling #f))))
   :post target-no-stick-post)
 
 (defstate target-eco-powerup (target)

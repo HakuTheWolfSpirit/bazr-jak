@@ -22,6 +22,8 @@
 (define *deck-auto-roll-jump* #f)
 (define *deck-uppercut-in-place* #f)
 (define *deck-auto-air-attack* #f)
+(define *deck-auto-yellow-blast* #f)
+(define *deck-auto-air-kick* #f)
 (define *deck-duck-active-slot* -1)
 (define *deck-jump-active-slot* -1)
 (define *deck-attack-active-slot* -1)
@@ -189,6 +191,20 @@
         (go target-running-attack))
       (return 0))
 
+    ;; === QUAD JUMP (jump → double-jump → yellow blast → air kick) ===
+    (when (= action (card-action card-quad-jump))
+      (when (deck-physics-allow-jump?)
+        (deck-use-charge! slot)
+        (set! *deck-jump-active-slot* slot)
+        (set! *deck-auto-double-jump* #t)
+        (set! *deck-auto-yellow-blast* #t)
+        (set! *deck-auto-air-kick* #t)
+        (go target-jump
+            (-> *TARGET-bank* jump-height-min)
+            (-> *TARGET-bank* jump-height-max)
+            (the-as surface #f)))
+      (return 0))
+
     ;; === SPIN KICK ===
     (when (= action (card-action card-spin-kick))
       (when (deck-physics-allow-kick?)
@@ -214,6 +230,46 @@
       (when (deck-physics-allow-roll?)
         (deck-use-charge! slot)
         (go target-wheel))
+      (return 0))
+
+    ;; === RED ECO PUNCH (punch with red eco damage boost) ===
+    (when (= action (card-action card-red-eco-punch))
+      (when (deck-physics-allow-attack?)
+        (deck-use-charge! slot)
+        (set! *deck-attack-active-slot* slot)
+        (set! (-> *target* fact eco-type) (pickup-type eco-red))
+        (set! (-> *target* fact eco-level) 1.0)
+        (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
+        (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 1)))
+        (go target-running-attack))
+      (return 0))
+
+    ;; === RED ECO SPIN KICK (spin kick with red eco damage boost) ===
+    (when (= action (card-action card-red-eco-spin-kick))
+      (when (deck-physics-allow-kick?)
+        (deck-use-charge! slot)
+        (set! *deck-attack-active-slot* slot)
+        (set! (-> *target* fact eco-type) (pickup-type eco-red))
+        (set! (-> *target* fact eco-level) 1.0)
+        (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
+        (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 1)))
+        (go target-attack))
+      (return 0))
+
+    ;; === RED ECO GROUND POUND (dive with red eco damage boost) ===
+    (when (= action (card-action card-red-eco-ground-pound))
+      (when (deck-physics-allow-jump?)
+        (deck-use-charge! slot)
+        (set! *deck-jump-active-slot* slot)
+        (set! *deck-auto-flop* #t)
+        (set! (-> *target* fact eco-type) (pickup-type eco-red))
+        (set! (-> *target* fact eco-level) 1.0)
+        (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
+        (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 3)))
+        (go target-jump
+            (-> *TARGET-bank* jump-height-min)
+            (-> *TARGET-bank* jump-height-max)
+            (the-as surface #f)))
       (return 0))
 
     ;; === LAUNCHPAD JUMP (high vertical launch from standing) ===
@@ -288,6 +344,8 @@
   (set! *deck-auto-roll-jump* #f)
   (set! *deck-uppercut-in-place* #f)
   (set! *deck-auto-air-attack* #f)
+  (set! *deck-auto-yellow-blast* #f)
+  (set! *deck-auto-air-kick* #f)
   (set! *deck-duck-active-slot* -1)
   (set! *deck-jump-active-slot* -1)
   (set! *deck-attack-active-slot* -1)

@@ -43,6 +43,8 @@
 (define-extern *deck-auto-roll-jump* symbol)
 (define-extern *deck-uppercut-in-place* symbol)
 (define-extern *deck-auto-air-attack* symbol)
+(define-extern *deck-auto-yellow-blast* symbol)
+(define-extern *deck-auto-air-kick* symbol)
 (define-extern *deck-boosted-uppercut-height-factor* float)
 (define-extern *deck-boosted-uppercut-forward-vel* float)
 
@@ -1041,11 +1043,23 @@
             (the-as float 33775.48)
             (the-as float -122880.0)
             (the-as float (if (= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0) 0.0 68812.8))))
-      ;; og:preserve-this - Deckbuilder: variable double-jump uses active slot's button
+      ;; og:preserve-this - Deckbuilder: auto yellow-blast from quad-jump (trigger when descending)
+      (when (and *deck-auto-yellow-blast*
+                 (< (vector-dot (-> self control dynam gravity-normal) (-> self control transv)) 0.0)
+                 (< -61440.0 (vector-dot (-> self control dynam gravity-normal) (-> self control transv))))
+        (set! *deck-auto-yellow-blast* #f)
+        ;; Set eco temporarily for the projectile (clears after 1s)
+        (set! (-> self fact eco-type) (pickup-type eco-yellow))
+        (set! (-> self fact eco-level) 1.0)
+        (set! (-> self fact eco-pickup-time) (-> *display* game-frame-counter))
+        (set! (-> self fact eco-timeout) (the-as seconds (seconds 1)))
+        (go target-yellow-jump-blast))
+      ;; og:preserve-this - Deckbuilder: variable double-jump uses active slot's button, auto-extend for yellow-blast chain
       (if (!= (-> self state-time) (current-time))
-        (mod-var-jump #t #t (if (deck-should-block-input?)
-                              (deck-jump-button-held?)
-                              (cpad-hold? (-> self control unknown-cpad-info00 number) x))
+        (mod-var-jump #t #t (or *deck-auto-yellow-blast*
+                                (if (deck-should-block-input?)
+                                  (deck-jump-button-held?)
+                                  (cpad-hold? (-> self control unknown-cpad-info00 number) x)))
                       (-> self control transv)))
       (seek! (-> self control unknown-float122)
              (fmax 0.0 (fmin 1.0 (* 0.000048828126 (+ -10240.0 (-> self control unknown-float01)))))

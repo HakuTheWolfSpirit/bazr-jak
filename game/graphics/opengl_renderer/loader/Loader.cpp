@@ -423,7 +423,7 @@ void Loader::update(TexturePool& texture_pool) {
         Timer stage_timer;
         done = stage->run(loader_timer, loader_input);
         if (stage_timer.getMs() > 5.f) {
-          fmt::print("stage {} took {:.2f} ms\n", stage->name(), stage_timer.getMs());
+          // fmt::print("stage {} took {:.2f} ms\n", stage->name(), stage_timer.getMs());
         }
         if (!done) {
           break;
@@ -530,7 +530,7 @@ void Loader::update(TexturePool& texture_pool) {
   }
 
   if (loader_timer.getMs() > 5) {
-    fmt::print("Loader::update slow setup: {:.1f}ms\n", loader_timer.getMs());
+    // fmt::print("Loader::update slow setup: {:.1f}ms\n", loader_timer.getMs());
   }
 }
 

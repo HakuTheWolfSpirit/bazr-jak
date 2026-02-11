@@ -41,6 +41,7 @@
 (define *deck-charges-green-eco-consume* 3)
 (define *deck-charges-red-eco-punch* 5)
 (define *deck-charges-red-eco-spin-kick* 5)
+(define *deck-charges-red-eco-ground-pound* 5)
 (define *deck-charges-zoomer-spawn* 2)
 (define *deck-charges-flutflut-spawn* 2)
 (define *deck-charges-zoomer-jump* 8)
