@@ -55,6 +55,9 @@
   (set! (-> *deck* ice-timer) 0)
   (set! (-> *deck* fly-active) #f)
   (set! (-> *deck* fly-charges-left) 0)
+  (set! *despair-old-lang* -1)
+  (set! *despair-lang-restore* (the time-frame 0))
+  (set! *deck-orb-magnet-active* #f)
   (set! (-> *deck* initialized) #f)
   (none))
 

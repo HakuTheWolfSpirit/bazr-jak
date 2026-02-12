@@ -53,15 +53,42 @@
   (deck-print-state)
   (the-as object #t))
 
-(defun-debug deck-debug-add-jump ((arg0 object) (arg1 object))
-  "Add a Jump card to the deck."
-  (deck-add-card! (card-action card-jump))
-  (the-as object #t))
-
 (defun-debug deck-debug-add-random ((arg0 object) (arg1 object))
   "Add a random weighted card to the deck."
   (deck-add-card! (card-random))
   (the-as object #t))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Add card callbacks (one per card)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug deck-debug-add-jump ((a object) (b object)) (deck-add-card! (card-action card-jump)) (the-as object #t))
+(defun-debug deck-debug-add-double-jump ((a object) (b object)) (deck-add-card! (card-action card-double-jump)) (the-as object #t))
+(defun-debug deck-debug-add-punch ((a object) (b object)) (deck-add-card! (card-action card-punch)) (the-as object #t))
+(defun-debug deck-debug-add-spin-kick ((a object) (b object)) (deck-add-card! (card-action card-spin-kick)) (the-as object #t))
+(defun-debug deck-debug-add-dive ((a object) (b object)) (deck-add-card! (card-action card-dive)) (the-as object #t))
+(defun-debug deck-debug-add-roll ((a object) (b object)) (deck-add-card! (card-action card-roll)) (the-as object #t))
+(defun-debug deck-debug-add-roll-jump ((a object) (b object)) (deck-add-card! (card-action card-roll-jump)) (the-as object #t))
+(defun-debug deck-debug-add-crouch-uppercut ((a object) (b object)) (deck-add-card! (card-action card-crouch-uppercut)) (the-as object #t))
+(defun-debug deck-debug-add-punch-uppercut ((a object) (b object)) (deck-add-card! (card-action card-punch-uppercut)) (the-as object #t))
+(defun-debug deck-debug-add-high-jump ((a object) (b object)) (deck-add-card! (card-action card-high-jump)) (the-as object #t))
+(defun-debug deck-debug-add-boosted-uppercut ((a object) (b object)) (deck-add-card! (card-action card-boosted-uppercut)) (the-as object #t))
+(defun-debug deck-debug-add-launchpad-jump ((a object) (b object)) (deck-add-card! (card-action card-launchpad-jump)) (the-as object #t))
+(defun-debug deck-debug-add-quad-jump ((a object) (b object)) (deck-add-card! (card-action card-quad-jump)) (the-as object #t))
+(defun-debug deck-debug-add-blue-eco-charge ((a object) (b object)) (deck-add-card! (card-action card-blue-eco-charge)) (the-as object #t))
+(defun-debug deck-debug-add-blue-eco-full ((a object) (b object)) (deck-add-card! (card-action card-blue-eco-full)) (the-as object #t))
+(defun-debug deck-debug-add-yellow-eco-shot ((a object) (b object)) (deck-add-card! (card-action card-yellow-eco-shot)) (the-as object #t))
+(defun-debug deck-debug-add-green-eco-consume ((a object) (b object)) (deck-add-card! (card-action card-green-eco-consume)) (the-as object #t))
+(defun-debug deck-debug-add-red-eco-punch ((a object) (b object)) (deck-add-card! (card-action card-red-eco-punch)) (the-as object #t))
+(defun-debug deck-debug-add-red-eco-spin-kick ((a object) (b object)) (deck-add-card! (card-action card-red-eco-spin-kick)) (the-as object #t))
+(defun-debug deck-debug-add-red-eco-ground-pound ((a object) (b object)) (deck-add-card! (card-action card-red-eco-ground-pound)) (the-as object #t))
+(defun-debug deck-debug-add-trip ((a object) (b object)) (deck-add-card! (card-action card-trip)) (the-as object #t))
+(defun-debug deck-debug-add-despair-trap ((a object) (b object)) (deck-add-card! (card-action card-despair-trap)) (the-as object #t))
+(defun-debug deck-debug-add-ice ((a object) (b object)) (deck-add-card! (card-action card-ice)) (the-as object #t))
+(defun-debug deck-debug-add-green-eco-pill ((a object) (b object)) (deck-add-card! (card-action card-green-eco-pill)) (the-as object #t))
+(defun-debug deck-debug-add-orb-magnet ((a object) (b object)) (deck-add-card! (card-action card-orb-magnet)) (the-as object #t))
+(defun-debug deck-debug-add-fast-walk ((a object) (b object)) (deck-add-card! (card-action card-fast-walk)) (the-as object #t))
+(defun-debug deck-debug-add-jump-boost ((a object) (b object)) (deck-add-card! (card-action card-jump-boost)) (the-as object #t))
 
 (defun-debug deck-debug-open-select ((arg0 object) (arg1 object))
   "Open the card selection screen."
@@ -73,6 +100,30 @@
   (when (= arg1 (debug-menu-msg press))
     (set! *deck-starter-preset* (-> arg0 0)))
   *deck-starter-preset*)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Preset init callbacks
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug deck-debug-init-casual ((arg0 object) (arg1 object))
+  "Init deck with casual preset (15 cards, 45 height-gain)."
+  (deck-init! (the uint 12345) PRESET-CASUAL)
+  (the-as object #t))
+
+(defun-debug deck-debug-init-standard ((arg0 object) (arg1 object))
+  "Init deck with standard preset."
+  (deck-init! (the uint 12345) PRESET-STANDARD)
+  (the-as object #t))
+
+(defun-debug deck-debug-init-hard ((arg0 object) (arg1 object))
+  "Init deck with hard preset."
+  (deck-init! (the uint 12345) PRESET-HARD)
+  (the-as object #t))
+
+(defun-debug deck-debug-init-speedrunner ((arg0 object) (arg1 object))
+  "Init deck with speedrunner preset (8 cards, 21 height-gain)."
+  (deck-init! (the uint 12345) PRESET-SPEEDRUNNER)
+  (the-as object #t))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Test deck callbacks (255x single card)
@@ -136,6 +187,51 @@
 ;; Build debug menu
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+(defun-debug debug-menu-make-add-card-menu ((ctx debug-menu-context))
+  (let ((menu (new 'debug 'debug-menu ctx "Add Card")))
+    ;; base movement
+    (debug-menu-append-item menu (new-dm-func "Jump" #f deck-debug-add-jump))
+    (debug-menu-append-item menu (new-dm-func "Double Jump" #f deck-debug-add-double-jump))
+    (debug-menu-append-item menu (new-dm-func "Punch" #f deck-debug-add-punch))
+    (debug-menu-append-item menu (new-dm-func "Spin Kick" #f deck-debug-add-spin-kick))
+    (debug-menu-append-item menu (new-dm-func "Dive" #f deck-debug-add-dive))
+    (debug-menu-append-item menu (new-dm-func "Roll" #f deck-debug-add-roll))
+    (debug-menu-append-item menu (new-dm-func "Roll Jump" #f deck-debug-add-roll-jump))
+    (debug-menu-append-item menu (new-dm-func "Crouch Uppercut" #f deck-debug-add-crouch-uppercut))
+    (debug-menu-append-item menu (new-dm-func "Punch Uppercut" #f deck-debug-add-punch-uppercut))
+    (debug-menu-append-item menu (new-dm-func "High Jump" #f deck-debug-add-high-jump))
+    ;; speedrun tech
+    (debug-menu-append-item menu (new-dm-func "Boosted Uppercut" #f deck-debug-add-boosted-uppercut))
+    (debug-menu-append-item menu (new-dm-func "Launchpad Jump" #f deck-debug-add-launchpad-jump))
+    (debug-menu-append-item menu (new-dm-func "Quad Jump" #f deck-debug-add-quad-jump))
+    (debug-menu-append-item menu (new-dm-func "Blue Eco Charge" #f deck-debug-add-blue-eco-charge))
+    (debug-menu-append-item menu (new-dm-func "Blue Eco Full" #f deck-debug-add-blue-eco-full))
+    (debug-menu-append-item menu (new-dm-func "Yellow Eco Shot" #f deck-debug-add-yellow-eco-shot))
+    (debug-menu-append-item menu (new-dm-func "Green Eco Heal" #f deck-debug-add-green-eco-consume))
+    (debug-menu-append-item menu (new-dm-func "Red Eco Punch" #f deck-debug-add-red-eco-punch))
+    (debug-menu-append-item menu (new-dm-func "Red Eco Spin Kick" #f deck-debug-add-red-eco-spin-kick))
+    (debug-menu-append-item menu (new-dm-func "Red Eco Pound" #f deck-debug-add-red-eco-ground-pound))
+    ;; trash
+    (debug-menu-append-item menu (new-dm-func "Trip" #f deck-debug-add-trip))
+    (debug-menu-append-item menu (new-dm-func "Despair Trap" #f deck-debug-add-despair-trap))
+    (debug-menu-append-item menu (new-dm-func "Ice" #f deck-debug-add-ice))
+    (debug-menu-append-item menu (new-dm-func "Eco Pill" #f deck-debug-add-green-eco-pill))
+    ;; passives
+    (debug-menu-append-item menu (new-dm-func "Orb Magnet" #f deck-debug-add-orb-magnet))
+    (debug-menu-append-item menu (new-dm-func "Fast Walk" #f deck-debug-add-fast-walk))
+    (debug-menu-append-item menu (new-dm-func "Jump Boost" #f deck-debug-add-jump-boost))
+    ;; random
+    (debug-menu-append-item menu (new-dm-func "--- Random ---" #f deck-debug-add-random))
+    (new-dm-submenu "Add Card" menu)))
+
+(defun-debug debug-menu-make-presets-menu ((ctx debug-menu-context))
+  (let ((menu (new 'debug 'debug-menu ctx "Presets")))
+    (debug-menu-append-item menu (new-dm-func "Casual (15 cards, 45 HG)" #f deck-debug-init-casual))
+    (debug-menu-append-item menu (new-dm-func "Standard" #f deck-debug-init-standard))
+    (debug-menu-append-item menu (new-dm-func "Hard" #f deck-debug-init-hard))
+    (debug-menu-append-item menu (new-dm-func "Speedrunner (8 cards, 21 HG)" #f deck-debug-init-speedrunner))
+    (new-dm-submenu "Presets" menu)))
+
 (defun-debug debug-menu-make-test-decks-menu ((ctx debug-menu-context))
   (let ((menu (new 'debug 'debug-menu ctx "Test Decks")))
     (debug-menu-append-item menu (new-dm-func "255x Jump" #f deck-debug-test-jump))
@@ -168,10 +264,11 @@
     (debug-menu-append-item deck-menu (new-dm-func "Init Empty" #f deck-debug-init-empty))
     ;; deck operations
     (debug-menu-append-item deck-menu (new-dm-func "Print Deck" #f deck-debug-print))
-    (debug-menu-append-item deck-menu (new-dm-func "Add Jump Card" #f deck-debug-add-jump))
-    (debug-menu-append-item deck-menu (new-dm-func "Add Random Card" #f deck-debug-add-random))
+    (debug-menu-append-item deck-menu (debug-menu-make-add-card-menu ctx))
     ;; card selection screen
     (debug-menu-append-item deck-menu (new-dm-func "Card Select Screen" #f deck-debug-open-select))
+    ;; presets submenu
+    (debug-menu-append-item deck-menu (debug-menu-make-presets-menu ctx))
     ;; test decks submenu
     (debug-menu-append-item deck-menu (debug-menu-make-test-decks-menu ctx))
     ;; return as submenu item

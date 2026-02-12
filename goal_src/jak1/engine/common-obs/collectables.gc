@@ -22,6 +22,9 @@
 
 (define-extern orb-placer-list-maintenace (function symbol none))
 
+;; og:preserve-this deck orb-magnet passive: flag checked by money wait state
+(define-extern *deck-orb-magnet-active* symbol)
+
 (declare-type vent process-drawable)
 
 (declare-type eco eco-collectable)
@@ -708,6 +711,17 @@
   :code
     (behavior ()
       (loop
+        ;; og:preserve-this deck orb-magnet passive: attract orbs to player
+        (when (and *deck-orb-magnet-active*
+                   *target*
+                   (not (logtest? (-> self flags) (collectable-flags fading ignore-blue)))
+                   (logtest? (-> self flags) (collectable-flags can-collect))
+                   (time-elapsed? (-> self birth-time) (-> self collect-timeout))
+                   (< (vector-vector-distance (-> self root trans) (target-pos 0))
+                      (-> *FACT-bank* suck-bounce-dist)))
+          (logior! (-> self flags) (collectable-flags suck))
+          (logclear! (-> self mask) (process-mask actor-pause))
+          (go-virtual notice-blue (process->handle *target*)))
         (quaternion-rotate-y! (-> self root quat) (-> self root quat) (* 40049.777 (seconds-per-frame)))
         (let ((f30-0 (-> self bob-amount)))
           (when (< 0.0 f30-0)

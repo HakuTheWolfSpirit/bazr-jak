@@ -59,6 +59,17 @@
   (deck-slot-button-held? *deck-attack-active-slot*))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Jump boost passive helper
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-boost-height ((h float))
+  "Apply jump-boost passive multiplier to a height value."
+  (if (and (-> *deck* passive-active)
+           (= (-> *deck* passive action) (card-action card-jump-boost)))
+    (* h *deck-jump-boost-factor*)
+    h))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Physics-only guard checks
 ;; (no deck gate, no button check)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -103,7 +114,36 @@
   (when (not (-> *deck* hand slot occupied)) (return 0))
   (when (<= (-> *deck* hand slot card charges) 0) (return 0))
   (let ((action (-> *deck* hand slot card action)))
-    ;; Trash cards: consume immediately (actual effects in Phase 6)
+    ;; === TRASH CARDS ===
+    ;; Trip: Jak trips and falls, long recovery animation
+    (when (= action (card-action card-trip))
+      (deck-use-charge! slot)
+      (go target-load-wait))
+
+    ;; Ice: slippery controls for 5 seconds
+    (when (= action (card-action card-ice))
+      (deck-use-charge! slot)
+      (set! (-> *deck* ice-timer) (current-time))
+      (return 0))
+
+    ;; Despair Trap: play warrior cry in Japanese (always WAR-LO1B for identification)
+    ;; Strategy: swap IOP language to Japanese, spawn ambient hint (streams on next frame),
+    ;; then restore language after 5 frames via deck-dispatch-buttons tick.
+    (when (= action (card-action card-despair-trap))
+      (deck-use-charge! slot)
+      (set! *despair-old-lang* (the int (-> *setting-control* current language)))
+      (set-language (language-enum japanese))
+      (ambient-hint-spawn "WAR-LO1B" (target-pos 0) *entity-pool* 'ambient)
+      (set! *despair-lang-restore* (+ (current-time) (seconds 0.1)))
+      (return 0))
+
+    ;; Green Eco Pill: give 1 small green eco pill (1/50th of a health point)
+    (when (= action (card-action card-green-eco-pill))
+      (deck-use-charge! slot)
+      (pickup-collectable! (-> *target* fact) (pickup-type eco-pill) 1.0 (the-as handle #f))
+      (return 0))
+
+    ;; Other trash: consume immediately (effects TBD)
     (when (card-is-trash? action)
       (deck-use-charge! slot)
       (return 0))
@@ -114,8 +154,8 @@
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
         (go target-jump
-            (-> *TARGET-bank* jump-height-min)
-            (-> *TARGET-bank* jump-height-max)
+            (deck-boost-height (-> *TARGET-bank* jump-height-min))
+            (deck-boost-height (-> *TARGET-bank* jump-height-max))
             (the-as surface #f)))
       (return 0))
 
@@ -126,8 +166,8 @@
         (set! *deck-jump-active-slot* slot)
         (set! *deck-auto-double-jump* #t)
         (go target-jump
-            (-> *TARGET-bank* jump-height-min)
-            (-> *TARGET-bank* jump-height-max)
+            (deck-boost-height (-> *TARGET-bank* jump-height-min))
+            (deck-boost-height (-> *TARGET-bank* jump-height-max))
             (the-as surface #f)))
       (return 0))
 
@@ -137,8 +177,8 @@
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
         (go target-high-jump
-            (-> *TARGET-bank* duck-jump-height-min)
-            (-> *TARGET-bank* duck-jump-height-max)
+            (deck-boost-height (-> *TARGET-bank* duck-jump-height-min))
+            (deck-boost-height (-> *TARGET-bank* duck-jump-height-max))
             'duck))
       (return 0))
 
@@ -167,8 +207,8 @@
         (deck-use-charge! slot)
         (set! *deck-uppercut-in-place* #t)
         (go target-attack-uppercut-jump
-            (-> *TARGET-bank* attack-jump-height-min)
-            (-> *TARGET-bank* attack-jump-height-max)))
+            (deck-boost-height (-> *TARGET-bank* attack-jump-height-min))
+            (deck-boost-height (-> *TARGET-bank* attack-jump-height-max))))
       (return 0))
 
     ;; === PUNCH UPPERCUT (punch first → auto-chain to uppercut with momentum) ===
@@ -200,8 +240,8 @@
         (set! *deck-auto-yellow-blast* #t)
         (set! *deck-auto-air-kick* #t)
         (go target-jump
-            (-> *TARGET-bank* jump-height-min)
-            (-> *TARGET-bank* jump-height-max)
+            (deck-boost-height (-> *TARGET-bank* jump-height-min))
+            (deck-boost-height (-> *TARGET-bank* jump-height-max))
             (the-as surface #f)))
       (return 0))
 
@@ -220,8 +260,8 @@
         (set! *deck-jump-active-slot* slot)
         (set! *deck-auto-flop* #t)
         (go target-jump
-            (-> *TARGET-bank* jump-height-min)
-            (-> *TARGET-bank* jump-height-max)
+            (deck-boost-height (-> *TARGET-bank* jump-height-min))
+            (deck-boost-height (-> *TARGET-bank* jump-height-max))
             (the-as surface #f)))
       (return 0))
 
@@ -267,8 +307,8 @@
         (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
         (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 3)))
         (go target-jump
-            (-> *TARGET-bank* jump-height-min)
-            (-> *TARGET-bank* jump-height-max)
+            (deck-boost-height (-> *TARGET-bank* jump-height-min))
+            (deck-boost-height (-> *TARGET-bank* jump-height-max))
             (the-as surface #f)))
       (return 0))
 
@@ -279,8 +319,8 @@
         (set! *deck-jump-active-slot* slot)
         (set-forward-vel (the-as float 0.0))
         (go target-high-jump
-            *deck-launchpad-jump-height*
-            *deck-launchpad-jump-height*
+            (deck-boost-height *deck-launchpad-jump-height*)
+            (deck-boost-height *deck-launchpad-jump-height*)
             'launch))
       (return 0))
 
@@ -307,6 +347,12 @@
     (when (= action (card-action card-blue-eco-full))
       (deck-use-charge! slot)
       (pickup-collectable! (-> *target* fact) (pickup-type eco-blue) (-> *FACT-bank* eco-full-inc) (the-as handle #f))
+      (return 0))
+
+    ;; === GREEN ECO HEAL (restore 1 health) ===
+    (when (= action (card-action card-green-eco-consume))
+      (deck-use-charge! slot)
+      (pickup-collectable! (-> *target* fact) (pickup-type eco-green) 1.0 (the-as handle #f))
       (return 0))
 
     ;; === FALLBACK: unhandled cards (tech cards not yet implemented, crouch, etc.) ===
@@ -345,6 +391,24 @@
    If a card executes, this triggers a go (never returns)."
   ;; Block dispatch while card selection screen is open
   (when *deck-select-active* (return 0))
+  ;; Despair language restore: set IOP back to original language after delay
+  (when (and (!= *despair-old-lang* -1)
+             (>= (current-time) *despair-lang-restore*))
+    (set-language (the-as language-enum *despair-old-lang*))
+    (set! *despair-old-lang* -1))
+  ;; Fast walk passive: override surface for 30% faster movement
+  ;; Applied BEFORE ice so ice trash card overrides this when active.
+  (when (and (-> *deck* passive-active)
+             (= (-> *deck* passive action) (card-action card-fast-walk)))
+    (set! (-> self control unknown-surface00) *deck-fast-walk-mods*))
+  ;; Ice effect: override surface to slippery while timer active
+  (when (and (!= (-> *deck* ice-timer) 0)
+             (not (time-elapsed? (-> *deck* ice-timer) *deck-ice-timer*)))
+    (set! (-> self control unknown-surface00) *deck-ice-walk-mods*))
+  ;; Orb magnet passive: update flag for collectables.gc money wait state
+  (set! *deck-orb-magnet-active*
+        (and (-> *deck* passive-active)
+             (= (-> *deck* passive action) (card-action card-orb-magnet))))
   ;; Clear auto-chain flags on ground (only valid during air/duck states)
   (set! *deck-auto-double-jump* #f)
   (set! *deck-auto-flop* #f)

@@ -1286,9 +1286,8 @@
       (if (and (recently-pressed? x) (can-jump? #f) (time-elapsed? (-> self water enter-swim-time) (seconds 0.1)))
         (go target-swim-jump (-> *TARGET-bank* swim-jump-height-min) (-> *TARGET-bank* swim-jump-height-max)))
       ;; og:preserve-this - High FPS Fix
-      ;; og:preserve-this - Deckbuilder mod: gate swim dive
-      (if (and (not (deck-should-block-input?))
-               (recently-pressed? square) (< (-> *TARGET-bank* min-dive-depth) (target-height-above-ground)))
+      ;; og:preserve-this - Deckbuilder mod: water movement is free (no card cost)
+      (if (and (recently-pressed? square) (< (-> *TARGET-bank* min-dive-depth) (target-height-above-ground)))
         (go target-swim-down))
       (if (and (!= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0)
                (let ((gp-0 (ja-group)))
@@ -1346,9 +1345,8 @@
       (if (and (recently-pressed? x) (can-jump? #f) (time-elapsed? (-> self water enter-swim-time) (seconds 0.1)))
         (go target-swim-jump (-> *TARGET-bank* swim-jump-height-min) (-> *TARGET-bank* swim-jump-height-max)))
       ;; og:preserve-this - High FPS Fix
-      ;; og:preserve-this - Deckbuilder mod: gate swim dive
-      (if (and (not (deck-should-block-input?))
-               (recently-pressed? square) (< (-> *TARGET-bank* min-dive-depth) (target-height-above-ground)))
+      ;; og:preserve-this - Deckbuilder mod: water movement is free (no card cost)
+      (if (and (recently-pressed? square) (< (-> *TARGET-bank* min-dive-depth) (target-height-above-ground)))
         (go target-swim-down))
       (cond
         ((= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0)

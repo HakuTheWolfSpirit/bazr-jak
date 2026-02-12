@@ -126,36 +126,29 @@
   (+ count 1))
 
 (defun deck-fill-starter-casual! ((cards (inline-array deck-card)))
-  "Fill cards array with a casual starter deck. Returns card count."
+  "Fill cards array with a casual starter deck. 15 cards, 45 height-gain charges.
+   Designed for Geyser Rock: comfortable margin, water-safe, vertical ability included."
   (let ((n 0))
-    ;; lots of jumps
-    (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
+    ;; height-gain: jump x2 (20), double-jump (8), high-jump (6), roll-jump (6), crouch-uppercut (5) = 45
     (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
     (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
     (set! n (deck-add-card-to-array! cards n (card-action card-double-jump)))
-    (set! n (deck-add-card-to-array! cards n (card-action card-double-jump)))
-    ;; punches
+    (set! n (deck-add-card-to-array! cards n (card-action card-high-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-roll-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-crouch-uppercut)))
+    ;; attacks
     (set! n (deck-add-card-to-array! cards n (card-action card-punch)))
-    (set! n (deck-add-card-to-array! cards n (card-action card-punch)))
-    ;; kicks
-    (set! n (deck-add-card-to-array! cards n (card-action card-spin-kick)))
     (set! n (deck-add-card-to-array! cards n (card-action card-spin-kick)))
     ;; movement
     (set! n (deck-add-card-to-array! cards n (card-action card-roll)))
-    (set! n (deck-add-card-to-array! cards n (card-action card-roll)))
-    (set! n (deck-add-card-to-array! cards n (card-action card-roll-jump)))
     (set! n (deck-add-card-to-array! cards n (card-action card-dive)))
-    (set! n (deck-add-card-to-array! cards n (card-action card-high-jump)))
-    (set! n (deck-add-card-to-array! cards n (card-action card-high-jump)))
-
-    ;; uppercuts
-    (set! n (deck-add-card-to-array! cards n (card-action card-crouch-uppercut)))
-    (set! n (deck-add-card-to-array! cards n (card-action card-punch-uppercut)))
-    ;; some tech
-    (set! n (deck-add-card-to-array! cards n (card-action card-green-eco-consume)))
+    ;; utility
     (set! n (deck-add-card-to-array! cards n (card-action card-blue-eco-charge)))
-    ;; minimal trash
+    (set! n (deck-add-card-to-array! cards n (card-action card-green-eco-consume)))
+    ;; trash (3/15 = 20%)
     (set! n (deck-add-card-to-array! cards n (card-action card-trip)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-ice)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-green-eco-pill)))
     n))
 
 (defun deck-fill-starter-standard! ((cards (inline-array deck-card)))
@@ -202,14 +195,18 @@
     n))
 
 (defun deck-fill-starter-speedrunner! ((cards (inline-array deck-card)))
-  "Fill cards array with a speedrunner starter deck. Returns card count."
+  "Fill cards array with a speedrunner starter deck. 8 cards, 21 height-gain charges.
+   Designed for Geyser Rock: tight budget, must damage-boost spikes to conserve charges."
   (let ((n 0))
-    ;; bare minimum
+    ;; height-gain: jump (10), high-jump (6), crouch-uppercut (5) = 21
     (set! n (deck-add-card-to-array! cards n (card-action card-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-high-jump)))
+    (set! n (deck-add-card-to-array! cards n (card-action card-crouch-uppercut)))
+    ;; attacks
     (set! n (deck-add-card-to-array! cards n (card-action card-punch)))
+    ;; movement
     (set! n (deck-add-card-to-array! cards n (card-action card-roll)))
-    (set! n (deck-add-card-to-array! cards n (card-action card-spin-kick)))
-    ;; some trash
+    ;; trash (3/8 = 37.5%)
     (set! n (deck-add-card-to-array! cards n (card-action card-trip)))
     (set! n (deck-add-card-to-array! cards n (card-action card-despair-trap)))
     (set! n (deck-add-card-to-array! cards n (card-action card-ice)))
