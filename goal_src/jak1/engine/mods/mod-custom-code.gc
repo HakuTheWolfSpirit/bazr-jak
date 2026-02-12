@@ -25,10 +25,14 @@
 (define-extern bitmap-render (function none))
 ;; forward declaration for card selection screen (defined in deck-select.gc)
 (define-extern deck-select-render (function none))
+;; forward declaration for deck HUD (defined in deck-hud.gc)
+(define-extern deck-hud-render (function none))
 
 (defun runs-every-frame ()
   ;;(increase-power-cell-by-one) This is a call to increase-power-cell-by-one defined in mod-common-functions.gc
   (if *show-input-display* (input-display-on) (input-display-off))
+  ;; deck HUD overlay
+  (deck-hud-render)
   ;; bitmap overlay
   (bitmap-render)
   ;; card selection screen overlay

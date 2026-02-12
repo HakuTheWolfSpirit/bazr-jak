@@ -1,0 +1,62 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: draw-bitmap.gc
+;; name in dgo: draw-bitmap
+;; dgos: GAME
+
+;; Reusable bitmap rendering utility for OpenGOAL mods.
+;; Draws pixel arrays to the screen with aspect-corrected square pixels.
+;;
+;; Usage:
+;;   1. Prepare a (pointer uint32) buffer with RGBA pixel data (row-major order).
+;;   2. Call draw-bitmap inside a with-dma-buffer-add-bucket block:
+;;
+;;      (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf))
+;;                                    (bucket-id debug-no-zbuf))
+;;        (draw-bitmap buf my-pixels width height screen-x screen-y pixel-size))
+;;
+;;   pixel-size controls scaling: 1 = native, 2 = 2x, etc.
+;;   Pixels are rendered as square regardless of display aspect ratio.
+;;
+;;   Pixel format: #xAARRGGBB (alpha in high byte, 0x80 = full opacity with blending).
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Bitmap renderer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun draw-bitmap ((buf dma-buffer) (data (pointer uint32)) (bw int) (bh int) (screen-x int) (screen-y int) (pixel-size int))
+  "Draw an arbitrary bitmap with square pixels using RLE. Computes pixel-aspect
+   correction from actual framebuffer dimensions so pixels are square at any
+   aspect ratio. data = pixel array (uint32 RGBA), bw = width, bh = height."
+  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
+         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
+         (gs-y-range (the float (- (-> *video-parms* screen-maxy) (-> *video-parms* screen-miny))))
+         (y-scale (/ (* fb-w gs-y-range) (* fb-h 512.0)))
+         (base-gx-f (* (+ screen-x 1792) 16))
+         (base-gy-f (* (+ (the int (* (the float screen-y) y-scale)) (-> *video-parms* screen-miny)) 16))
+         (x-step (* pixel-size 16))
+         (y-step (the int (* (* (the float pixel-size) y-scale) 16.0))))
+    (dotimes (row bh)
+      (let ((gy1 (+ base-gy-f (* row y-step)))
+            (gy2 (+ base-gy-f (* (+ row 1) y-step)))
+            (col 0))
+        (while (< col bw)
+          (let ((color (-> data (+ (* row bw) col)))
+                (run-len 1))
+            (while (and (< (+ col run-len) bw)
+                        (= (-> data (+ (* row bw) (+ col run-len))) color))
+              (+! run-len 1))
+            (let ((gx1 (+ base-gx-f (* col x-step)))
+                  (gx2 (+ base-gx-f (* (+ col run-len) x-step))))
+              (with-cnt-vif-block (buf)
+                (dma-buffer-add-gif-tag buf
+                  (new 'static 'gif-tag64 :nloop 1 :eop 1 :flg (gif-flag reg-list) :nreg 4)
+                  (gs-reg-list prim rgbaq xyzf2 xyzf2))
+                (dma-buffer-add-uint64 buf
+                  (new 'static 'gs-prim :prim (gs-prim-type sprite) :abe 1)
+                  (the-as uint64 (the-as uint color))
+                  (new 'static 'gs-xyzf :x gx1 :y gy1 :z #x3fffff)
+                  (new 'static 'gs-xyzf :x gx2 :y gy2 :z #x3fffff))))
+            (+! col run-len))))))
+  (none))

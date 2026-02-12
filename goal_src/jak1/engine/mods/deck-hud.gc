@@ -1,0 +1,144 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-hud.gc
+;; name in dgo: deck-hud
+;; dgos: GAME
+
+;; Permanent on-screen HUD showing the 4 hand cards and their button mappings.
+;; Each card is a bitmap rendered with aspect-corrected square pixels (same as draw-bitmap).
+;; Skat card ratio: 59:91 → 28:43 in square pixels.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Layout constants
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defconstant HUD-CARD-W 28)
+(defconstant HUD-CARD-H 43)
+(defconstant HUD-CARD-PIXELS 1204) ;; 28 * 43
+(defconstant HUD-GAP 3)
+;; 4 cards + 3 gaps = 28*4 + 3*3 = 121px, right margin 5px
+;; start X = 512 - 121 - 5 = 386
+(defconstant HUD-BASE-X 386)
+(defconstant HUD-BASE-Y 6)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Shared card bitmap buffer
+;; draw-bitmap is defined in draw-bitmap.gc (shared utility)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *card-bmp* (the (pointer uint32) (malloc 'global (* HUD-CARD-PIXELS 4))))
+
+(defun card-bmp-fill! ((color rgba))
+  "Fill *card-bmp* with a solid color (placeholder until real card art)."
+  (let ((c (the uint color)))
+    (dotimes (i HUD-CARD-PIXELS)
+      (set! (-> *card-bmp* i) c)))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Card placeholder colors
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *hud-color-empty* (new 'static 'rgba :r #x10 :g #x10 :b #x10 :a #x80))
+
+(defun deck-hud-card-color ((action card-action))
+  "Return a unique placeholder color for the given card action."
+  (cond
+    ;; movement - greens
+    ((= action (card-action card-jump))            (new 'static 'rgba :r #x40 :g #xc0 :b #x40 :a #x80))
+    ((= action (card-action card-double-jump))     (new 'static 'rgba :r #x60 :g #xe0 :b #x50 :a #x80))
+    ((= action (card-action card-high-jump))       (new 'static 'rgba :r #x20 :g #x80 :b #x30 :a #x80))
+    ;; attacks - reds/oranges
+    ((= action (card-action card-punch))           (new 'static 'rgba :r #xc0 :g #x30 :b #x20 :a #x80))
+    ((= action (card-action card-spin-kick))       (new 'static 'rgba :r #xe0 :g #x70 :b #x20 :a #x80))
+    ((= action (card-action card-crouch-uppercut)) (new 'static 'rgba :r #xc0 :g #x30 :b #x80 :a #x80))
+    ((= action (card-action card-punch-uppercut))  (new 'static 'rgba :r #xe0 :g #x50 :b #x70 :a #x80))
+    ;; traversal - blues/teals
+    ((= action (card-action card-dive))            (new 'static 'rgba :r #x30 :g #x40 :b #xc0 :a #x80))
+    ((= action (card-action card-roll))            (new 'static 'rgba :r #x30 :g #x90 :b #x90 :a #x80))
+    ((= action (card-action card-roll-jump))       (new 'static 'rgba :r #x40 :g #xb0 :b #xc0 :a #x80))
+    ;; speedrun tech - purples/bright
+    ((= action (card-action card-boosted-uppercut))     (new 'static 'rgba :r #x90 :g #x30 :b #xd0 :a #x80))
+    ((= action (card-action card-launchpad-jump))       (new 'static 'rgba :r #x40 :g #xd0 :b #xe0 :a #x80))
+    ((= action (card-action card-quad-jump))            (new 'static 'rgba :r #xd0 :g #xb0 :b #x30 :a #x80))
+    ;; eco cards - eco colors
+    ((= action (card-action card-blue-eco-charge))      (new 'static 'rgba :r #x30 :g #x60 :b #xe0 :a #x80))
+    ((= action (card-action card-blue-eco-full))        (new 'static 'rgba :r #x50 :g #x80 :b #xfe :a #x80))
+    ((= action (card-action card-yellow-eco-shot))      (new 'static 'rgba :r #xe0 :g #xe0 :b #x30 :a #x80))
+    ((= action (card-action card-green-eco-consume))    (new 'static 'rgba :r #x30 :g #xe0 :b #x40 :a #x80))
+    ((= action (card-action card-red-eco-punch))        (new 'static 'rgba :r #xe0 :g #x30 :b #x30 :a #x80))
+    ((= action (card-action card-red-eco-spin-kick))    (new 'static 'rgba :r #xa0 :g #x20 :b #x20 :a #x80))
+    ((= action (card-action card-red-eco-ground-pound)) (new 'static 'rgba :r #xc0 :g #x20 :b #x50 :a #x80))
+    ;; trash - dark/muddy
+    ((= action (card-action card-trip))            (new 'static 'rgba :r #x60 :g #x40 :b #x20 :a #x80))
+    ((= action (card-action card-despair-trap))    (new 'static 'rgba :r #x40 :g #x20 :b #x50 :a #x80))
+    ((= action (card-action card-ice))             (new 'static 'rgba :r #xa0 :g #xc0 :b #xe0 :a #x80))
+    ((= action (card-action card-green-eco-pill))  (new 'static 'rgba :r #x40 :g #x60 :b #x20 :a #x80))
+    ;; passives - metallic
+    ((= action (card-action card-orb-magnet))      (new 'static 'rgba :r #xc0 :g #xa0 :b #x30 :a #x80))
+    ((= action (card-action card-fast-walk))       (new 'static 'rgba :r #x90 :g #x90 :b #xa0 :a #x80))
+    ((= action (card-action card-jump-boost))      (new 'static 'rgba :r #xa0 :g #x70 :b #x30 :a #x80))
+    ;; unknown/empty
+    (else *hud-color-empty*)))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Draw one card slot
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-hud-draw-slot ((buf dma-buffer) (slot-idx int) (x int))
+  "Draw a single hand slot: card bitmap + text overlay + button icon below."
+  ;; compute effective card height in font-space, matching bitmap renderer's y-scale
+  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
+         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
+         (gs-y-range (the float (- (-> *video-parms* screen-maxy) (-> *video-parms* screen-miny))))
+         (y-scale (/ (* fb-w gs-y-range) (* fb-h 512.0)))
+         (eff-h (the int (* (the float HUD-CARD-H) y-scale)))
+         (y HUD-BASE-Y)
+         (cx (+ x (/ HUD-CARD-W 2))))
+    ;; card bitmap (aspect-corrected)
+    (if (-> *deck* hand slot-idx occupied)
+      (let ((action (-> *deck* hand slot-idx card action))
+            (charges (-> *deck* hand slot-idx card charges)))
+        (card-bmp-fill! (deck-hud-card-color action))
+        (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y 1)
+        ;; short name (centered, upper area)
+        (draw-string-xy-scaled (card-get-short-name action) buf cx (+ y 5)
+                               (font-color white) (font-flags shadow kerning middle) 0.55)
+        ;; charges (bottom-right corner, using effective height)
+        (draw-string-xy-scaled (string-format "x~D" charges) buf (- (+ x HUD-CARD-W) 2) (- (+ y eff-h) 10)
+                               (font-color white) (font-flags shadow kerning right) 0.6))
+      (begin
+        (card-bmp-fill! *hud-color-empty*)
+        (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y 1)))
+    ;; button icon below card (using effective height)
+    (let ((btn-y (+ y eff-h 1)))
+      (cond
+        ((= slot-idx 0)
+         (draw-string-xy (lookup-text! *common-text* (text-id pad-x) #f)
+                         buf cx btn-y (font-color pad-x) (font-flags shadow kerning middle large)))
+        ((= slot-idx 1)
+         (draw-string-xy (lookup-text! *common-text* (text-id pad-square) #f)
+                         buf cx btn-y (font-color pad-square) (font-flags shadow kerning middle large)))
+        ((= slot-idx 2)
+         (draw-string-xy (lookup-text! *common-text* (text-id pad-circle) #f)
+                         buf cx btn-y (font-color pad-circle) (font-flags shadow kerning middle large)))
+        ((= slot-idx 3)
+         (draw-string-xy "L1" buf cx btn-y (font-color default) (font-flags shadow kerning middle large))))))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Main HUD render
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-hud-render ()
+  "Render the deck HUD overlay. Called every frame from runs-every-frame."
+  (when (not *deckbuilder-enabled*)
+    (return 0))
+  (when (not (-> *deck* initialized))
+    (return 0))
+  (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf))
+                                (bucket-id debug-no-zbuf))
+    (dotimes (i HAND-SIZE)
+      (deck-hud-draw-slot buf i (+ HUD-BASE-X (* i (+ HUD-CARD-W HUD-GAP))))))
+  (none))

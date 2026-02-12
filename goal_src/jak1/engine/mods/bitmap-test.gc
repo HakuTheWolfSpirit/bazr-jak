@@ -2068,51 +2068,17 @@
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Render functions
+;; draw-bitmap is defined in draw-bitmap.gc (shared utility)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define *show-bitmap* #f)
-
-(defun draw-bitmap ((buf dma-buffer) (screen-x int) (screen-y int) (pixel-size int))
-  "Draw bitmap with square pixels using RLE. Computes pixel-aspect correction from
-   actual framebuffer dimensions so pixels are square at any aspect ratio."
-  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
-         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
-         (gs-y-range (the float (- (-> *video-parms* screen-maxy) (-> *video-parms* screen-miny))))
-         (y-scale (/ (* fb-w gs-y-range) (* fb-h 512.0)))
-         (base-gx-f (* (+ screen-x 1792) 16))
-         (base-gy-f (* (+ (the int (* (the float screen-y) y-scale)) (-> *video-parms* screen-miny)) 16))
-         (x-step (* pixel-size 16))
-         (y-step (the int (* (* (the float pixel-size) y-scale) 16.0))))
-    (dotimes (row BITMAP-HEIGHT)
-      (let ((gy1 (+ base-gy-f (* row y-step)))
-            (gy2 (+ base-gy-f (* (+ row 1) y-step)))
-            (col 0))
-        (while (< col BITMAP-WIDTH)
-          (let ((color (-> *bitmap-data* (+ (* row BITMAP-WIDTH) col)))
-                (run-len 1))
-            (while (and (< (+ col run-len) BITMAP-WIDTH)
-                        (= (-> *bitmap-data* (+ (* row BITMAP-WIDTH) (+ col run-len))) color))
-              (+! run-len 1))
-            (let ((gx1 (+ base-gx-f (* col x-step)))
-                  (gx2 (+ base-gx-f (* (+ col run-len) x-step))))
-              (with-cnt-vif-block (buf)
-                (dma-buffer-add-gif-tag buf
-                  (new 'static 'gif-tag64 :nloop 1 :eop 1 :flg (gif-flag reg-list) :nreg 4)
-                  (gs-reg-list prim rgbaq xyzf2 xyzf2))
-                (dma-buffer-add-uint64 buf
-                  (new 'static 'gs-prim :prim (gs-prim-type sprite) :abe 1)
-                  (the-as uint64 (the-as uint color))
-                  (new 'static 'gs-xyzf :x gx1 :y gy1 :z #x3fffff)
-                  (new 'static 'gs-xyzf :x gx2 :y gy2 :z #x3fffff))))
-            (+! col run-len))))))
-  (none))
 
 (defun bitmap-render ()
   "Render the bitmap overlay if *show-bitmap* is enabled."
   (when *show-bitmap*
     (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf))
                                  (bucket-id debug-no-zbuf))
-      (draw-bitmap buf 10 10 1)))
+      (draw-bitmap buf (the (pointer uint32) *bitmap-data*) BITMAP-WIDTH BITMAP-HEIGHT 10 10 1)))
   (none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
