@@ -43,6 +43,11 @@
     (deck-init! seed *deck-starter-preset*))
   (the-as object #t))
 
+(defun-debug deck-debug-init-empty ((arg0 object) (arg1 object))
+  "Init an empty deck for testing."
+  (deck-init-empty! (the uint 12345))
+  (the-as object #t))
+
 (defun-debug deck-debug-print ((arg0 object) (arg1 object))
   "Print the current deck state."
   (deck-print-state)
@@ -160,6 +165,7 @@
     ;; init functions
     (debug-menu-append-item deck-menu (new-dm-func "Init (seed 12345)" #f deck-debug-init-default))
     (debug-menu-append-item deck-menu (new-dm-func "Init (random seed)" #f deck-debug-init-random))
+    (debug-menu-append-item deck-menu (new-dm-func "Init Empty" #f deck-debug-init-empty))
     ;; deck operations
     (debug-menu-append-item deck-menu (new-dm-func "Print Deck" #f deck-debug-print))
     (debug-menu-append-item deck-menu (new-dm-func "Add Jump Card" #f deck-debug-add-jump))

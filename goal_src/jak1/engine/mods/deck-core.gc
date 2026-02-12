@@ -152,6 +152,16 @@
   (format 0 "Deckbuilder: initialized with seed ~D, preset ~D, ~D cards~%" seed preset (-> *deck* card-count))
   (none))
 
+(defun deck-init-empty! ((seed uint))
+  "Initialize an empty deck (no starter cards). Used for testing."
+  (deck-clear-state!)
+  (set! (-> *deck* seed) seed)
+  (set! (-> *deck* rng-state) seed)
+  (deck-rng-init seed)
+  (set! (-> *deck* initialized) #t)
+  (format 0 "Deckbuilder: initialized empty deck with seed ~D~%" seed)
+  (none))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Charge management
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -251,6 +261,10 @@
           (set! (-> cards swap-idx charges) tc)
           (set! (-> cards swap-idx max-charges) tm)))))
   (format 0 "Deckbuilder: added ~S to deck (now ~D cards)~%" (card-get-name action) (-> *deck* card-count))
+  ;; auto-fill empty hand slots
+  (dotimes (i HAND-SIZE)
+    (when (not (-> *deck* hand i occupied))
+      (deck-draw-into-slot! i)))
   (none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

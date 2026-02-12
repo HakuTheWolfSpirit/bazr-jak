@@ -303,6 +303,12 @@
       (pickup-collectable! (-> *target* fact) (pickup-type eco-blue) 1.0 (the-as handle #f))
       (return 0))
 
+    ;; === BLUE ECO FULL (fill entire blue eco bar, like stepping on a vent) ===
+    (when (= action (card-action card-blue-eco-full))
+      (deck-use-charge! slot)
+      (pickup-collectable! (-> *target* fact) (pickup-type eco-blue) (-> *FACT-bank* eco-full-inc) (the-as handle #f))
+      (return 0))
+
     ;; === FALLBACK: unhandled cards (tech cards not yet implemented, crouch, etc.) ===
     ;; Auto-consume so the slot doesn't stay permanently blocked.
     (deck-use-charge! slot))
