@@ -27,6 +27,10 @@
 (define-extern deck-select-render (function none))
 ;; forward declaration for deck HUD (defined in deck-hud.gc)
 (define-extern deck-hud-render (function none))
+;; forward declaration for card selection event handlers (defined in deck-select.gc)
+(define-extern deck-select-on-fly-pickup (function none))
+(define-extern deck-select-on-cell-end (function none))
+(define-extern deck-select-on-death (function none))
 
 (defun runs-every-frame ()
   ;;(increase-power-cell-by-one) This is a call to increase-power-cell-by-one defined in mod-common-functions.gc
@@ -36,8 +40,7 @@
   ;; bitmap overlay
   (bitmap-render)
   ;; card selection screen overlay
-  (when *debug-segment*
-    (deck-select-render))
+  (deck-select-render)
   ;; ensure orb-placer is spawned/killed as requested, debug menu is updated
   (when *debug-segment*
     (orb-placer-maintenance))
@@ -55,7 +58,7 @@
   (none))
 
 (defun runs-on-fly-pickup ()
-  ;; Code here runs on any scout fly pickup
+  (deck-select-on-fly-pickup)
   (none))
 
 (defun runs-on-cell-pickup ((cell-event symbol))
@@ -64,7 +67,7 @@
      ;; Code here runs as soon as you pickup a powercell
      )
     (('cutscene-end)
-     ;; Code here runs at the end of any powercell cutscene
+     (deck-select-on-cell-end)
      ))
   (none))
 
@@ -101,7 +104,7 @@
 (defun runs-on-jak-death ((death-event symbol))
   (case death-event
     (('dying)
-     ;; Code here runs immediately every time jak dies, before any death animation or death cutscene
+     (deck-select-on-death)
      )
     (('blackout)
      ;; Code here runs after jak dies (and any death cutscene finishes), during the blackout before he spawns

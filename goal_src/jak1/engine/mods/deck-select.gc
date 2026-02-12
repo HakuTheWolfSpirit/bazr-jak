@@ -7,8 +7,6 @@
 
 ;; Card selection screen for the Deckbuilder mod.
 ;; "Pick 1 of 3" roguelike reward screen.
-(declare-file (debug))
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Selection screen state
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -19,11 +17,14 @@
 (define *deck-select-choice-1* (card-action card-none))
 (define *deck-select-choice-2* (card-action card-none))
 (define *deck-select-input-timer* 0)
+(define *deck-select-pending* #f)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Layout constants
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+(defconstant SELECT-NUM-CHOICES 3)
+(defconstant SELECT-INPUT-COOLDOWN 10)
 (defconstant SELECT-CARD-W 100)
 (defconstant SELECT-CARD-H 100)
 (defconstant SELECT-CARD-Y 55)
@@ -44,7 +45,7 @@
 ;; Helpers
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defun-debug deck-select-get-choice ((idx int))
+(defun deck-select-get-choice ((idx int))
   "Return the card-action for choice index 0-2."
   (cond
     ((= idx 0) *deck-select-choice-0*)
@@ -55,7 +56,7 @@
 ;; Open / close
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defun-debug deck-select-open! ()
+(defun deck-select-open! ()
   "Generate 3 random cards and open the selection screen."
   (when (not (-> *deck* initialized))
     (format 0 "Deckbuilder: deck not initialized, cannot open selection~%")
@@ -64,27 +65,29 @@
   (set! *deck-select-choice-1* (card-random))
   (set! *deck-select-choice-2* (card-random))
   (set! *deck-select-cursor* 0)
-  (set! *deck-select-input-timer* 10)
+  (set! *deck-select-input-timer* SELECT-INPUT-COOLDOWN)
   (set! *deck-select-active* #t)
+  (set-master-mode 'pause)
   (format 0 "Deckbuilder: selection opened [~S, ~S, ~S]~%"
           (card-get-name *deck-select-choice-0*)
           (card-get-name *deck-select-choice-1*)
           (card-get-name *deck-select-choice-2*))
   (none))
 
-(defun-debug deck-select-confirm! ()
+(defun deck-select-confirm! ()
   "Confirm the currently highlighted card, add it to the deck, and close."
   (let ((chosen (deck-select-get-choice *deck-select-cursor*)))
     (deck-add-card! chosen)
     (format 0 "Deckbuilder: selected ~S~%" (card-get-name chosen)))
   (set! *deck-select-active* #f)
+  (set-master-mode 'game)
   (none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Draw one card panel
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defun-debug deck-select-draw-card ((buf dma-buffer) (action card-action) (x int) (y int) (selected symbol))
+(defun deck-select-draw-card ((buf dma-buffer) (action card-action) (x int) (y int) (selected symbol))
   "Draw a single card panel at the given position."
   ;; background rectangle
   (let ((bg-color (if selected *select-bg-selected* *select-bg-normal*)))
@@ -108,33 +111,42 @@
   (none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Main render + input
+;; Input
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defun-debug deck-select-render ()
+(defun deck-select-handle-input ()
+  "Process input for selection screen. Returns #t if screen was closed this frame."
+  ;; tick cooldown
+  (when (> *deck-select-input-timer* 0)
+    (+! *deck-select-input-timer* -1))
+  ;; skip input during cooldown
+  (when (> *deck-select-input-timer* 0)
+    (return #f))
+  ;; navigate
+  (when (cpad-pressed? 0 left)
+    (+! *deck-select-cursor* -1)
+    (when (< *deck-select-cursor* 0)
+      (set! *deck-select-cursor* (- SELECT-NUM-CHOICES 1))))
+  (when (cpad-pressed? 0 right)
+    (+! *deck-select-cursor* 1)
+    (when (>= *deck-select-cursor* SELECT-NUM-CHOICES)
+      (set! *deck-select-cursor* 0)))
+  ;; confirm
+  (when (cpad-pressed? 0 x)
+    (deck-select-confirm!)
+    (return #t))
+  #f)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Render
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-select-render ()
   "Render the card selection screen overlay. Called every frame."
   (when (not *deck-select-active*)
     (return 0))
-  ;; decrement input cooldown
-  (when (> *deck-select-input-timer* 0)
-    (+! *deck-select-input-timer* -1))
-  ;; handle input after cooldown
-  (when (<= *deck-select-input-timer* 0)
-    (when (cpad-pressed? 0 left)
-      (+! *deck-select-cursor* -1)
-      (when (< *deck-select-cursor* 0)
-        (set! *deck-select-cursor* 2)))
-    (when (cpad-pressed? 0 right)
-      (+! *deck-select-cursor* 1)
-      (when (> *deck-select-cursor* 2)
-        (set! *deck-select-cursor* 0)))
-    (when (cpad-pressed? 0 x)
-      (deck-select-confirm!)
-      (return 0))
-    (when (cpad-pressed? 0 triangle)
-      (set! *deck-select-active* #f)
-      (return 0)))
-  ;; render
+  (when (deck-select-handle-input)
+    (return 0))
   (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf))
                                 (bucket-id debug-no-zbuf))
     ;; dim overlay
@@ -147,7 +159,37 @@
     (deck-select-draw-card buf *deck-select-choice-1* SELECT-CARD-X1 SELECT-CARD-Y (= *deck-select-cursor* 1))
     (deck-select-draw-card buf *deck-select-choice-2* SELECT-CARD-X2 SELECT-CARD-Y (= *deck-select-cursor* 2))
     ;; instructions
-    (draw-string-xy-scaled "D-Pad: Navigate    X: Select    Triangle: Cancel"
+    (draw-string-xy-scaled "D-Pad: Navigate    X: Select"
                            buf 256 185
                            (font-color default) (font-flags shadow kerning middle) 0.6))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Event dispatchers (called from mod-custom-code.gc)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-select-on-fly-pickup ()
+  "Sets pending flag when 7th scout fly collected."
+  (when (and *deckbuilder-enabled*
+             (-> *deck* initialized)
+             *target*
+             (>= (-> *target* fact buzzer) 7.0)
+             (not *deck-select-active*)
+             (not *deck-select-pending*))
+    (set! *deck-select-pending* #t))
+  (none))
+
+(defun deck-select-on-cell-end ()
+  "Opens selection screen after cell cutscene if pending."
+  (when *deck-select-pending*
+    (set! *deck-select-pending* #f)
+    (deck-select-open!))
+  (none))
+
+(defun deck-select-on-death ()
+  "Clears pending/active selection on death."
+  (when *deck-select-active*
+    (set-master-mode 'game))
+  (set! *deck-select-pending* #f)
+  (set! *deck-select-active* #f)
   (none))
