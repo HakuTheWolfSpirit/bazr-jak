@@ -50,8 +50,6 @@
   (set! (-> *deck* passive action) (card-action card-none))
   (set! (-> *deck* passive charges) 0)
   (set! (-> *deck* passive-active) #f)
-  (set! (-> *deck* hand-backup-valid) #f)
-  (set! (-> *deck* on-vehicle) #f)
   (set! (-> *deck* eco-card-active) #f)
   (set! (-> *deck* eco-card-timer) 0)
   (set! (-> *deck* ice-timer) 0)
@@ -253,48 +251,6 @@
           (set! (-> cards swap-idx charges) tc)
           (set! (-> cards swap-idx max-charges) tm)))))
   (format 0 "Deckbuilder: added ~S to deck (now ~D cards)~%" (card-get-name action) (-> *deck* card-count))
-  (none))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Vehicle deck swap
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(defun deck-vehicle-swap! ()
-  "Save current hand and swap to vehicle deck. Called when mounting."
-  (when (-> *deck* hand-backup-valid)
-    ;; already in vehicle mode
-    (return 0))
-  ;; backup current hand
-  (dotimes (i HAND-SIZE)
-    (set! (-> *deck* hand-backup i card action) (-> *deck* hand i card action))
-    (set! (-> *deck* hand-backup i card charges) (-> *deck* hand i card charges))
-    (set! (-> *deck* hand-backup i card max-charges) (-> *deck* hand i card max-charges))
-    (set! (-> *deck* hand-backup i occupied) (-> *deck* hand i occupied))
-    (set! (-> *deck* hand-backup i timer) (-> *deck* hand i timer))
-    (set! (-> *deck* hand-backup i timer-max) (-> *deck* hand i timer-max)))
-  (set! (-> *deck* hand-backup-valid) #t)
-  ;; clear hand and draw new cards (vehicle cards may draw from main deck)
-  (deck-clear-hand!)
-  (deck-refill-hand!)
-  (set! (-> *deck* on-vehicle) #t)
-  (format 0 "Deckbuilder: vehicle deck swap~%")
-  (none))
-
-(defun deck-vehicle-restore! ()
-  "Restore saved hand after dismounting vehicle."
-  (when (not (-> *deck* hand-backup-valid))
-    (return 0))
-  ;; restore backed up hand
-  (dotimes (i HAND-SIZE)
-    (set! (-> *deck* hand i card action) (-> *deck* hand-backup i card action))
-    (set! (-> *deck* hand i card charges) (-> *deck* hand-backup i card charges))
-    (set! (-> *deck* hand i card max-charges) (-> *deck* hand-backup i card max-charges))
-    (set! (-> *deck* hand i occupied) (-> *deck* hand-backup i occupied))
-    (set! (-> *deck* hand i timer) (-> *deck* hand-backup i timer))
-    (set! (-> *deck* hand i timer-max) (-> *deck* hand-backup i timer-max)))
-  (set! (-> *deck* hand-backup-valid) #f)
-  (set! (-> *deck* on-vehicle) #f)
-  (format 0 "Deckbuilder: hand restored from vehicle swap~%")
   (none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

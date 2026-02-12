@@ -55,7 +55,7 @@
 
 (defun-debug deck-debug-add-random ((arg0 object) (arg1 object))
   "Add a random weighted card to the deck."
-  (deck-add-card! (card-random-weighted))
+  (deck-add-card! (card-random))
   (the-as object #t))
 
 (defun-debug deck-debug-open-select ((arg0 object) (arg1 object))

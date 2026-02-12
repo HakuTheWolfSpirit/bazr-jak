@@ -5,69 +5,27 @@
 ;; name in dgo: deck-config
 ;; dgos: GAME
 
-;; All tunable constants for the Deckbuilder mod.
-;; Adjust these values for balance during playtesting.
+;; Tunable gameplay constants for the Deckbuilder mod.
+;; Card data (charges, names, costs) lives in *card-db* (deck-data.gc).
+;; This file holds execution parameters, timers, and shop config.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Base Movement card charges
+;; Execution parameters
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(define *deck-charges-jump* 10)
-(define *deck-charges-double-jump* 8)
-(define *deck-charges-punch* 8)
-(define *deck-charges-spin-kick* 8)
-(define *deck-charges-dive* 6)
-(define *deck-charges-roll* 8)
-(define *deck-charges-roll-jump* 6)
-(define *deck-charges-crouch-uppercut* 5)
-(define *deck-charges-punch-uppercut* 5)
-(define *deck-charges-high-jump* 6)
-(define *deck-charges-crouch* 8)
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Speedrun Tech card charges
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-charges-boosted-uppercut* 3)
 (define *deck-boosted-uppercut-height-factor* 1.4)   ;; vertical boost (1.0 = normal uppercut height)
-(define *deck-boosted-uppercut-forward-vel* 276480.0) ;; boosted forward velocity for flat ground (ledge scenarios stay natural)
-(define *deck-charges-fly* 10)            ;; 1 charge = 1 second of flight
-(define *deck-charges-launchpad-jump* 3)
+(define *deck-boosted-uppercut-forward-vel* 276480.0) ;; boosted forward velocity for flat ground
 (define *deck-launchpad-jump-height* 163840.0)  ;; same as vanilla launch pad default (meters 40)
-(define *deck-charges-quad-jump* 3)
-(define *deck-charges-blue-eco-charge* 3)
-(define *deck-charges-blue-eco-full* 2)
-(define *deck-charges-yellow-eco-shot* 10)
-(define *deck-charges-green-eco-consume* 3)
-(define *deck-charges-red-eco-punch* 5)
-(define *deck-charges-red-eco-spin-kick* 5)
-(define *deck-charges-red-eco-ground-pound* 5)
-(define *deck-charges-zoomer-spawn* 2)
-(define *deck-charges-flutflut-spawn* 2)
-(define *deck-charges-zoomer-jump* 8)
-(define *deck-charges-flutflut-jump* 8)
-(define *deck-charges-flutflut-ground-pound* 5)
-(define *deck-charges-flutflut-punch* 5)
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Trash card charges (all 1)
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-charges-trip* 1)
-(define *deck-charges-despair-trap* 1)
-(define *deck-charges-ice* 1)
-(define *deck-charges-green-eco-pill* 1)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Timers
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(define *deck-vehicle-timer* (seconds 30))   ;; vehicle despawn timer
 (define *deck-ice-timer* (seconds 5))        ;; ice slippery duration
 (define *deck-fly-tick* (seconds 1))         ;; 1 charge per this duration
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Shop pricing by rarity
+;; Shop pricing
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define *deck-shop-price-common* 10)
@@ -79,15 +37,6 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define *deck-shop-stock-count* 6)
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Card drop weights (for loot box)
-;; Higher = more likely to appear
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-weight-common* 60)
-(define *deck-weight-uncommon* 30)
-(define *deck-weight-rare* 10)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Selection screen state

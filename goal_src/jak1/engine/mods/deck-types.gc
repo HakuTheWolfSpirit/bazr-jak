@@ -12,24 +12,11 @@
 ;; Enums
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defenum card-rarity
-  :type int32
-  (card-rarity-common 0)
-  (card-rarity-uncommon 1)
-  (card-rarity-rare 2))
-
-(defenum card-category
-  :type int32
-  (card-cat-base-movement 0)
-  (card-cat-speedrun-tech 1)
-  (card-cat-trash 2)
-  (card-cat-passive 3))
-
-;; All 36 card types. card-none = empty/invalid.
+;; All card types. card-none = empty/invalid.
 (defenum card-action
   :type int32
   (card-none 0)
-  ;; base movement (1-11)
+  ;; base movement (1-10)
   (card-jump 1)
   (card-double-jump 2)
   (card-punch 3)
@@ -40,38 +27,28 @@
   (card-crouch-uppercut 8)
   (card-punch-uppercut 9)
   (card-high-jump 10)
-  (card-crouch 11)
-  ;; speedrun tech (12-27)
-  (card-boosted-uppercut 12)
-  (card-fly 13)
-  (card-launchpad-jump 14)
-  (card-quad-jump 15)
-  (card-blue-eco-charge 16)
-  (card-blue-eco-full 17)
-  (card-yellow-eco-shot 18)
-  (card-green-eco-consume 19)
-  (card-red-eco-punch 20)
-  (card-red-eco-spin-kick 21)
-  (card-red-eco-ground-pound 22)
-  (card-zoomer-spawn 23)
-  (card-flutflut-spawn 24)
-  (card-zoomer-jump 25)
-  (card-flutflut-jump 26)
-  (card-flutflut-ground-pound 27)
-  (card-flutflut-punch 28)
-  ;; trash (29-32)
-  (card-trip 29)
-  (card-despair-trap 30)
-  (card-ice 31)
-  (card-green-eco-pill 32)
-  ;; passives (33-37)
-  (card-orb-magnet 33)
-  (card-fast-walk 34)
-  (card-ledge-grab 35)
-  (card-jump-boost 36)
-  (card-swimming 37))
+  ;; speedrun tech (11-20)
+  (card-boosted-uppercut 11)
+  (card-launchpad-jump 12)
+  (card-quad-jump 13)
+  (card-blue-eco-charge 14)
+  (card-blue-eco-full 15)
+  (card-yellow-eco-shot 16)
+  (card-green-eco-consume 17)
+  (card-red-eco-punch 18)
+  (card-red-eco-spin-kick 19)
+  (card-red-eco-ground-pound 20)
+  ;; trash (21-24)
+  (card-trip 21)
+  (card-despair-trap 22)
+  (card-ice 23)
+  (card-green-eco-pill 24)
+  ;; passives (25-27)
+  (card-orb-magnet 25)
+  (card-fast-walk 26)
+  (card-jump-boost 27))
 
-(defconstant CARD-ACTION-COUNT 38)
+(defconstant CARD-ACTION-COUNT 28)
 (defconstant DECK-MAX-CARDS 200)
 (defconstant HAND-SIZE 4)
 
@@ -105,11 +82,8 @@
    (hand           hand-slot 4 :inline)    ;; 4 button slots
    (passive        deck-card :inline)      ;; equipped passive
    (passive-active symbol)
-   (hand-backup    hand-slot 4 :inline)    ;; saved hand for vehicle swap
-   (hand-backup-valid symbol)
    (seed           uint)
    (rng-state      uint)
-   (on-vehicle     symbol)
    (eco-card-active  symbol)               ;; bypass eco nullification
    (eco-card-timer   time-frame)           ;; eco effect remaining
    (ice-timer        time-frame)           ;; ice trash card effect
@@ -120,17 +94,9 @@
 ;; Static card definition (database entry for lookup)
 (deftype card-def (structure)
   ((action      card-action)
-   (category    card-category)
-   (rarity      card-rarity)
+   (passive     int32)         ;; 1 = passive (auto-equip on draw), 0 = active
+   (trash       int32)         ;; 1 = trash (instant effect), 0 = normal
    (base-charges int32)
    (shop-cost   int32)
    (name        string)
    (short-name  string)))
-
-;; Shop inventory for one hub
-(deftype shop-inventory (structure)
-  ((cards       card-action 8)    ;; up to 8 cards in stock
-   (prices      int32 8)
-   (sold        symbol 8)         ;; track what's been bought
-   (count       int32)
-   (hub-id      int32)))

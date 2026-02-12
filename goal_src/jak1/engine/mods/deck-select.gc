@@ -44,14 +44,6 @@
 ;; Helpers
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defun-debug card-get-rarity-name ((action card-action))
-  "Return a display string for a card's rarity."
-  (case (card-get-rarity action)
-    (((card-rarity card-rarity-common)) "Common")
-    (((card-rarity card-rarity-uncommon)) "Uncommon")
-    (((card-rarity card-rarity-rare)) "Rare")
-    (else "???")))
-
 (defun-debug deck-select-get-choice ((idx int))
   "Return the card-action for choice index 0-2."
   (cond
@@ -68,9 +60,9 @@
   (when (not (-> *deck* initialized))
     (format 0 "Deckbuilder: deck not initialized, cannot open selection~%")
     (return 0))
-  (set! *deck-select-choice-0* (card-random-weighted))
-  (set! *deck-select-choice-1* (card-random-weighted))
-  (set! *deck-select-choice-2* (card-random-weighted))
+  (set! *deck-select-choice-0* (card-random))
+  (set! *deck-select-choice-1* (card-random))
+  (set! *deck-select-choice-2* (card-random))
   (set! *deck-select-cursor* 0)
   (set! *deck-select-input-timer* 10)
   (set! *deck-select-active* #t)
@@ -109,12 +101,9 @@
     ;; card name
     (draw-string-xy (card-get-name action) buf cx (+ y 20)
                     text-color (font-flags shadow kerning middle))
-    ;; rarity
-    (draw-string-xy-scaled (card-get-rarity-name action) buf cx (+ y 50)
-                           text-color (font-flags shadow kerning middle) 0.75)
     ;; charges
     (let ((charges (card-get-base-charges action)))
-      (draw-string-xy-scaled (string-format "x~D charges" charges) buf cx (+ y 70)
+      (draw-string-xy-scaled (string-format "x~D charges" charges) buf cx (+ y 50)
                              text-color (font-flags shadow kerning middle) 0.6)))
   (none))
 
