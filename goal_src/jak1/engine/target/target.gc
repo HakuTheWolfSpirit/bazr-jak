@@ -49,6 +49,11 @@
 (define-extern *deck-boosted-uppercut-forward-vel* float)
 (define-extern deck-dispatch-buttons-air (function none :behavior target))
 (define-extern deck-any-auto-chain-active? (function symbol))
+(define-extern *deck-wet-feet-active* symbol)
+(define-extern *deck-wet-feet-y* float)
+(define-extern *deck-wet-feet-y-set* symbol)
+(define-extern *deck-wet-feet-fall-dist* float)
+(define-extern target-deck-wet-feet-stance (state target))
 
 ;; DECOMP BEGINS
 
@@ -113,6 +118,14 @@
              (not (logtest? (-> self state-flags) (state-flags prevent-jump))))
       (go target-jump (-> *TARGET-bank* jump-height-min) (-> *TARGET-bank* jump-height-max) (the-as surface #f))))
   (if (logtest? (-> self control status) (cshape-moving-flags onsurf)) (go target-hit-ground #f))
+  ;; og:preserve-this - Deckbuilder wet-feet card: standing plane detection
+  ;; Y tracks last ground position (updated by deck-dispatch-buttons while grounded).
+  ;; Plane triggers fall-dist below that ground Y — always height-neutral.
+  (when (and *deck-wet-feet-active*
+             *deck-wet-feet-y-set*
+             (< (-> self control transv y) 0.0)
+             (<= (-> self control trans y) (- *deck-wet-feet-y* *deck-wet-feet-fall-dist*)))
+    (go target-deck-wet-feet-stance))
   (when (if (and (< (target-move-dist (-> *TARGET-bank* stuck-time)) (-> *TARGET-bank* stuck-distance))
                  (>= arg1 0)
                  (time-elapsed? (-> self state-time) arg1)
@@ -1578,6 +1591,13 @@
       (when (logtest? (-> self control status) (cshape-moving-flags onsurf))
         (set-quaternion! (-> self control) (-> self control dir-targ))
         (go target-hit-ground #f))
+      ;; og:preserve-this - Deckbuilder wet-feet card: standing plane detection during air attacks
+      ;; Y = last ground position; plane triggers fall-dist below it.
+      (when (and *deck-wet-feet-active*
+                 *deck-wet-feet-y-set*
+                 (< (-> self control transv y) 0.0)
+                 (<= (-> self control trans y) (- *deck-wet-feet-y* *deck-wet-feet-fall-dist*)))
+        (go target-deck-wet-feet-stance))
       (if (time-elapsed? (-> self state-time) (seconds 0.5))
         (seek! (-> self control dynam gravity-length)
                (-> self control unknown-dynamics00 gravity-length)

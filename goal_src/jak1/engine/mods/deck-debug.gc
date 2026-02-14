@@ -94,6 +94,7 @@
 (defun-debug deck-debug-add-snowball ((a object) (b object)) (deck-add-card! (card-action card-snowball)) (the-as object #t))
 (defun-debug deck-debug-add-damage-boost ((a object) (b object)) (deck-add-card! (card-action card-damage-boost)) (the-as object #t))
 (defun-debug deck-debug-add-cannon ((a object) (b object)) (deck-add-card! (card-action card-cannon)) (the-as object #t))
+(defun-debug deck-debug-add-wet-feet ((a object) (b object)) (deck-add-card! (card-action card-wet-feet)) (the-as object #t))
 
 (defun-debug deck-debug-open-select ((arg0 object) (arg1 object))
   "Open the card selection screen."
@@ -203,6 +204,9 @@
 (defun-debug deck-debug-test-cannon ((arg0 object) (arg1 object))
   (deck-debug-init-mono! (card-action card-cannon)) (the-as object #t))
 
+(defun-debug deck-debug-test-wet-feet ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-wet-feet)) (the-as object #t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -240,6 +244,7 @@
     (debug-menu-append-item menu (new-dm-func "Snowball" #f deck-debug-add-snowball))
     (debug-menu-append-item menu (new-dm-func "Spin Kick" #f deck-debug-add-spin-kick))
     (debug-menu-append-item menu (new-dm-func "Trip" #f deck-debug-add-trip))
+    (debug-menu-append-item menu (new-dm-func "Wet Feet" #f deck-debug-add-wet-feet))
     (debug-menu-append-item menu (new-dm-func "Yellow Eco Shot" #f deck-debug-add-yellow-eco-shot))
     ;; random
     (debug-menu-append-item menu (new-dm-func "--- Random ---" #f deck-debug-add-random))
@@ -277,6 +282,7 @@
     (debug-menu-append-item menu (new-dm-func "255x Roll Jump" #f deck-debug-test-roll-jump))
     (debug-menu-append-item menu (new-dm-func "255x Snowball" #f deck-debug-test-snowball))
     (debug-menu-append-item menu (new-dm-func "255x Spin Kick" #f deck-debug-test-spin-kick))
+    (debug-menu-append-item menu (new-dm-func "255x Wet Feet" #f deck-debug-test-wet-feet))
     (debug-menu-append-item menu (new-dm-func "255x Yellow Eco Shot" #f deck-debug-test-yellow-eco-shot))
     (new-dm-submenu "Test Decks" menu)))
 

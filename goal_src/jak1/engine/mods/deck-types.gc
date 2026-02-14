@@ -52,9 +52,10 @@
   (card-crouch 29)
   (card-explode 30)
   (card-snowball 31)
-  (card-cannon 32))
+  (card-cannon 32)
+  (card-wet-feet 33))
 
-(defconstant CARD-ACTION-COUNT 33)
+(defconstant CARD-ACTION-COUNT 34)
 (defconstant DECK-MAX-CARDS 200)
 (defconstant HAND-SIZE 4)
 
@@ -95,6 +96,7 @@
    (ice-timer        time-frame)           ;; ice trash card effect
    (fly-active       symbol)               ;; fly card active
    (fly-charges-left int32)                ;; fly charges remaining
+   (wet-feet-timer   time-frame)           ;; wet feet wade extension
    (initialized      symbol)))
 
 ;; Static card definition (database entry for lookup)

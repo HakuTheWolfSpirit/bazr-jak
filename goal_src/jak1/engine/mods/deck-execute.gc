@@ -12,6 +12,7 @@
 ;; Forward declarations: states defined in files that compile after this one
 (define-extern target-deck-snowball (state target))
 (define-extern target-deck-cannon (state target))
+(define-extern target-deck-wet-feet-stance (state target))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Auto-chain flags
@@ -441,6 +442,17 @@
         (go target-deck-snowball))
       (return 0))
 
+    ;; === WET FEET (create standing plane below ground/launch Y) ===
+    ;; Arms an invisible platform. Y is stored now and keeps updating while Jak
+    ;; walks on ground (see deck-dispatch-buttons). When Jak goes airborne, Y
+    ;; freezes at the last ground position. Plane triggers at Y - fall-dist.
+    (when (= action (card-action card-wet-feet))
+      (deck-use-charge! slot)
+      (set! *deck-wet-feet-active* #t)
+      (set! *deck-wet-feet-y* (-> *target* control trans y))
+      (set! *deck-wet-feet-y-set* #t)
+      (return 0))
+
     ;; === CANNON (punch animation → launch cannonball projectile with AoE explosion) ===
     (when (= action (card-action card-cannon))
       (when airborne (return 0))
@@ -486,6 +498,9 @@
    If a card executes, this triggers a go (never returns)."
   ;; Block dispatch while card selection screen is open
   (when *deck-select-active* (return 0))
+  ;; Wet feet: track ground Y while armed (freezes when Jak goes airborne)
+  (when *deck-wet-feet-active*
+    (set! *deck-wet-feet-y* (-> self control trans y)))
   ;; Despair language restore: set IOP back to original language after delay
   (when (and (!= *despair-old-lang* -1)
              (>= (current-time) *despair-lang-restore*))

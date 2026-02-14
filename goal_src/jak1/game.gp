@@ -2127,6 +2127,7 @@
  "mods/deck-execute.gc"
  "mods/deck-snowball.gc"
  "mods/deck-cannon.gc"
+ "mods/deck-wet-feet.gc"
  "mods/deck-select.gc"
  "mods/draw-bitmap.gc"
  "mods/cards/img/card-img-jump.gc"
@@ -2137,6 +2138,8 @@
  "mods/cards/img/card-img-damage-boost.gc"
  "mods/cards/img/card-img-cannon.gc"
  "mods/cards/img/card-img-quad-jump.gc"
+ "mods/cards/img/card-img-deckback.gc"
+ "mods/cards/img/card-img-wet-feet.gc"
  "mods/deck-hud.gc"
  "mods/bitmap-test.gc"
 )

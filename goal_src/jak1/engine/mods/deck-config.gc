@@ -97,6 +97,11 @@
 
 (define *deck-ice-timer* (seconds 5))        ;; ice slippery duration
 (define *deck-fly-tick* (seconds 1))         ;; 1 charge per this duration
+(define *deck-wet-feet-active* #f)            ;; #t when standing plane is armed
+(define *deck-wet-feet-y* (the float 0))      ;; Y = last ground position (updated while grounded)
+(define *deck-wet-feet-y-set* #f)             ;; #t once Y has been recorded
+(define *deck-wet-feet-fall-dist* (meters 2)) ;; standing plane = ground Y minus this
+(define *deck-wet-feet-stand-dur* (seconds 1)) ;; how long Jak stands on the plane
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Shop pricing

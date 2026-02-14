@@ -1,0 +1,57 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-wet-feet.gc
+;; name in dgo: deck-wet-feet
+;; dgos: GAME
+
+;; Wet Feet card: standing plane state.
+;; Creates an invisible platform at the card activation height.
+;; When Jak falls past that height, he stands on it for 1 second,
+;; allowing card recast (jump, punch, etc.) before resuming the fall.
+
+;; Forward declarations (these compile after this file)
+(define-extern deck-dispatch-buttons (function none :behavior target))
+(define-extern deck-should-block-input? (function symbol))
+
+(defstate target-deck-wet-feet-stance (target)
+  :event target-standard-event-handler
+  :enter
+    (behavior ()
+      ;; Use Jak's actual Y as the standing plane.
+      ;; Jak is at ground_Y - fall_dist; target-no-move-post freezes him here.
+      (set! *deck-wet-feet-y* (-> self control trans y))
+      ;; Zero vertical velocity
+      (set! (-> self control transv y) 0.0)
+      ;; Set walk surface mods (standing)
+      (set! (-> self control unknown-surface00) *walk-mods*)
+      ;; Force on-surface so game treats Jak as grounded
+      (logior! (-> self control status) (cshape-moving-flags onsurf))
+      ;; Record entry time for standing duration
+      (set-time! (-> self state-time)))
+  :exit
+    (behavior ()
+      ;; Clear standing plane (single use per charge)
+      (set! *deck-wet-feet-active* #f)
+      (set! *deck-wet-feet-y-set* #f)
+      (target-state-hook-exit)
+      (target-exit))
+  :trans
+    (behavior ()
+      ((-> self state-hook))
+      ;; After standing duration, resume falling
+      (when (time-elapsed? (-> self state-time) *deck-wet-feet-stand-dur*)
+        (go target-falling 'target-deck-wet-feet-stance))
+      ;; Card dispatch (allow using cards while standing on the plane)
+      (when (deck-should-block-input?)
+        (deck-dispatch-buttons)))
+  :code
+    (-> target-stance code)
+  :post
+    (behavior ()
+      ;; Use target-no-move-post: updates animations + rotations but
+      ;; skips gravity/collision. No physics to fight = no jitter, no
+      ;; flag corruption that blocks card execution.
+      (target-no-move-post)
+      ;; Re-set onsurf (flag-setup inside target-no-move-post clears it)
+      (logior! (-> self control status) (cshape-moving-flags onsurf))))
