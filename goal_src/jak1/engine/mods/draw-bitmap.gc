@@ -16,7 +16,8 @@
 ;;                                    (bucket-id debug-no-zbuf))
 ;;        (draw-bitmap buf my-pixels width height screen-x screen-y pixel-size))
 ;;
-;;   pixel-size controls scaling: 1 = native, 2 = 2x, etc.
+;;   display-w controls scaling: the desired on-screen width in GS pixels.
+;;   Pass display-w = bw for 1:1, or smaller for downscaled high-res bitmaps.
 ;;   Pixels are rendered as square regardless of display aspect ratio.
 ;;
 ;;   Pixel format: #xAABBGGRR (matches GOAL rgba struct; 0x80 alpha = full opacity).
@@ -25,21 +26,22 @@
 ;; Bitmap renderer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defun draw-bitmap ((buf dma-buffer) (data (pointer uint32)) (bw int) (bh int) (screen-x int) (screen-y int) (pixel-size int))
+(defun draw-bitmap ((buf dma-buffer) (data (pointer uint32)) (bw int) (bh int) (screen-x int) (screen-y int) (display-w int))
   "Draw an arbitrary bitmap with square pixels using RLE. Computes pixel-aspect
    correction from actual framebuffer dimensions so pixels are square at any
-   aspect ratio. data = pixel array (uint32 RGBA), bw = width, bh = height."
+   aspect ratio. data = pixel array (uint32 RGBA), bw = width, bh = height.
+   display-w = desired on-screen width in GS pixels (pass bw for 1:1)."
   (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
          (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
          (gs-y-range (the float (- (-> *video-parms* screen-maxy) (-> *video-parms* screen-miny))))
          (y-scale (/ (* fb-w gs-y-range) (* fb-h 512.0)))
-         (base-gx-f (* (+ screen-x 1792) 16))
-         (base-gy-f (* (+ (the int (* (the float screen-y) y-scale)) (-> *video-parms* screen-miny)) 16))
-         (x-step (* pixel-size 16))
-         (y-step (the int (* (* (the float pixel-size) y-scale) 16.0))))
+         (base-gx-f (the float (* (+ screen-x 1792) 16)))
+         (base-gy-f (the float (* (+ (the int (* (the float screen-y) y-scale)) (-> *video-parms* screen-miny)) 16)))
+         (x-step-f (/ (* (the float display-w) 16.0) (the float bw)))
+         (y-step-f (* x-step-f y-scale)))
     (dotimes (row bh)
-      (let ((gy1 (+ base-gy-f (* row y-step)))
-            (gy2 (+ base-gy-f (* (+ row 1) y-step)))
+      (let ((gy1 (the int (+ base-gy-f (* (the float row) y-step-f))))
+            (gy2 (the int (+ base-gy-f (* (the float (+ row 1)) y-step-f))))
             (col 0))
         (while (< col bw)
           (let ((color (-> data (+ (* row bw) col)))
@@ -47,8 +49,8 @@
             (while (and (< (+ col run-len) bw)
                         (= (-> data (+ (* row bw) (+ col run-len))) color))
               (+! run-len 1))
-            (let ((gx1 (+ base-gx-f (* col x-step)))
-                  (gx2 (+ base-gx-f (* (+ col run-len) x-step))))
+            (let ((gx1 (the int (+ base-gx-f (* (the float col) x-step-f))))
+                  (gx2 (the int (+ base-gx-f (* (the float (+ col run-len)) x-step-f)))))
               (with-cnt-vif-block (buf)
                 (dma-buffer-add-gif-tag buf
                   (new 'static 'gif-tag64 :nloop 1 :eop 1 :flg (gif-flag reg-list) :nreg 4)

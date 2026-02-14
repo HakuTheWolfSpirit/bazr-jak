@@ -2078,7 +2078,7 @@
   (when *show-bitmap*
     (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf))
                                  (bucket-id debug-no-zbuf))
-      (draw-bitmap buf (the (pointer uint32) *bitmap-data*) BITMAP-WIDTH BITMAP-HEIGHT 10 10 1)))
+      (draw-bitmap buf (the (pointer uint32) *bitmap-data*) BITMAP-WIDTH BITMAP-HEIGHT 10 10 BITMAP-WIDTH)))
   (none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

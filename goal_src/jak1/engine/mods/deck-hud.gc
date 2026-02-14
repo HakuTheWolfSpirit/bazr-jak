@@ -15,7 +15,9 @@
 
 (defconstant HUD-CARD-W 28)
 (defconstant HUD-CARD-H 43)
-(defconstant HUD-CARD-PIXELS 1204) ;; 28 * 43
+(defconstant HUD-CARD-SRC-W 84)   ;; source bitmap width  (3x display)
+(defconstant HUD-CARD-SRC-H 129)  ;; source bitmap height (3x display)
+(defconstant HUD-CARD-PIXELS 1204) ;; 28 * 43 (placeholder size)
 (defconstant HUD-GAP 3)
 ;; 4 cards + 3 gaps = 28*4 + 3*3 = 121px, right margin 5px
 ;; start X = 512 - 121 - 5 = 386
@@ -103,14 +105,14 @@
             (charges (-> *deck* hand slot-idx card charges)))
         (cond
           ((= action (card-action card-jump))
-           (draw-bitmap buf (the (pointer uint32) *card-img-jump*) HUD-CARD-W HUD-CARD-H x y 1))
+           (draw-bitmap buf (the (pointer uint32) *card-img-jump*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
           ((= action (card-action card-spin-kick))
-           (draw-bitmap buf (the (pointer uint32) *card-img-spin-kick*) HUD-CARD-W HUD-CARD-H x y 1))
+           (draw-bitmap buf (the (pointer uint32) *card-img-spin-kick*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
           ((= action (card-action card-crouch))
-           (draw-bitmap buf (the (pointer uint32) *card-img-crouch*) HUD-CARD-W HUD-CARD-H x y 1))
+           (draw-bitmap buf (the (pointer uint32) *card-img-crouch*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
           (else
            (card-bmp-fill! (deck-hud-card-color action))
-           (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y 1)
+           (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y HUD-CARD-W)
            ;; short name (centered, upper area)
            (draw-string-xy-scaled (card-get-short-name action) buf cx (+ y 5)
                                   (font-color white) (font-flags shadow kerning middle) 0.55)
@@ -119,7 +121,7 @@
                                   (font-color white) (font-flags shadow kerning right) 0.6))))
       (begin
         (card-bmp-fill! *hud-color-empty*)
-        (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y 1)))
+        (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y HUD-CARD-W)))
     ;; button icon below card (using effective height)
     (let ((btn-y (+ y eff-h 1)))
       (cond
