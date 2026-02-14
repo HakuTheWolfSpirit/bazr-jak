@@ -5,6 +5,73 @@
 
 ;; note: changed for high fps
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; HUD Position Tuning
+;; Each group has one anchor (icon-x / icon-y).
+;; Sub-elements are offsets from the anchor.
+;; Screen coords: X 0–512 (left→right), Y 0–448 (top→bottom).
+;; x-sgn / y-sgn: slide direction when hiding.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; ── Power Cell (top row, 1st) ──────────────────────────
+;; Anchor: 3D model.  Bounds: (0, -17) to (+20, 0)
+(defconstant HUD-CELL-ICON-X 240)                          ;; anchor X
+(defconstant HUD-CELL-ICON-Y 50)                          ;; anchor Y
+(defconstant HUD-CELL-TEXT-X (+ HUD-CELL-ICON-X 20))      ;; +20
+(defconstant HUD-CELL-TEXT-Y (+ HUD-CELL-ICON-Y -17))     ;; -17
+(defconstant HUD-CELL-X-SGN -1)
+(defconstant HUD-CELL-Y-SGN -1)
+
+;; ── Orb counter (top row, 2nd) ─────────────────────────
+;; Anchor: 3D model.  Bounds: (0, -34) to (+21, 0)
+(defconstant HUD-ORB-ICON-X 155)                          ;; anchor X
+(defconstant HUD-ORB-ICON-Y 65)                           ;; anchor Y
+(defconstant HUD-ORB-PARTICLE-X (the float (+ HUD-ORB-ICON-X 1)))   ;; +1 (float)
+(defconstant HUD-ORB-PARTICLE-Y (the float (+ HUD-ORB-ICON-Y -21))) ;; -21 (float)
+(defconstant HUD-ORB-TEXT-X (+ HUD-ORB-ICON-X 21))        ;; +21
+(defconstant HUD-ORB-TEXT-Y (+ HUD-ORB-ICON-Y -34))       ;; -34
+(defconstant HUD-ORB-X-SGN -1)
+(defconstant HUD-ORB-Y-SGN -1)
+
+;; ── Buzzer / scout fly (top row, 3rd) ──────────────────
+;; Anchor: particle.  Bounds: (0, -18) to (+25, 0)
+(defconstant HUD-BUZZER-X 55)                            ;; anchor X
+(defconstant HUD-BUZZER-Y 50)                             ;; anchor Y
+(defconstant HUD-BUZZER-PARTICLE-X (the float HUD-BUZZER-X))         ;; +0 (float)
+(defconstant HUD-BUZZER-PARTICLE-Y (the float HUD-BUZZER-Y))         ;; +0 (float)
+(defconstant HUD-BUZZER-TEXT-X (+ HUD-BUZZER-X 25))       ;; +25
+(defconstant HUD-BUZZER-TEXT-Y (+ HUD-BUZZER-Y -18))      ;; -18
+(defconstant HUD-BUZZER-X-SGN -1)
+(defconstant HUD-BUZZER-Y-SGN -1)
+
+;; ── Eco pickup counter (left, near health) ─────────────
+;; Anchor: particle.  Bounds: (0, -10) to (+8, 0)
+(defconstant HUD-PICKUP-X 110)                            ;; anchor X
+(defconstant HUD-PICKUP-Y 140)                            ;; anchor Y
+(defconstant HUD-PICKUP-PARTICLE-X (the float HUD-PICKUP-X))         ;; +0 (float)
+(defconstant HUD-PICKUP-PARTICLE-Y (the float HUD-PICKUP-Y))         ;; +0 (float)
+(defconstant HUD-PICKUP-TEXT-X (+ HUD-PICKUP-X 8))        ;; +8
+(defconstant HUD-PICKUP-TEXT-Y (+ HUD-PICKUP-Y -10))      ;; -10
+(defconstant HUD-PICKUP-X-SGN -1)
+(defconstant HUD-PICKUP-Y-SGN -1)
+
+;; ── Health pips (left, below top row) ──────────────────
+;; Anchor: pip 1.  Bounds: (0, 0) to (+37, +21)
+;; pip1 = anchor, pip2 = (+37, 0), pip3 = (+9, +21)
+(defconstant HUD-HEALTH-X 50.0)                           ;; anchor X (float — used in float arithmetic)
+(defconstant HUD-HEALTH-Y 125.0)                          ;; anchor Y (float — used in float arithmetic)
+(defconstant HUD-HEALTH-X-SGN -1)
+(defconstant HUD-HEALTH-Y-SGN -1)
+
+;; ── Eco timer ring (bottom-right) ──────────────────────
+;; Anchor: timer overlay.  Bounds: (-3, -2) to (0, 0)
+(defconstant HUD-ECO-TIMER-X 440.0)                       ;; anchor X (float — particle init-pos)
+(defconstant HUD-ECO-TIMER-Y 330.0)                       ;; anchor Y (float — particle init-pos)
+(defconstant HUD-ECO-SLICES-X (- HUD-ECO-TIMER-X 3.0))    ;; -3
+(defconstant HUD-ECO-SLICES-Y (- HUD-ECO-TIMER-Y 2.0))    ;; -2
+(defconstant HUD-ECO-X-SGN 1)
+(defconstant HUD-ECO-Y-SGN 1)
+
 ;; DECOMP BEGINS
 
 (defpartgroup group-part-hud-pickup
@@ -156,17 +223,17 @@
     (let ((s5-0 (-> this nb-of-particles)))
       (set! (-> this particles s5-0) (new 'static 'hud-particle))
       (set! (-> this particles s5-0 part) (create-launch-control group-part-hud-pickup this))
-      (set! (-> this particles s5-0 init-pos x) 110.0)
-      (set! (-> this particles s5-0 init-pos y) 55.0)
+      (set! (-> this particles s5-0 init-pos x) HUD-PICKUP-PARTICLE-X)
+      (set! (-> this particles s5-0 init-pos y) HUD-PICKUP-PARTICLE-Y)
       (set! (-> this particles s5-0 init-pos z) 1.0)
       (set! (-> this particles s5-0 part matrix) -1))
     (+! (-> this nb-of-particles) 1))
   (dotimes (s5-1 (-> this nb-of-particles))
     (if (= (-> this particles s5-1 part matrix) -1) (set! (-> this particles s5-1 part matrix) (sprite-allocate-user-hvdf))))
-  (set! (-> this text-x) 118)
-  (set! (-> this text-y) 45)
-  (set! (-> this x-sgn) -1)
-  (set! (-> this y-sgn) -1)
+  (set! (-> this text-x) HUD-PICKUP-TEXT-X)
+  (set! (-> this text-y) HUD-PICKUP-TEXT-Y)
+  (set! (-> this x-sgn) HUD-PICKUP-X-SGN)
+  (set! (-> this y-sgn) HUD-PICKUP-Y-SGN)
   (set! (-> this friend) 3)
   0
   (none))
@@ -284,8 +351,8 @@
     (let ((s5-0 (-> this nb-of-particles)))
       (set! (-> this particles s5-0) (new 'static 'hud-particle))
       (set! (-> this particles s5-0 part) (create-launch-control group-part-hud-health-1 this))
-      (set! (-> this particles s5-0 init-pos x) 61.0)
-      (set! (-> this particles s5-0 init-pos y) 55.0)
+      (set! (-> this particles s5-0 init-pos x) HUD-HEALTH-X)
+      (set! (-> this particles s5-0 init-pos y) HUD-HEALTH-Y)
       (set! (-> this particles s5-0 init-pos z) 5.0)
       (set! (-> this particles s5-0 part matrix) -1))
     (+! (-> this nb-of-particles) 1))
@@ -293,8 +360,8 @@
     (let ((s5-1 (-> this nb-of-particles)))
       (set! (-> this particles s5-1) (new 'static 'hud-particle))
       (set! (-> this particles s5-1 part) (create-launch-control group-part-hud-health-2 this))
-      (set! (-> this particles s5-1 init-pos x) 98.0)
-      (set! (-> this particles s5-1 init-pos y) 55.0)
+      (set! (-> this particles s5-1 init-pos x) (+ HUD-HEALTH-X 37.0))
+      (set! (-> this particles s5-1 init-pos y) HUD-HEALTH-Y)
       (set! (-> this particles s5-1 init-pos z) 5.0)
       (set! (-> this particles s5-1 part matrix) -1))
     (+! (-> this nb-of-particles) 1))
@@ -302,16 +369,16 @@
     (let ((s5-2 (-> this nb-of-particles)))
       (set! (-> this particles s5-2) (new 'static 'hud-particle))
       (set! (-> this particles s5-2 part) (create-launch-control group-part-hud-health-3 this))
-      (set! (-> this particles s5-2 init-pos x) 70.0)
-      (set! (-> this particles s5-2 init-pos y) 76.0)
+      (set! (-> this particles s5-2 init-pos x) (+ HUD-HEALTH-X 9.0))
+      (set! (-> this particles s5-2 init-pos y) (+ HUD-HEALTH-Y 21.0))
       (set! (-> this particles s5-2 init-pos z) 5.0)
       (set! (-> this particles s5-2 part matrix) -1))
     (+! (-> this nb-of-particles) 1))
   (dotimes (s5-3 (-> this nb-of-particles))
     (if (= (-> this particles s5-3 part matrix) -1) (set! (-> this particles s5-3 part matrix) (sprite-allocate-user-hvdf))))
   (set-pos-and-scale this (= (get-aspect-ratio) 'aspect16x9) (= (get-video-mode) 'pal))
-  (set! (-> this x-sgn) -1)
-  (set! (-> this y-sgn) -1)
+  (set! (-> this x-sgn) HUD-HEALTH-X-SGN)
+  (set! (-> this y-sgn) HUD-HEALTH-Y-SGN)
   (set! (-> this friend) 0)
   0
   (none))
@@ -319,20 +386,20 @@
 (defmethod set-pos-and-scale ((this hud-health) (arg0 symbol) (arg1 symbol))
   (cond
     (arg0
-     (set! (-> this particles 0 init-pos x) 65.0)
-     (set! (-> this particles 0 init-pos y) 55.0)
-     (set! (-> this particles 1 init-pos x) 98.0)
-     (set! (-> this particles 1 init-pos y) 55.0)
-     (set! (-> this particles 2 init-pos x) 73.0)
-     (set! (-> this particles 2 init-pos y) 80.0)
+     (set! (-> this particles 0 init-pos x) (+ HUD-HEALTH-X 4.0))
+     (set! (-> this particles 0 init-pos y) HUD-HEALTH-Y)
+     (set! (-> this particles 1 init-pos x) (+ HUD-HEALTH-X 37.0))
+     (set! (-> this particles 1 init-pos y) HUD-HEALTH-Y)
+     (set! (-> this particles 2 init-pos x) (+ HUD-HEALTH-X 12.0))
+     (set! (-> this particles 2 init-pos y) (+ HUD-HEALTH-Y 25.0))
      (set! (-> this scale) 6144.0))
     (else
-     (set! (-> this particles 0 init-pos x) 61.0)
-     (set! (-> this particles 0 init-pos y) 55.0)
-     (set! (-> this particles 1 init-pos x) 98.0)
-     (set! (-> this particles 1 init-pos y) 55.0)
-     (set! (-> this particles 2 init-pos x) 70.0)
-     (set! (-> this particles 2 init-pos y) 76.0)
+     (set! (-> this particles 0 init-pos x) HUD-HEALTH-X)
+     (set! (-> this particles 0 init-pos y) HUD-HEALTH-Y)
+     (set! (-> this particles 1 init-pos x) (+ HUD-HEALTH-X 37.0))
+     (set! (-> this particles 1 init-pos y) HUD-HEALTH-Y)
+     (set! (-> this particles 2 init-pos x) (+ HUD-HEALTH-X 9.0))
+     (set! (-> this particles 2 init-pos y) (+ HUD-HEALTH-Y 21.0))
      (set! (-> this scale) 6963.2)
      (with-pc
        (when (not (-> *pc-settings* use-vis?))
@@ -605,8 +672,8 @@
           (logior! (-> s4-0 0 mask) (process-mask pause))
           (logclear! (-> s4-0 0 mask) (process-mask menu progress))
           (set! (-> (the-as process-drawable (-> s4-0 0)) root trans z) 1024.0)
-          (set! (-> this icons s5-0 icon-x) 399)
-          (set! (-> this icons s5-0 icon-y) 79)
+          (set! (-> this icons s5-0 icon-x) HUD-ORB-ICON-X)
+          (set! (-> this icons s5-0 icon-y) HUD-ORB-ICON-Y)
           (set! (-> this icons s5-0 icon-z) 0)
           (set! (-> this icons s5-0 scale-x) 0.0095)
           (set! (-> this icons s5-0 scale-y) -0.011))))
@@ -615,26 +682,26 @@
     (let ((s5-1 (-> this nb-of-particles)))
       (set! (-> this particles s5-1) (new 'static 'hud-particle))
       (set! (-> this particles s5-1 part) (create-launch-control group-part-hud-orb this))
-      (set! (-> this particles s5-1 init-pos x) 400.0)
-      (set! (-> this particles s5-1 init-pos y) 58.0)
+      (set! (-> this particles s5-1 init-pos x) HUD-ORB-PARTICLE-X)
+      (set! (-> this particles s5-1 init-pos y) HUD-ORB-PARTICLE-Y)
       (set! (-> this particles s5-1 init-pos z) 2.0)
       (set! (-> this particles s5-1 part matrix) -1))
     (+! (-> this nb-of-particles) 1))
   (set-pos-and-scale this (= (get-aspect-ratio) 'aspect16x9) (= (get-video-mode) 'pal))
   (dotimes (s5-3 (-> this nb-of-particles))
     (if (= (-> this particles s5-3 part matrix) -1) (set! (-> this particles s5-3 part matrix) (sprite-allocate-user-hvdf))))
-  (set! (-> this text-x) 420)
-  (set! (-> this text-y) 45)
-  (set! (-> this x-sgn) 1)
-  (set! (-> this y-sgn) -1)
+  (set! (-> this text-x) HUD-ORB-TEXT-X)
+  (set! (-> this text-y) HUD-ORB-TEXT-Y)
+  (set! (-> this x-sgn) HUD-ORB-X-SGN)
+  (set! (-> this y-sgn) HUD-ORB-Y-SGN)
   (set! (-> this increment-on-event) #t)
   0
   (none))
 
 (defmethod set-pos-and-scale ((this hud-money) (arg0 symbol) (arg1 symbol))
   (cond
-    (arg0 (set! (-> this x-scale) 0.0123) (set! (-> this y-scale) -0.0145) (set! (-> this y-pos) 86))
-    (else (set! (-> this x-scale) 0.0095) (set! (-> this y-scale) -0.011) (set! (-> this y-pos) 79)))
+    (arg0 (set! (-> this x-scale) 0.0123) (set! (-> this y-scale) -0.0145) (set! (-> this y-pos) (+ HUD-ORB-ICON-Y 10)))
+    (else (set! (-> this x-scale) 0.0095) (set! (-> this y-scale) -0.011) (set! (-> this y-pos) HUD-ORB-ICON-Y)))
   (when arg1
     (set! (-> this x-scale) (* 1.1 (-> this x-scale)))
     (set! (-> this y-scale) (* 1.2 (-> this y-scale)))
@@ -958,7 +1025,7 @@
     (let ((s5-0 (-> this nb-of-particles)))
       (set! (-> this particles s5-0) (new 'static 'hud-particle))
       (set! (-> this particles s5-0 part) (create-launch-control group-part-hud-power-cell-whole this))
-      (set! (-> this particles s5-0 init-pos x) 256.0)
+      (set! (-> this particles s5-0 init-pos x) (the float HUD-CELL-ICON-X))
       (set! (-> this particles s5-0 init-pos y) 224.0)
       (set! (-> this particles s5-0 init-pos z) 1.0)
       (set! (-> this particles s5-0 part matrix) -1))
@@ -979,16 +1046,16 @@
           (logior! (-> s4-0 0 mask) (process-mask pause))
           (logclear! (-> s4-0 0 mask) (process-mask menu progress))
           (set! (-> (the-as process-drawable (-> s4-0 0)) root trans z) 2048.0)
-          (set! (-> this icons s5-2 icon-x) 256)
-          (set! (-> this icons s5-2 icon-y) 62)
+          (set! (-> this icons s5-2 icon-x) HUD-CELL-ICON-X)
+          (set! (-> this icons s5-2 icon-y) HUD-CELL-ICON-Y)
           (set! (-> this icons s5-2 icon-z) 0)
           (set! (-> this icons s5-2 scale-x) 0.009)
           (set! (-> this icons s5-2 scale-y) 0.009))))
     (+! (-> this nb-of-icons) 1))
-  (set! (-> this text-x) 276)
-  (set! (-> this text-y) 45)
-  (set! (-> this x-sgn) 0)
-  (set! (-> this y-sgn) -1)
+  (set! (-> this text-x) HUD-CELL-TEXT-X)
+  (set! (-> this text-y) HUD-CELL-TEXT-Y)
+  (set! (-> this x-sgn) HUD-CELL-X-SGN)
+  (set! (-> this y-sgn) HUD-CELL-Y-SGN)
   (set! (-> this increment-on-event) #t)
   (set! (-> this skip-particle) -2)
   (set-pos-and-scale this (= (get-aspect-ratio) 'aspect16x9) (= (get-video-mode) 'pal))
@@ -1007,7 +1074,7 @@
      (set! (-> this scale-starburst-4-y) 8192.0)
      (set! (-> this scale-icon) 0.007)
      (set! (-> this scale-center) 6144.0)
-     (set! (-> this icon-pos-y) 62))
+     (set! (-> this icon-pos-y) HUD-CELL-ICON-Y))
     (else
      (set! (-> this scale-starburst-3-x) 12288.0)
      (set! (-> this scale-starburst-3-y) 10240.0)
@@ -1015,7 +1082,7 @@
      (set! (-> this scale-starburst-4-y) 10240.0)
      (set! (-> this scale-icon) 0.009)
      (set! (-> this scale-center) 7372.8)
-     (set! (-> this icon-pos-y) 62)))
+     (set! (-> this icon-pos-y) HUD-CELL-ICON-Y)))
   (if arg1 (set! (-> this icon-pos-y) (the int (* (the float (-> this icon-pos-y)) (if arg0 1.1 1.14)))))
   0
   (none))
@@ -1070,7 +1137,7 @@
 
 (defmethod draw-hud ((this hud-buzzers))
   (let ((t9-0 (method-of-type hud draw-hud))) (t9-0 this))
-  (set! (-> this text-y) (+ (if (nonzero? (-> this next-y-offset)) (-> this text-y-offset) 0) 362))
+  (set! (-> this text-y) (+ (if (nonzero? (-> this next-y-offset)) (-> this text-y-offset) 0) HUD-BUZZER-TEXT-Y))
   (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf)) (bucket-id debug))
     (let* ((string-x (+ (-> this text-x) (* (-> this x-sgn) (-> this offset))))
            (string-y (/ (* (+ (-> this text-y) (* (-> this y-sgn) (-> this offset)) (-> this y-offset))
@@ -1123,18 +1190,18 @@
     (let ((s5-0 (-> this nb-of-particles)))
       (set! (-> this particles s5-0) (new 'static 'hud-particle))
       (set! (-> this particles s5-0 part) (create-launch-control group-part-hud-buzzer this))
-      (set! (-> this particles s5-0 init-pos x) 60.0)
-      (set! (-> this particles s5-0 init-pos y) 380.0)
+      (set! (-> this particles s5-0 init-pos x) HUD-BUZZER-PARTICLE-X)
+      (set! (-> this particles s5-0 init-pos y) HUD-BUZZER-PARTICLE-Y)
       (set! (-> this particles s5-0 init-pos z) 1.0)
       (set! (-> this particles s5-0 part matrix) -1))
     (+! (-> this nb-of-particles) 1))
   (dotimes (s5-1 (-> this nb-of-particles))
     (if (= (-> this particles s5-1 part matrix) -1) (set! (-> this particles s5-1 part matrix) (sprite-allocate-user-hvdf))))
   (set-pos-and-scale this (= (get-aspect-ratio) 'aspect16x9) (= (get-video-mode) 'pal))
-  (set! (-> this text-x) 85)
-  (set! (-> this text-y) 362)
-  (set! (-> this x-sgn) -1)
-  (set! (-> this y-sgn) 1)
+  (set! (-> this text-x) HUD-BUZZER-TEXT-X)
+  (set! (-> this text-y) HUD-BUZZER-TEXT-Y)
+  (set! (-> this x-sgn) HUD-BUZZER-X-SGN)
+  (set! (-> this y-sgn) HUD-BUZZER-Y-SGN)
   (set! (-> this text-y-offset) 0)
   (set! (-> this increment-on-event) #t)
   0
@@ -1364,8 +1431,8 @@
     (let ((s5-0 (-> this nb-of-particles)))
       (set! (-> this particles s5-0) (new 'static 'hud-particle))
       (set! (-> this particles s5-0 part) (create-launch-control group-part-hud-eco-timer-backing this))
-      (set! (-> this particles s5-0 init-pos x) 435.0)
-      (set! (-> this particles s5-0 init-pos y) 370.0)
+      (set! (-> this particles s5-0 init-pos x) HUD-ECO-TIMER-X)
+      (set! (-> this particles s5-0 init-pos y) HUD-ECO-TIMER-Y)
       (set! (-> this particles s5-0 init-pos z) 10.0)
       (set! (-> this particles s5-0 part matrix) -1))
     (+! (-> this nb-of-particles) 1))
@@ -1373,8 +1440,8 @@
     (let ((s5-1 (-> this nb-of-particles)))
       (set! (-> this particles s5-1) (new 'static 'hud-particle))
       (set! (-> this particles s5-1 part) (create-launch-control group-part-hud-timer-blue this))
-      (set! (-> this particles s5-1 init-pos x) 432.0)
-      (set! (-> this particles s5-1 init-pos y) 368.0)
+      (set! (-> this particles s5-1 init-pos x) HUD-ECO-SLICES-X)
+      (set! (-> this particles s5-1 init-pos y) HUD-ECO-SLICES-Y)
       (set! (-> this particles s5-1 init-pos z) 3.0)
       (set! (-> this particles s5-1 part matrix) -1))
     (+! (-> this nb-of-particles) 1))
@@ -1382,16 +1449,16 @@
     (let ((s5-2 (-> this nb-of-particles)))
       (set! (-> this particles s5-2) (new 'static 'hud-particle))
       (set! (-> this particles s5-2 part) (create-launch-control group-part-hud-eco-timer this))
-      (set! (-> this particles s5-2 init-pos x) 435.0)
-      (set! (-> this particles s5-2 init-pos y) 370.0)
+      (set! (-> this particles s5-2 init-pos x) HUD-ECO-TIMER-X)
+      (set! (-> this particles s5-2 init-pos y) HUD-ECO-TIMER-Y)
       (set! (-> this particles s5-2 init-pos z) 2.0)
       (set! (-> this particles s5-2 part matrix) -1))
     (+! (-> this nb-of-particles) 1))
   (dotimes (s5-3 (-> this nb-of-particles))
     (if (= (-> this particles s5-3 part matrix) -1) (set! (-> this particles s5-3 part matrix) (sprite-allocate-user-hvdf))))
   (set-pos-and-scale this (= (get-aspect-ratio) 'aspect16x9) (= (get-video-mode) 'pal))
-  (set! (-> this x-sgn) 1)
-  (set! (-> this y-sgn) 1)
+  (set! (-> this x-sgn) HUD-ECO-X-SGN)
+  (set! (-> this y-sgn) HUD-ECO-Y-SGN)
   0
   (none))
 
@@ -1403,9 +1470,9 @@
   (#when PC_PORT
     (let ((base-x (-> this particles 2 init-pos x)))
       (+! base-x (* (- 512.0 base-x) (- 1.0 (-> *pc-settings* aspect-ratio-reciprocal))))
-      (set! (-> this particles 0 init-pos x) 435.0)
-      (set! (-> this particles 1 init-pos x) 432.0)
-      (set! (-> this particles 2 init-pos x) 435.0)
+      (set! (-> this particles 0 init-pos x) HUD-ECO-TIMER-X)
+      (set! (-> this particles 1 init-pos x) HUD-ECO-SLICES-X)
+      (set! (-> this particles 2 init-pos x) HUD-ECO-TIMER-X)
       (when (not (-> *pc-settings* use-vis?))
         (dotimes (i (-> this nb-of-particles))
           (set! (-> this particles i init-pos x)

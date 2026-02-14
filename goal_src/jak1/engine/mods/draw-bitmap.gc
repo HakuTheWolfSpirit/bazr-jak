@@ -62,3 +62,121 @@
                   (new 'static 'gs-xyzf :x gx2 :y gy2 :z #x3fffff))))
             (+! col run-len))))))
   (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Rotation buffer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; Enough for largest rotated bounding box (84×129 source at ~13° ≈ 113×146)
+(define *rot-buf* (the (pointer uint32) (malloc 'global (* 24576 4))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Transparency-aware bitmap renderer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun draw-bitmap-transparent ((buf dma-buffer) (data (pointer uint32)) (bw int) (bh int)
+                                 (screen-x int) (screen-y int) (display-w int))
+  "Like draw-bitmap but skips fully transparent pixels (value = 0).
+   Used to draw rotated bitmaps that have a transparent border."
+  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
+         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
+         (gs-y-range (the float (- (-> *video-parms* screen-maxy) (-> *video-parms* screen-miny))))
+         (y-scale (/ (* fb-w gs-y-range) (* fb-h 512.0)))
+         (base-gx-f (the float (* (+ screen-x 1792) 16)))
+         (base-gy-f (the float (* (+ (the int (* (the float screen-y) y-scale)) (-> *video-parms* screen-miny)) 16)))
+         (x-step-f (/ (* (the float display-w) 16.0) (the float bw)))
+         (y-step-f (* x-step-f y-scale)))
+    (dotimes (row bh)
+      (let ((gy1 (the int (+ base-gy-f (* (the float row) y-step-f))))
+            (gy2 (the int (+ base-gy-f (* (the float (+ row 1)) y-step-f))))
+            (col 0))
+        (while (< col bw)
+          (let ((color (-> data (+ (* row bw) col)))
+                (run-len 1))
+            (while (and (< (+ col run-len) bw)
+                        (= (-> data (+ (* row bw) (+ col run-len))) color))
+              (+! run-len 1))
+            (when (!= color (the uint 0))
+              (let ((gx1 (the int (+ base-gx-f (* (the float col) x-step-f))))
+                    (gx2 (the int (+ base-gx-f (* (the float (+ col run-len)) x-step-f)))))
+                (with-cnt-vif-block (buf)
+                  (dma-buffer-add-gif-tag buf
+                    (new 'static 'gif-tag64 :nloop 1 :eop 1 :flg (gif-flag reg-list) :nreg 4)
+                    (gs-reg-list prim rgbaq xyzf2 xyzf2))
+                  (dma-buffer-add-uint64 buf
+                    (new 'static 'gs-prim :prim (gs-prim-type sprite) :abe 1)
+                    (the-as uint64 (the-as uint color))
+                    (new 'static 'gs-xyzf :x gx1 :y gy1 :z #x3fffff)
+                    (new 'static 'gs-xyzf :x gx2 :y gy2 :z #x3fffff)))))
+            (+! col run-len))))))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Properly rotated bitmap renderer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun draw-bitmap-rotated ((buf dma-buffer) (data (pointer uint32)) (bw int) (bh int)
+                             (pivot-x int) (pivot-y int) (display-w int) (shear float))
+  "Draw bitmap properly rotated around its bottom-center pivot.
+   shear = screen pixels the top shifts from the bottom (+ = clockwise).
+   Computes true rotation angle from shear, inverse-transforms each output pixel
+   to sample the source, then draws with draw-bitmap-transparent."
+  (if (= shear 0.0)
+    ;; no rotation — fast path using original draw-bitmap
+    (draw-bitmap buf data bw bh
+                 (- pivot-x (/ display-w 2))
+                 (- pivot-y (/ (* bh display-w) bw))
+                 display-w)
+    ;; rotated path
+    (let* (;; convert shear from display space to source space
+           (src-shear (* shear (/ (the float bw) (the float display-w))))
+           ;; compute sin/cos from shear and source height
+           (bh-f (the float bh))
+           (hyp (sqrtf (+ (* src-shear src-shear) (* bh-f bh-f))))
+           (cos-a (/ bh-f hyp))
+           (sin-a (/ src-shear hyp))
+           ;; source pivot: bottom-center = (bw/2, bh)
+           (hw (/ (the float bw) 2.0))
+           ;; rotated corners relative to pivot
+           ;; unrotated: TL(-hw,-bh) TR(hw,-bh) BR(hw,0) BL(-hw,0)
+           ;; rot(x,y) = (x*cos - y*sin, x*sin + y*cos)
+           (tl-rx (+ (* (- hw) cos-a) (* bh-f sin-a)))
+           (tl-ry (- (* (- hw) sin-a) (* bh-f cos-a)))
+           (tr-rx (+ (* hw cos-a) (* bh-f sin-a)))
+           (tr-ry (- (* hw sin-a) (* bh-f cos-a)))
+           (br-rx (* hw cos-a))
+           (br-ry (* hw sin-a))
+           (bl-rx (* (- hw) cos-a))
+           (bl-ry (* (- hw) sin-a))
+           ;; bounding box (source pixels, relative to pivot)
+           (min-rx (fmin (fmin tl-rx tr-rx) (fmin br-rx bl-rx)))
+           (max-rx (fmax (fmax tl-rx tr-rx) (fmax br-rx bl-rx)))
+           (min-ry (fmin (fmin tl-ry tr-ry) (fmin br-ry bl-ry)))
+           (max-ry (fmax (fmax tl-ry tr-ry) (fmax br-ry bl-ry)))
+           (out-w (min (+ (the int (- max-rx min-rx)) 2) 150))
+           (out-h (min (+ (the int (- max-ry min-ry)) 2) 160))
+           ;; display scale (source pixels → display pixels)
+           (scale (/ (the float display-w) (the float bw)))
+           (disp-out-w (the int (+ (* (the float out-w) scale) 0.5)))
+           ;; source center for inverse transform
+           (src-cx hw)
+           (src-cy bh-f))
+      ;; fill rotation buffer — inverse transform each output pixel
+      (dotimes (oy out-h)
+        (dotimes (ox out-w)
+          (let* ((dx (+ min-rx (the float ox) 0.5))
+                 (dy (+ min-ry (the float oy) 0.5))
+                 ;; inverse rotate: R^-1(dx,dy) + pivot
+                 (sx-f (+ (* cos-a dx) (* sin-a dy) src-cx))
+                 (sy-f (+ (* (- sin-a) dx) (* cos-a dy) src-cy))
+                 (sx (the int sx-f))
+                 (sy (the int sy-f)))
+            (if (and (>= sx 0) (< sx bw) (>= sy 0) (< sy bh))
+              (set! (-> *rot-buf* (+ (* oy out-w) ox)) (-> data (+ (* sy bw) sx)))
+              (set! (-> *rot-buf* (+ (* oy out-w) ox)) (the uint 0))))))
+      ;; draw the rotated buffer at the correct screen position
+      (let ((scr-x (+ pivot-x (the int (* min-rx scale))))
+            (scr-y (+ pivot-y (the int (* min-ry scale)))))
+        (draw-bitmap-transparent buf (the (pointer uint32) *rot-buf*) out-w out-h
+                                  scr-x scr-y disp-out-w))))
+  (none))
