@@ -5,6 +5,9 @@
 (require "engine/anim/aligner.gc")
 (require "engine/geometry/path.gc")
 
+;; og:preserve-this - Deckbuilder: forward-declare mod symbol (defined later in deck-core.gc)
+(define-extern *deckbuilder-enabled* symbol)
+
 ;; DECOMP BEGINS
 
 (deftype pelican-bank (basic)
@@ -306,19 +309,24 @@
     (behavior ((proc process) (argc int) (message symbol) (block event-message-block))
       (case message
         (('attack)
+         ;; og:preserve-this - Deckbuilder: any attack kills pelican when deck active
          (case (-> block param 1)
            (('explode)
             (let ((a0-2 (handle->process (-> self fuel-cell)))) (if a0-2 (send-event a0-2 'trans (-> self root trans))))
             (go pelican-explode #f)
             #f)
            (else
-            (let* ((gp-0 proc)
-                   (v1-13 (if (and (nonzero? gp-0) (type-type? (-> gp-0 type) process-drawable)) gp-0))
-                   (f30-0 8192.0)
-                   (gp-1 (-> self root))
-                   (s4-0 (-> (the-as process-drawable v1-13) root trans)))
-              (if (< f30-0 (fabs (deg-diff (y-angle gp-1) (vector-y-angle (vector-! (new 'stack-no-clear 'vector) s4-0 (-> gp-1 trans))))))
-                (go pelican-spit))))))
+            (if *deckbuilder-enabled*
+              (begin
+                (let ((a0-3 (handle->process (-> self fuel-cell)))) (if a0-3 (send-event a0-3 'trans (-> self root trans))))
+                (go pelican-explode #f))
+              (let* ((gp-0 proc)
+                     (v1-13 (if (and (nonzero? gp-0) (type-type? (-> gp-0 type) process-drawable)) gp-0))
+                     (f30-0 8192.0)
+                     (gp-1 (-> self root))
+                     (s4-0 (-> (the-as process-drawable v1-13) root trans)))
+                (if (< f30-0 (fabs (deg-diff (y-angle gp-1) (vector-y-angle (vector-! (new 'stack-no-clear 'vector) s4-0 (-> gp-1 trans))))))
+                  (go pelican-spit)))))))
         (('touch) (send-shove-back (-> self root) proc (the-as touching-shapes-entry (-> block param 0)) 0.7 6144.0 16384.0))))
   :enter
     (behavior ((arg0 symbol))

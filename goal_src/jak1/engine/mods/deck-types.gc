@@ -47,10 +47,11 @@
   (card-orb-magnet 25)
   (card-fast-walk 26)
   (card-jump-boost 27)
-  ;; base movement cont. (28)
-  (card-crouch 28))
+  ;; base movement cont. (28-29)
+  (card-crouch 28)
+  (card-explode 29))
 
-(defconstant CARD-ACTION-COUNT 29)
+(defconstant CARD-ACTION-COUNT 30)
 (defconstant DECK-MAX-CARDS 200)
 (defconstant HAND-SIZE 4)
 

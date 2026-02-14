@@ -366,6 +366,7 @@
   "card-img-jump.o"
   "card-img-spin-kick.o"
   "card-img-crouch.o"
+  "card-img-explode.o"
   "deck-hud.o"
   "bitmap-test.o"
   ;; keep zoomer stuff loaded

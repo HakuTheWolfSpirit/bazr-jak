@@ -2130,6 +2130,7 @@
  "mods/cards/img/card-img-jump.gc"
  "mods/cards/img/card-img-spin-kick.gc"
  "mods/cards/img/card-img-crouch.gc"
+ "mods/cards/img/card-img-explode.gc"
  "mods/deck-hud.gc"
  "mods/bitmap-test.gc"
 )

@@ -52,6 +52,7 @@
     ((= action (card-action card-double-jump))     (new 'static 'rgba :r #x60 :g #xe0 :b #x50 :a #x80))
     ((= action (card-action card-high-jump))       (new 'static 'rgba :r #x20 :g #x80 :b #x30 :a #x80))
     ((= action (card-action card-crouch))          (new 'static 'rgba :r #x30 :g #xa0 :b #x60 :a #x80))
+    ((= action (card-action card-explode))         (new 'static 'rgba :r #x80 :g #x20 :b #xd0 :a #x80))
     ;; attacks - reds/oranges
     ((= action (card-action card-punch))           (new 'static 'rgba :r #xc0 :g #x30 :b #x20 :a #x80))
     ((= action (card-action card-spin-kick))       (new 'static 'rgba :r #xe0 :g #x70 :b #x20 :a #x80))
@@ -110,6 +111,8 @@
            (draw-bitmap buf (the (pointer uint32) *card-img-spin-kick*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
           ((= action (card-action card-crouch))
            (draw-bitmap buf (the (pointer uint32) *card-img-crouch*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
+          ((= action (card-action card-explode))
+           (draw-bitmap buf (the (pointer uint32) *card-img-explode*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
           (else
            (card-bmp-fill! (deck-hud-card-color action))
            (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y HUD-CARD-W)
