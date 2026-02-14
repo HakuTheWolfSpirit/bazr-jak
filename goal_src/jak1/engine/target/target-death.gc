@@ -8,7 +8,6 @@
 
 ;; DECOMP BEGINS
 (define-extern runs-on-jak-spawn (function none))
-
 (defskelgroup *deathcam-sg*
   deathcam
   deathcam-lod0-jg

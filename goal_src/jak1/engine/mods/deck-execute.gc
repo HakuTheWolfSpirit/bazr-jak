@@ -9,6 +9,9 @@
 ;; Each card auto-executes its full move sequence (no multi-press combos).
 ;; Supports "any card in any slot" design.
 
+;; Forward declaration: snowball state defined in deck-snowball.gc (compiles after this file)
+(define-extern target-deck-snowball (state target))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Auto-chain flags
 ;; Set when a card needs a mid-air follow-up (double-jump, flop).
@@ -27,6 +30,7 @@
 (define *deck-duck-active-slot* -1)
 (define *deck-jump-active-slot* -1)
 (define *deck-attack-active-slot* -1)
+(define *deck-snowball-active-slot* -1)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Button-held tracking
@@ -410,6 +414,31 @@
       (pickup-collectable! (-> *target* fact) (pickup-type eco-green) 1.0 (the-as handle #f))
       (return 0))
 
+    ;; === DAMAGE BOOST (instant self-damage + directional launch) ===
+    (when (= action (card-action card-damage-boost))
+      (when airborne (return 0))
+      (deck-use-charge! slot)
+      ;; Deal 1 HP damage
+      (pickup-collectable! (-> self fact) (pickup-type eco-green)
+                           (- (-> *FACT-bank* health-single-inc)) (the-as handle #f))
+      ;; Launch Jak in facing direction with boosted height
+      (let ((info (new 'static 'attack-info)))
+        (set! (-> info shove-back) *deck-damage-boost-shove-back*)
+        (set! (-> info shove-up) *deck-damage-boost-shove-up*)
+        (set! (-> info mask) (attack-mask shove-back shove-up))
+        (cpad-set-buzz! (-> *cpad-list* cpads 0) 1 200 (seconds 0.2))
+        (go target-hit 'shove info))
+      (return 0))
+
+    ;; === SNOWBALL (auto-roll forward, steer left/right, damages enemies) ===
+    (when (= action (card-action card-snowball))
+      (when airborne (return 0))
+      (when (deck-physics-allow-roll?)
+        (deck-use-charge! slot)
+        (set! *deck-snowball-active-slot* slot)
+        (go target-deck-snowball))
+      (return 0))
+
     ;; === FALLBACK: unhandled cards (tech cards not yet implemented, crouch, etc.) ===
     ;; Auto-consume so the slot doesn't stay permanently blocked.
     (deck-use-charge! slot))
@@ -476,6 +505,7 @@
   (set! *deck-duck-active-slot* -1)
   (set! *deck-jump-active-slot* -1)
   (set! *deck-attack-active-slot* -1)
+  (set! *deck-snowball-active-slot* -1)
   (let ((pad-num (-> self control unknown-cpad-info00 number)))
     ;; Launch pad bypass: if launch flag is set, do vanilla jump (bypasses card dispatch)
     ;; recently-pressed? provides input buffering for launch pad timing

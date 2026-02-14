@@ -134,3 +134,46 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define *deck-orb-magnet-active* #f)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Damage boost card launch config
+;; Instant self-damage + directional launch (like walking into spikes).
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-damage-boost-shove-up* (meters 12))    ;; vertical launch strength
+(define *deck-damage-boost-shove-back* (meters 3))   ;; forward push strength
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Snowball card config
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-snowball-speed* 92160.0)   ;; auto-roll forward speed (2.25x walk)
+
+(define *deck-snowball-mods*
+  (new 'static
+       'surface
+       :name 'deck-snowball
+       :turnv 16384.0              ;; 1/8 of normal (131072) — very heavy steering
+       :turnvv 262144.0            ;; half normal angular acceleration — sluggish turn ramp
+       :tiltv 65536.0
+       :tiltvv 131072.0
+       :transv-max 122880.0        ;; 3x walk speed cap
+       :target-speed 122880.0
+       :seek0 1.0
+       :seek90 1.0
+       :seek180 0.5                ;; resist backward deceleration
+       :fric 0.3                   ;; low friction — rolling momentum
+       :nonlin-fric-dist 1.0
+       :slip-factor 1.0
+       :slide-factor 1.0
+       :slope-up-factor 0.25       ;; slows uphill (heavy ball)
+       :slope-down-factor 1.5      ;; accelerates downhill
+       :slope-slip-angle 1.0
+       :impact-fric 1.0
+       :bend-factor 1.0
+       :bend-speed 1.0
+       :alignv 1.0
+       :slope-up-traction 1.0
+       :align-speed 1.0
+       :mode 'attack
+       :flags (surface-flags attacking)))

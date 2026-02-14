@@ -91,6 +91,8 @@
 (defun-debug deck-debug-add-jump-boost ((a object) (b object)) (deck-add-card! (card-action card-jump-boost)) (the-as object #t))
 (defun-debug deck-debug-add-crouch ((a object) (b object)) (deck-add-card! (card-action card-crouch)) (the-as object #t))
 (defun-debug deck-debug-add-explode ((a object) (b object)) (deck-add-card! (card-action card-explode)) (the-as object #t))
+(defun-debug deck-debug-add-snowball ((a object) (b object)) (deck-add-card! (card-action card-snowball)) (the-as object #t))
+(defun-debug deck-debug-add-damage-boost ((a object) (b object)) (deck-add-card! (card-action card-damage-boost)) (the-as object #t))
 
 (defun-debug deck-debug-open-select ((arg0 object) (arg1 object))
   "Open the card selection screen."
@@ -191,6 +193,12 @@
 (defun-debug deck-debug-test-explode ((arg0 object) (arg1 object))
   (deck-debug-init-mono! (card-action card-explode)) (the-as object #t))
 
+(defun-debug deck-debug-test-snowball ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-snowball)) (the-as object #t))
+
+(defun-debug deck-debug-test-damage-boost ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-damage-boost)) (the-as object #t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -210,6 +218,8 @@
     (debug-menu-append-item menu (new-dm-func "High Jump" #f deck-debug-add-high-jump))
     (debug-menu-append-item menu (new-dm-func "Crouch" #f deck-debug-add-crouch))
     (debug-menu-append-item menu (new-dm-func "Explode" #f deck-debug-add-explode))
+    (debug-menu-append-item menu (new-dm-func "Snowball" #f deck-debug-add-snowball))
+    (debug-menu-append-item menu (new-dm-func "Damage Boost" #f deck-debug-add-damage-boost))
     ;; speedrun tech
     (debug-menu-append-item menu (new-dm-func "Boosted Uppercut" #f deck-debug-add-boosted-uppercut))
     (debug-menu-append-item menu (new-dm-func "Launchpad Jump" #f deck-debug-add-launchpad-jump))
@@ -264,6 +274,8 @@
     (debug-menu-append-item menu (new-dm-func "255x Blue Eco Charge" #f deck-debug-test-blue-eco-charge))
     (debug-menu-append-item menu (new-dm-func "255x Crouch" #f deck-debug-test-crouch))
     (debug-menu-append-item menu (new-dm-func "255x Explode" #f deck-debug-test-explode))
+    (debug-menu-append-item menu (new-dm-func "255x Snowball" #f deck-debug-test-snowball))
+    (debug-menu-append-item menu (new-dm-func "255x Damage Boost" #f deck-debug-test-damage-boost))
     (new-dm-submenu "Test Decks" menu)))
 
 (defun-debug debug-menu-make-deckbuilder-menu ((ctx debug-menu-context))

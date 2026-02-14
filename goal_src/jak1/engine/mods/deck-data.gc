@@ -48,9 +48,11 @@
     (new 'static 'card-def :action (card-action card-orb-magnet)      :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Orb Magnet"      :short-name "OMAG")
     (new 'static 'card-def :action (card-action card-fast-walk)       :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Fast Walk"       :short-name "FWLK")
     (new 'static 'card-def :action (card-action card-jump-boost)      :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Jump Boost"      :short-name "JBST")
-    ;; --- base movement cont. (28-29) ---
+    ;; --- base movement cont. (28-31) ---
+    (new 'static 'card-def :action (card-action card-damage-boost)     :passive 0 :trash 0 :base-charges 5  :shop-cost 25 :name "Damage Boost"    :short-name "DBST")
     (new 'static 'card-def :action (card-action card-crouch)          :passive 0 :trash 0 :base-charges 5  :shop-cost 5  :name "Crouch"          :short-name "DUCK")
     (new 'static 'card-def :action (card-action card-explode)         :passive 0 :trash 0 :base-charges 3  :shop-cost 30 :name "Explode"         :short-name "BOOM")
+    (new 'static 'card-def :action (card-action card-snowball)        :passive 0 :trash 0 :base-charges 1  :shop-cost 25 :name "Snowball"        :short-name "SNBL")
     ))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

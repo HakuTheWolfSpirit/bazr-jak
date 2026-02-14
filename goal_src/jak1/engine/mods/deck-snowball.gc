@@ -1,0 +1,80 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-snowball.gc
+;; name in dgo: deck-snowball
+;; dgos: GAME
+
+;; Snowball card: Jak enters a rolling state, auto-moves forward, steers left/right.
+;; Damages enemies/crates on contact. Exits on wall hit or taking damage.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; State definition
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defstate target-deck-snowball (target)
+  :event
+    (behavior ((proc process) (argc int) (message symbol) (block event-message-block))
+      (cond
+        ;; Query for current mode
+        ((and (= message 'query) (= (-> block param 0) 'mode))
+         'snowball)
+        ;; Touched something: send attack event (bowling ball!)
+        ((= message 'touched)
+         (send-event proc 'attack (-> block param 0)
+                     (static-attack-info ((mode 'spin) (shove-back (meters 8)) (shove-up (meters 3))))))
+        ;; All other events: use standard handler (handles damage → target-hit, etc.)
+        (else
+         (target-standard-event-handler proc argc message block))))
+  :enter
+    (behavior ()
+      (set-time! (-> self state-time))
+      ;; Set snowball surface mods (high speed, low turning, attacking)
+      (set! (-> self control unknown-surface00) *deck-snowball-mods*)
+      ;; Reset roll count (reuse the wheel counter for animation alignment)
+      (set! (-> self control unknown-int50) 0)
+      ;; Face current movement direction
+      (rot->dir-targ! (-> self control))
+      ;; Set initial forward velocity
+      (set-forward-vel *deck-snowball-speed*)
+      ;; Enable damage aura (spin mode — kills enemies/crates on contact)
+      (target-danger-set! 'spin #f)
+      ;; Haptic feedback on entry
+      (cpad-set-buzz! (-> *cpad-list* cpads 0) 1 128 (seconds 0.2)))
+  :exit
+    (behavior ()
+      ;; Restore walk surface
+      (set! (-> self control unknown-surface00) *walk-mods*)
+      ;; Disable damage aura
+      (target-danger-set! 'harmless #f)
+      ;; Reset snowball slot tracking
+      (set! *deck-snowball-active-slot* -1)
+      ;; Standard target exit (restore collider, etc.)
+      (target-exit))
+  :trans
+    (behavior ()
+      ;; Wall hit check: smack-surface? detects wall collision with sufficient angle.
+      ;; Allow 1 frame grace period so initial collision setup doesn't trigger exit.
+      (when (and (time-elapsed? (-> self state-time) 1)
+                 (smack-surface? #f))
+        ;; Crash into wall — Jak gets knocked back
+        (target-shoved (-> *TARGET-bank* smack-surface-dist)
+                       (-> *TARGET-bank* smack-surface-height)
+                       (the-as process #f)
+                       target-hit)))
+  :code
+    (behavior ()
+      ;; Push rolling animation
+      (ja-channel-push! 1 (seconds 0.04))
+      (loop
+        (ja :group! eichar-duck-roll-ja :num! min)
+        (until (ja-done? 0)
+          (suspend)
+          (ja :num! (seek!)))))
+  :post
+    (behavior ()
+      ;; Force forward velocity every frame to maintain auto-roll
+      (set-forward-vel *deck-snowball-speed*)
+      ;; Run standard physics pipeline (includes stick steering via turnv,
+      ;; gravity, collision detection, animation post-processing)
+      (target-post)))
