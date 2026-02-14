@@ -108,11 +108,14 @@
 ;; Each card is handled individually with the correct state transition.
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defbehavior deck-try-execute-slot target ((slot int))
+(defbehavior deck-try-execute-slot target ((slot int) (airborne symbol))
   "Try to execute the card in the given hand slot.
+   When airborne is #t, redirects attacks to air states and blocks ground-only cards.
    Each card auto-executes its full move. If the go succeeds, this does not return (longjmp)."
   (when (not (-> *deck* hand slot occupied)) (return 0))
   (when (<= (-> *deck* hand slot card charges) 0) (return 0))
+  (format 0 "DECK-EXEC: slot ~D action ~D airborne ~A~%"
+          slot (-> *deck* hand slot card action) airborne)
   (let ((action (-> *deck* hand slot card action)))
     ;; === TRASH CARDS ===
     ;; Trip: Jak trips and falls, long recovery animation
@@ -150,6 +153,7 @@
 
     ;; === JUMP (basic single jump) ===
     (when (= action (card-action card-jump))
+      (when airborne (return 0))
       (when (deck-physics-allow-jump?)
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
@@ -161,6 +165,7 @@
 
     ;; === DOUBLE JUMP (auto-chain: jump → double-jump at apex for max height) ===
     (when (= action (card-action card-double-jump))
+      (when airborne (return 0))
       (when (deck-physics-allow-jump?)
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
@@ -173,6 +178,7 @@
 
     ;; === HIGH JUMP (direct high-jump from standing) ===
     (when (= action (card-action card-high-jump))
+      (when airborne (return 0))
       (when (deck-physics-allow-jump?)
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
@@ -184,6 +190,7 @@
 
     ;; === ROLL JUMP (auto-chain: roll → wheel-flip jump at end of roll) ===
     (when (= action (card-action card-roll-jump))
+      (when airborne (return 0))
       (when (deck-physics-allow-roll?)
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
@@ -193,6 +200,7 @@
 
     ;; === PUNCH (running attack, full 3-hit combo) ===
     (when (= action (card-action card-punch))
+      (when airborne (return 0))
       (when (deck-physics-allow-attack?)
         (deck-use-charge! slot)
         (set! *deck-attack-active-slot* slot)
@@ -203,6 +211,7 @@
     ;; Bypasses the ground-phase wind-up (target-attack-uppercut) which doesn't work
     ;; from standing — goes directly to the jump phase with animation set up in :enter.
     (when (= action (card-action card-crouch-uppercut))
+      (when airborne (return 0))
       (when (deck-physics-allow-attack?)
         (deck-use-charge! slot)
         (set! *deck-uppercut-in-place* #t)
@@ -213,6 +222,7 @@
 
     ;; === PUNCH UPPERCUT (punch first → auto-chain to uppercut with momentum) ===
     (when (= action (card-action card-punch-uppercut))
+      (when airborne (return 0))
       (when (deck-physics-allow-attack?)
         (deck-use-charge! slot)
         (set! *deck-attack-active-slot* slot)
@@ -223,6 +233,7 @@
     ;; === BOOSTED UPPERCUT (punch → uppercut → spin kick, full speedrun combo) ===
     ;; Simulates the ledge walk-off technique with boosted height + forward velocity.
     (when (= action (card-action card-boosted-uppercut))
+      (when airborne (return 0))
       (when (deck-physics-allow-attack?)
         (deck-use-charge! slot)
         (set! *deck-attack-active-slot* slot)
@@ -233,6 +244,7 @@
 
     ;; === QUAD JUMP (jump → double-jump → yellow blast → air kick) ===
     (when (= action (card-action card-quad-jump))
+      (when airborne (return 0))
       (when (deck-physics-allow-jump?)
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
@@ -250,11 +262,12 @@
       (when (deck-physics-allow-kick?)
         (deck-use-charge! slot)
         (set! *deck-attack-active-slot* slot)
-        (go target-attack))
+        (if airborne (go target-attack-air #f) (go target-attack)))
       (return 0))
 
     ;; === DIVE (auto-chain: jump → flop at apex) ===
     (when (= action (card-action card-dive))
+      (when airborne (return 0))
       (when (deck-physics-allow-jump?)
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
@@ -267,6 +280,7 @@
 
     ;; === ROLL ===
     (when (= action (card-action card-roll))
+      (when airborne (return 0))
       (when (deck-physics-allow-roll?)
         (deck-use-charge! slot)
         (go target-wheel))
@@ -274,6 +288,7 @@
 
     ;; === RED ECO PUNCH (punch with red eco damage boost) ===
     (when (= action (card-action card-red-eco-punch))
+      (when airborne (return 0))
       (when (deck-physics-allow-attack?)
         (deck-use-charge! slot)
         (set! *deck-attack-active-slot* slot)
@@ -293,11 +308,12 @@
         (set! (-> *target* fact eco-level) 1.0)
         (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
         (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 1)))
-        (go target-attack))
+        (if airborne (go target-attack-air #f) (go target-attack)))
       (return 0))
 
     ;; === RED ECO GROUND POUND (dive with red eco damage boost) ===
     (when (= action (card-action card-red-eco-ground-pound))
+      (when airborne (return 0))
       (when (deck-physics-allow-jump?)
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
@@ -314,6 +330,7 @@
 
     ;; === LAUNCHPAD JUMP (high vertical launch from standing) ===
     (when (= action (card-action card-launchpad-jump))
+      (when airborne (return 0))
       (when (deck-physics-allow-jump?)
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
@@ -334,7 +351,7 @@
         (set! (-> *target* fact eco-level) 1.0)
         (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
         (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 1)))
-        (go target-yellow-blast))
+        (if airborne (go target-yellow-jump-blast) (go target-yellow-blast)))
       (return 0))
 
     ;; === BLUE ECO CHARGE (grant single blue eco via vanilla pickup) ===
@@ -430,16 +447,52 @@
       (go target-jump (-> *TARGET-bank* jump-height-min) (-> *TARGET-bank* jump-height-max) (the-as surface #f)))
     ;; X button → slot 0
     (when (cpad-pressed? pad-num x)
-      (deck-try-execute-slot 0))
+      (deck-try-execute-slot 0 #f))
     ;; Square button → slot 1
     (when (cpad-pressed? pad-num square)
-      (deck-try-execute-slot 1))
+      (deck-try-execute-slot 1 #f))
     ;; Circle button → slot 2
     (when (cpad-pressed? pad-num circle)
-      (deck-try-execute-slot 2))
+      (deck-try-execute-slot 2 #f))
     ;; L1/R1 → slot 3
     (when (or (cpad-pressed? pad-num l1) (cpad-pressed? pad-num r1))
-      (deck-try-execute-slot 3)))
+      (deck-try-execute-slot 3 #f)))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Air dispatch
+;; Lightweight dispatcher for airborne states.
+;; Does NOT clear auto-chain flags or modify surfaces.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-any-auto-chain-active? ()
+  "Returns #t if any auto-chain flag is set (multi-step card in progress)."
+  (or *deck-auto-double-jump*
+      *deck-auto-flop*
+      *deck-auto-uppercut*
+      *deck-auto-roll-jump*
+      *deck-auto-air-attack*
+      *deck-auto-yellow-blast*
+      *deck-auto-air-kick*))
+
+(defbehavior deck-dispatch-buttons-air target ()
+  "Check buttons and dispatch air-safe card actions.
+   Called from air state :trans blocks. Skips if auto-chain is pending."
+  (when *deck-select-active* (return 0))
+  (when (deck-any-auto-chain-active?) (return 0))
+  (let ((pad-num (-> self control unknown-cpad-info00 number)))
+    ;; X button → slot 0
+    (when (cpad-pressed? pad-num x)
+      (deck-try-execute-slot 0 #t))
+    ;; Square button → slot 1
+    (when (cpad-pressed? pad-num square)
+      (deck-try-execute-slot 1 #t))
+    ;; Circle button → slot 2
+    (when (cpad-pressed? pad-num circle)
+      (deck-try-execute-slot 2 #t))
+    ;; L1/R1 → slot 3
+    (when (or (cpad-pressed? pad-num l1) (cpad-pressed? pad-num r1))
+      (deck-try-execute-slot 3 #t)))
   (none))
 
 (none)

@@ -173,6 +173,11 @@
   "Consume 1 charge from the card in the given slot. If charges hit 0, trigger auto-draw."
   (when (and (-> *deck* hand slot-idx occupied)
              (> (-> *deck* hand slot-idx card charges) 0))
+    (format 0 "DECK-CHARGE: slot ~D ~S charges ~D→~D~%"
+            slot-idx
+            (card-get-short-name (-> *deck* hand slot-idx card action))
+            (-> *deck* hand slot-idx card charges)
+            (- (-> *deck* hand slot-idx card charges) 1))
     (set! (-> *deck* hand slot-idx card charges)
           (- (-> *deck* hand slot-idx card charges) 1))
     ;; if charges hit 0, draw next card

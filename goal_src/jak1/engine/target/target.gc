@@ -47,6 +47,8 @@
 (define-extern *deck-auto-air-kick* symbol)
 (define-extern *deck-boosted-uppercut-height-factor* float)
 (define-extern *deck-boosted-uppercut-forward-vel* float)
+(define-extern deck-dispatch-buttons-air (function none :behavior target))
+(define-extern deck-any-auto-chain-active? (function symbol))
 
 ;; DECOMP BEGINS
 
@@ -100,7 +102,9 @@
   (none))
 
 (defbehavior target-falling-trans target ((arg0 basic) (arg1 time-frame))
-  (if (and (cpad-pressed? (-> self control unknown-cpad-info00 number) circle) (can-feet?)) (go target-attack-air #f))
+  ;; og:preserve-this - Deckbuilder: gate vanilla air attack so deck cards handle Circle
+  (if (and (not (deck-should-block-input?))
+           (cpad-pressed? (-> self control unknown-cpad-info00 number) circle) (can-feet?)) (go target-attack-air #f))
   (when (= arg0 'target-eco-powerup)
     ;; og:preserve-this - High FPS Fix
     (if (and (recently-pressed? x)
@@ -934,6 +938,9 @@
             (the-as float 65502.96)
             (the-as float -163840.0)
             (the-as float (if (= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0) 0.0 68812.8))))
+      ;; og:preserve-this - Deckbuilder: air card dispatch (after auto-chains have priority)
+      (when (deck-should-block-input?)
+        (deck-dispatch-buttons-air))
       ;; og:preserve-this - Deckbuilder mod: gate mid-air double-jump
       (if (and (not (deck-should-block-input?))
                (cpad-pressed? (-> self control unknown-cpad-info00 number) x)
@@ -1054,6 +1061,9 @@
         (set! (-> self fact eco-pickup-time) (-> *display* game-frame-counter))
         (set! (-> self fact eco-timeout) (the-as seconds (seconds 1)))
         (go target-yellow-jump-blast))
+      ;; og:preserve-this - Deckbuilder: air card dispatch (after auto-chains have priority)
+      (when (deck-should-block-input?)
+        (deck-dispatch-buttons-air))
       ;; og:preserve-this - Deckbuilder: variable double-jump uses active slot's button, auto-extend for yellow-blast chain
       (if (!= (-> self state-time) (current-time))
         (mod-var-jump #t #t (or *deck-auto-yellow-blast*
@@ -1118,6 +1128,9 @@
             (the-as float 33775.48)
             (the-as float -122880.0)
             (the-as float (if (= (-> *cpad-list* cpads (-> self control unknown-cpad-info00 number) stick0-speed) 0.0) 0.0 68812.8))))
+      ;; og:preserve-this - Deckbuilder: air card dispatch
+      (when (deck-should-block-input?)
+        (deck-dispatch-buttons-air))
       ;; og:preserve-this - Deckbuilder: variable high-jump uses active slot's button
       (mod-var-jump #t #t (if (deck-should-block-input?)
                             (deck-jump-button-held?)
@@ -1243,7 +1256,10 @@
   :trans
     (behavior ()
       (target-falling-trans (-> self control unknown-spoolanim00)
-                            (the-as time-frame (if (= (-> self control unknown-spoolanim00) #f) 0 (/ (the-as int (-> *TARGET-bank* stuck-time)) 2)))))
+                            (the-as time-frame (if (= (-> self control unknown-spoolanim00) #f) 0 (/ (the-as int (-> *TARGET-bank* stuck-time)) 2))))
+      ;; og:preserve-this - Deckbuilder: air card dispatch while falling
+      (when (deck-should-block-input?)
+        (deck-dispatch-buttons-air)))
   :code
     (behavior ((arg0 symbol))
       (target-falling-anim -1 (seconds 0.33)))
