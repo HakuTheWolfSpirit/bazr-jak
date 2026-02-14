@@ -372,6 +372,7 @@
   "card-img-snowball.o"
   "card-img-damage-boost.o"
   "card-img-cannon.o"
+  "card-img-quad-jump.o"
   "deck-hud.o"
   "bitmap-test.o"
   ;; keep zoomer stuff loaded

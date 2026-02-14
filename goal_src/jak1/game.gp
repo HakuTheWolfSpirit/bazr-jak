@@ -2136,6 +2136,7 @@
  "mods/cards/img/card-img-snowball.gc"
  "mods/cards/img/card-img-damage-boost.gc"
  "mods/cards/img/card-img-cannon.gc"
+ "mods/cards/img/card-img-quad-jump.gc"
  "mods/deck-hud.gc"
  "mods/bitmap-test.gc"
 )
