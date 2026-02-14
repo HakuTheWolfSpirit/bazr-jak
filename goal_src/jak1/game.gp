@@ -2126,6 +2126,7 @@
  "mods/deck-input.gc"
  "mods/deck-execute.gc"
  "mods/deck-snowball.gc"
+ "mods/deck-cannon.gc"
  "mods/deck-select.gc"
  "mods/draw-bitmap.gc"
  "mods/cards/img/card-img-jump.gc"
@@ -2134,6 +2135,7 @@
  "mods/cards/img/card-img-explode.gc"
  "mods/cards/img/card-img-snowball.gc"
  "mods/cards/img/card-img-damage-boost.gc"
+ "mods/cards/img/card-img-cannon.gc"
  "mods/deck-hud.gc"
  "mods/bitmap-test.gc"
 )

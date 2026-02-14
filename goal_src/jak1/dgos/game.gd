@@ -362,6 +362,7 @@
   "deck-input.o"
   "deck-execute.o"
   "deck-snowball.o"
+  "deck-cannon.o"
   "deck-select.o"
   "draw-bitmap.o"
   "card-img-jump.o"
@@ -370,6 +371,7 @@
   "card-img-explode.o"
   "card-img-snowball.o"
   "card-img-damage-boost.o"
+  "card-img-cannon.o"
   "deck-hud.o"
   "bitmap-test.o"
   ;; keep zoomer stuff loaded

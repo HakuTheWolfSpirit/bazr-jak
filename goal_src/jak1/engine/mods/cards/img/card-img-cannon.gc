@@ -1,0 +1,1432 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: card-img-cannon.gc
+;; name in dgo: card-img-cannon
+;; dgos: GAME
+
+;; Auto-generated from: JAK_CANNONCARD.bmp (280x430 -> 84x129)
+;; 84x129 pixels, 10836 total
+;; Pixel format: #xAABBGGRR (matches GOAL rgba struct byte order)
+
+(define *card-img-cannon* (new 'static 'array uint32 10836
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 0
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 1
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fefefe #x80cacaca #x809b9b9b
+  #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 2
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fdfdfd #x80ffffff #x80585858 #x80c0c0c0 #x80ffffff #x80fdfdfd #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x807f7f7f #x80a3a3a3
+  #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 3
+  #x80fdfdfd #x80fcfcfc #x80fcfcfc #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fdfdfd
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fcfcfc #x80fefefe #x80c0c0c0 #x802b2b2b #x80f2f2f2 #x80fdfdfd #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fdfdfd #x80eaeaea #x80444444 #x80e9e9e9
+  #x80fefefe #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc  ;; row 4
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fbfbfb #x80ffffff #x805b5b5b #x80676767 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x807f7f7f #x80838383 #x80ffffff
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff  ;; row 5
+  #x80d5d5d5 #x80a3a3a3 #x80afafaf #x80f3f3f3 #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80c9c9c9 #x80d3d3d3
+  #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fdfdfd #x80ffffff #x80828282 #x808d8d8d #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd
+  #x80ffffff #x80e5e5e5 #x80050505 #x80c1c1c1 #x80fefefe #x80fcfcfc #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fdfdfd #x80fefefe #x80d2d2d2 #x80404040 #x80fdfdfd #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x809c9c9c  ;; row 6
+  #x80515151 #x80a2a2a2 #x806b6b6b #x803f3f3f #x80e1e1e1 #x80fefefe #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fcfcfc #x802d2d2d #x80656565
+  #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fcfcfc #x80ffffff #x809e9e9e #x802f2f2f #x80595959 #x80fbfbfb #x80fdfdfd #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc
+  #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80efefef #x80b5b5b5 #x80a4a4a4
+  #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fdfdfd
+  #x80f6f6f6 #x80626262 #x802e2e2e #x80e6e6e6 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80464646 #x80bdbdbd #x80ffffff #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x809f9f9f #x804f4f4f  ;; row 7
+  #x80fdfdfd #x80ffffff #x80ffffff #x80cccccc #x80d0d0d0 #x80ffffff #x80fdfdfd #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80e0e0e0 #x80000000 #x80505050
+  #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80f3f3f3 #x80444444 #x80c7c7c7 #x80505050 #x80f9f9f9 #x80fefefe #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fcfcfc #x80646464 #x80e0e0e0
+  #x80ffffff #x80fcfcfc #x80ffffff #x80e1e1e1 #x80b3b3b3 #x80b7b7b7 #x80cccccc #x806f6f6f
+  #x80929292 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff
+  #x80a8a8a8 #x80555555 #x80585858 #x80f7f7f7 #x80fefefe #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80ffffff #x80999999 #x806e6e6e #x80ffffff #x80fcfcfc #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fefefe #x80cccccc #x802e2e2e #x80ffffff  ;; row 8
+  #x80ffffff #x80fafafa #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80969696 #x80757575 #x80626262
+  #x80f4f4f4 #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd
+  #x80ffffff #x80d5d5d5 #x803c3c3c #x80f0f0f0 #x80414141 #x80fafafa #x80fefefe #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80a3a3a3 #x80505050 #x80ffffff
+  #x80f9f9f9 #x80ffffff #x80b4b4b4 #x808f8f8f #x80c8c8c8 #x80eeeeee #x80ffffff #x80fefefe
+  #x80353535 #x80e6e6e6 #x80fefefe #x80fefefe #x80ffffff #x80ffffff #x80fdfdfd #x80f6f6f6
+  #x80424242 #x807f7f7f #x80686868 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff
+  #x80fdfdfd #x80ffffff #x80d1d1d1 #x803f3f3f #x80ffffff #x80fdfdfd #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc #x80ffffff #x80505050 #x80bcbcbc #x80ffffff  ;; row 9
+  #x80fcfcfc #x80ffffff #x80ffffff #x80fdfdfd #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80fefefe #x80efefef #x80484848 #x80e9e9e9 #x80383838
+  #x80ebebeb #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x80aeaeae #x80747474 #x80c3c3c3 #x806f6f6f #x80ffffff #x80fbfbfb #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fcfcfc #x804c4c4c #x80d3d3d3 #x80fefefe
+  #x80ffffff #x80c5c5c5 #x806d6d6d #x80ffffff #x80ffffff #x80ffffff #x80fafafa #x80ffffff
+  #x80979797 #x80979797 #x80ffffff #x80fcfcfc #x80ffffff #x80fbfbfb #x80ffffff #x80919191
+  #x80777777 #x80a6a6a6 #x808a8a8a #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80fefefe
+  #x80fcfcfc #x80fafafa #x80484848 #x80cfcfcf #x80fefefe #x80fdfdfd #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80858585 #x80686868 #x80ffffff #x80fbfbfb  ;; row 10
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80cecece #x80686868 #x80ffffff #x80494949
+  #x80d4d4d4 #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb
+  #x80ffffff #x80808080 #x80848484 #x80b3b3b3 #x805b5b5b #x80ffffff #x80fbfbfb #x80ffffff
+  #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x808f8f8f #x80676767 #x80ffffff #x80ffffff
+  #x80ececec #x805f5f5f #x80f7f7f7 #x80fdfdfd #x80fcfcfc #x80fefefe #x80fdfdfd #x80fefefe
+  #x80b6b6b6 #x80838383 #x80ffffff #x80fcfcfc #x80ffffff #x80fdfdfd #x80fafafa #x80282828
+  #x80dfdfdf #x80767676 #x80aaaaaa #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80fbfbfb
+  #x80ffffff #x80707070 #x80757575 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80f5f5f5 #x80303030 #x80dedede #x80fefefe #x80fdfdfd  ;; row 11
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fcfcfc #x80fefefe #x805c5c5c #x80a9a9a9 #x80fefefe #x80545454
+  #x80a0a0a0 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x806c6c6c #x80c8c8c8 #x80bfbfbf #x80777777 #x80ffffff #x80fcfcfc #x80ffffff
+  #x80ffffff #x80fdfdfd #x80fdfdfd #x80e7e7e7 #x802f2f2f #x80f4f4f4 #x80fdfdfd #x80f5f5f5
+  #x806a6a6a #x80d2d2d2 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff
+  #x80b1b1b1 #x807a7a7a #x80ffffff #x80fcfcfc #x80fcfcfc #x80ffffff #x80909090 #x804b4b4b
+  #x80ffffff #x80696969 #x80cecece #x80ffffff #x80fdfdfd #x80ffffff #x80fcfcfc #x80ffffff
+  #x80a9a9a9 #x803d3d3d #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80fefefe #x80b2b2b2 #x80696969 #x80ffffff #x80fcfcfc #x80ffffff  ;; row 12
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fdfdfd #x80fefefe #x80e1e1e1 #x804e4e4e #x80ffffff #x80fefefe #x80898989
+  #x80969696 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe
+  #x80f1f1f1 #x80313131 #x80f7f7f7 #x80afafaf #x80979797 #x80ffffff #x80fcfcfc #x80ffffff
+  #x80ffffff #x80fbfbfb #x80ffffff #x80565656 #x808d8d8d #x80ffffff #x80ffffff #x809e9e9e
+  #x80888888 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fefefe
+  #x80898989 #x809b9b9b #x80ffffff #x80fcfcfc #x80fdfdfd #x80fafafa #x804a4a4a #x80d9d9d9
+  #x80fafafa #x803e3e3e #x80ececec #x80ffffff #x80fefefe #x80fefefe #x80fdfdfd #x80ececec
+  #x80343434 #x80e5e5e5 #x80fefefe #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80ffffff #x80575757 #x80c4c4c4 #x80fefefe #x80fcfcfc #x80ffffff  ;; row 13
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80ffffff #x80585858 #x80989898 #x80ffffff #x80ffffff #x80b2b2b2
+  #x806f6f6f #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fefefe
+  #x80adadad #x805d5d5d #x80ffffff #x809e9e9e #x80939393 #x80ffffff #x80fcfcfc #x80ffffff
+  #x80fcfcfc #x80ffffff #x80b7b7b7 #x804b4b4b #x80ffffff #x80fefefe #x80d9d9d9 #x80555555
+  #x80f7f7f7 #x80fcfcfc #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff
+  #x806e6e6e #x80cccccc #x80ffffff #x80fafafa #x80ffffff #x80b7b7b7 #x80727272 #x80ffffff
+  #x80f2f2f2 #x803d3d3d #x80ebebeb #x80ffffff #x80fefefe #x80fcfcfc #x80ffffff #x80464646
+  #x80a2a2a2 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80ffffff #x80dedede #x80434343 #x80fbfbfb #x80fefefe #x80fefefe #x80ffffff  ;; row 14
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fdfdfd #x80ffffff #x80c8c8c8 #x80313131 #x80ffffff #x80fafafa #x80e1e1e1 #x80616161
+  #x80585858 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff
+  #x80626262 #x80a9a9a9 #x80fefefe #x80a1a1a1 #x80a8a8a8 #x80ffffff #x80fcfcfc #x80ffffff
+  #x80fbfbfb #x80f8f8f8 #x803e3e3e #x80c8c8c8 #x80fefefe #x80ffffff #x80757575 #x80a0a0a0
+  #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fdfdfd #x80e9e9e9
+  #x80484848 #x80f1f1f1 #x80fdfdfd #x80fcfcfc #x80fefefe #x80575757 #x80d5d5d5 #x80fdfdfd
+  #x80f7f7f7 #x80313131 #x80e6e6e6 #x80ffffff #x80fafafa #x80ffffff #x808f8f8f #x804d4d4d
+  #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fbfbfb #x80ffffff #x80a0a0a0 #x807a7a7a #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff  ;; row 15
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fcfcfc #x80ffffff #x80555555 #x809f9f9f #x80aeaeae #x804d4d4d #x80575757 #x80585858
+  #x80282828 #x80fbfbfb #x80ffffff #x80fefefe #x80ffffff #x80fdfdfd #x80ffffff #x80e4e4e4
+  #x80525252 #x80fafafa #x80ffffff #x80a0a0a0 #x807f7f7f #x80ffffff #x80fcfcfc #x80fbfbfb
+  #x80ffffff #x808a8a8a #x806c6c6c #x80ffffff #x80fefefe #x80e4e4e4 #x80636363 #x80fefefe
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x807f7f7f
+  #x808d8d8d #x80ffffff #x80fafafa #x80fefefe #x80c7c7c7 #x804f4f4f #x80ffffff #x80fdfdfd
+  #x80fafafa #x80484848 #x80e3e3e3 #x80ffffff #x80fdfdfd #x80e9e9e9 #x80292929 #x80e9e9e9
+  #x80fdfdfd #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fbfbfb #x80ffffff #x80595959 #x80b0b0b0 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff  ;; row 16
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd
+  #x80ffffff #x80d2d2d2 #x800d0d0d #x805c5c5c #x80a3a3a3 #x80e1e1e1 #x80ffffff #x80fdfdfd
+  #x80393939 #x80f6f6f6 #x80ffffff #x80fefefe #x80ffffff #x80fcfcfc #x80ffffff #x80a1a1a1
+  #x80808080 #x80ffffff #x80fefefe #x80b8b8b8 #x80717171 #x80ffffff #x80fafafa #x80fdfdfd
+  #x80dedede #x804c4c4c #x80e8e8e8 #x80fafafa #x80ffffff #x80979797 #x809c9c9c #x80ffffff
+  #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80d2d2d2 #x80383838
+  #x80fefefe #x80fdfdfd #x80fcfcfc #x80ffffff #x806a6a6a #x80c9c9c9 #x80fefefe #x80fefefe
+  #x80f7f7f7 #x802f2f2f #x80ebebeb #x80fdfdfd #x80ffffff #x80454545 #x80bfbfbf #x80ffffff
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80f7f7f7 #x80494949 #x80ebebeb #x80fefefe #x80fefefe #x80ffffff #x80ffffff  ;; row 17
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80fefefe #x80fdfdfd
+  #x80f9f9f9 #x80464646 #x80b4b4b4 #x80fafafa #x80ffffff #x80ffffff #x80fefefe #x80f5f5f5
+  #x80626262 #x80f3f3f3 #x80ffffff #x80fefefe #x80ffffff #x80fdfdfd #x80ffffff #x80555555
+  #x80c4c4c4 #x80ffffff #x80ffffff #x80c2c2c2 #x806b6b6b #x80fefefe #x80f8f8f8 #x80ffffff
+  #x805b5b5b #x80979797 #x80ffffff #x80f9f9f9 #x80ffffff #x80585858 #x80dcdcdc #x80ffffff
+  #x80fdfdfd #x80ffffff #x80ffffff #x80fefefe #x80fbfbfb #x80fcfcfc #x80505050 #x80b0b0b0
+  #x80ffffff #x80fbfbfb #x80ffffff #x80dbdbdb #x808f8f8f #x80ffffff #x80fdfdfd #x80fdfdfd
+  #x80fcfcfc #x804d4d4d #x80cfcfcf #x80ffffff #x80818181 #x80808080 #x80ffffff #x80fbfbfb
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80f5f5f5 #x804e4e4e #x80fcfcfc #x80fefefe #x80fbfbfb #x80fcfcfc #x80fcfcfc  ;; row 18
+  #x80fcfcfc #x80fcfcfc #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fefefe
+  #x80b2b2b2 #x80585858 #x80ffffff #x80fdfdfd #x80fcfcfc #x80fefefe #x80fcfcfc #x80ffffff
+  #x80565656 #x80cacaca #x80ffffff #x80fdfdfd #x80fcfcfc #x80ffffff #x80b4b4b4 #x805b5b5b
+  #x80ffffff #x80fafafa #x80ffffff #x80dbdbdb #x80676767 #x80fcfcfc #x80fefefe #x80b5b5b5
+  #x804a4a4a #x80ffffff #x80fbfbfb #x80fefefe #x80ffffff #x80727272 #x80f1f1f1 #x80ffffff
+  #x80fefefe #x80ffffff #x80fefefe #x80fcfcfc #x80ffffff #x80777777 #x80757575 #x80ffffff
+  #x80fbfbfb #x80fcfcfc #x80ffffff #x80737373 #x80b8b8b8 #x80fefefe #x80fdfdfd #x80fbfbfb
+  #x80ffffff #x80737373 #x80939393 #x80bbbbbb #x80636363 #x80fbfbfb #x80fcfcfc #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fbfbfb #x80ffffff #x806b6b6b #x807f7f7f #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 19
+  #x80ffffff #x80ffffff #x80ffffff #x80a4a4a4 #x80fafafa #x80ffffff #x80fcfcfc #x80ffffff
+  #x80717171 #x80cecece #x80fdfdfd #x80fcfcfc #x80ffffff #x80ffffff #x80fdfdfd #x80e9e9e9
+  #x80373737 #x80b4b4b4 #x80ffffff #x80fcfcfc #x80fcfcfc #x80ffffff #x808e8e8e #x80c5c5c5
+  #x80fefefe #x80fcfcfc #x80fefefe #x80f1f1f1 #x804d4d4d #x80dbdbdb #x80ffffff #x805f5f5f
+  #x80cacaca #x80fefefe #x80fdfdfd #x80fdfdfd #x80ffffff #x80727272 #x80e6e6e6 #x80fcfcfc
+  #x80fcfcfc #x80fbfbfb #x80ffffff #x80ffffff #x80676767 #x80696969 #x80ffffff #x80fafafa
+  #x80fefefe #x80fefefe #x80f7f7f7 #x805b5b5b #x80f5f5f5 #x80ffffff #x80ffffff #x80fefefe
+  #x80ffffff #x80e8e8e8 #x804f4f4f #x80707070 #x80fbfbfb #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80fefefe #x80f2f2f2 #x80585858 #x80525252 #x80737373 #x80b3b3b3 #x80a0a0a0  ;; row 20
+  #x809e9e9e #x80a3a3a3 #x80646464 #x804e4e4e #x80fbfbfb #x80fbfbfb #x80ffffff #x80dddddd
+  #x807e7e7e #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80ababab
+  #x803b3b3b #x80e9e9e9 #x80fefefe #x80fcfcfc #x80ffffff #x80dddddd #x80757575 #x80ffffff
+  #x80fcfcfc #x80ffffff #x80fbfbfb #x80ffffff #x80545454 #x80c4c4c4 #x80b8b8b8 #x80898989
+  #x80ffffff #x80fcfcfc #x80ffffff #x80fbfbfb #x80ffffff #x80a1a1a1 #x809e9e9e #x80ffffff
+  #x80ffffff #x80ffffff #x80f2f2f2 #x80515151 #x80575757 #x80fdfdfd #x80fdfdfd #x80fefefe
+  #x80fdfdfd #x80ffffff #x80dbdbdb #x808d8d8d #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80e0e0e0 #x80a9a9a9 #x80929292 #x80696969  ;; row 21
+  #x80575757 #x808d8d8d #x80a5a5a5 #x80f8f8f8 #x80ffffff #x80fbfbfb #x80ffffff #x80b9b9b9
+  #x80adadad #x80fefefe #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fbfbfb #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x809c9c9c #x80d5d5d5 #x80fefefe
+  #x80fefefe #x80ffffff #x80fbfbfb #x80ffffff #x80989898 #x80606060 #x803b3b3b #x80d6d6d6
+  #x80fdfdfd #x80fefefe #x80ffffff #x80ffffff #x80fefefe #x80f3f3f3 #x80555555 #x80adadad
+  #x80d1d1d1 #x80a8a8a8 #x80363636 #x80878787 #x80ffffff #x80fdfdfd #x80fefefe #x80ffffff
+  #x80fcfcfc #x80ffffff #x80bababa #x80c7c7c7 #x80fefefe #x80fcfcfc #x80ffffff #x80ffffff
+  #x80ffffff #x80fefefe #x80ffffff #x80fdfdfd #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 22
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80f9f9f9
+  #x80f9f9f9 #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80f0f0f0 #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80e4e4e4 #x80141414 #x80a7a7a7 #x80ffffff
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80efefef #x806c6c6c
+  #x803a3a3a #x80696969 #x80d7d7d7 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80ffffff #x80dcdcdc #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc #x80fcfcfc #x80fbfbfb  ;; row 23
+  #x80fbfbfb #x80fbfbfb #x80fcfcfc #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80e6e6e6 #x80ffffff #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 24
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc
+  #x80fefefe #x80fbfbfb #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 25
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 26
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 27
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 28
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 29
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fdfdfd #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 30
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80fdfdfd
+  #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 31
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fdfdfd #x80ffffff #x80b4b4b4 #x80c8c8c8 #x80ffffff #x80fdfdfd #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 32
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80fefefe #x80cdcdcd #x80585858 #x80f3f3f3 #x80fcfcfc #x80ffffff #x80d7d7d7
+  #x80cecece #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 33
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fbfbfb #x80ffffff #x80a2a2a2 #x80aaaaaa #x80ffffff #x80e7e7e7 #x80454545
+  #x806a6a6a #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 34
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff
+  #x80ffffff #x80fbfbfb #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fefefe #x80fcfcfc #x80f7f7f7 #x80636363 #x80c9c9c9 #x80898989 #x808a8a8a
+  #x80b7b7b7 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 35
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80fafafa #x80dddddd
+  #x80ededed #x80ffffff #x80ffffff #x80fbfbfb #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x805c5c5c #x804a4a4a #x809a9a9a #x806a6a6a
+  #x80e8e8e8 #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 36
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80f8f8f8 #x809f9f9f #x805c5c5c #x80767676
+  #x805f5f5f #x80797979 #x80cbcbcb #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80fefefe
+  #x80ffffff #x80eaeaea #x80d7d7d7 #x80ffffff #x803e3e3e #x80373737 #x808b8b8b #x80aaaaaa
+  #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 37
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fdfdfd #x80ffffff #x80fbfbfb #x80858585 #x80515151 #x80818181 #x80eeeeee #x80ffffff
+  #x80f9f9f9 #x80aeaeae #x80565656 #x807b7b7b #x80ededed #x80ffffff #x80fbfbfb #x80fefefe
+  #x80ffffff #x80d3d3d3 #x80bebebe #x80d1d1d1 #x80141414 #x80575757 #x808b8b8b #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80fbfbfb #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 38
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe
+  #x80ffffff #x80afafaf #x80535353 #x80777777 #x80e6e6e6 #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80868686 #x804c4c4c #x80dcdcdc #x80ffffff #x80fafafa
+  #x80ffffff #x80bbbbbb #x80b6b6b6 #x80707070 #x803b3b3b #x809a9a9a #x80d6d6d6 #x80b9b9b9
+  #x80b1b1b1 #x80d6d6d6 #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 39
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80fcfcfc
+  #x805c5c5c #x80777777 #x80e2e2e2 #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80fefefe #x80ffffff #x80e4e4e4 #x805d5d5d #x80929292 #x80ffffff
+  #x80fdfdfd #x80d6d6d6 #x808c8c8c #x80838383 #x80b0b0b0 #x80a5a5a5 #x809b9b9b #x80bebebe
+  #x80ffffff #x80ffffff #x80f2f2f2 #x80676767 #x806f6f6f #x80ffffff #x80fdfdfd #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 40
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80f5f5f5 #x80616161
+  #x809b9b9b #x80ffffff #x80ffffff #x80fbfbfb #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80f3f3f3 #x805b5b5b #x80b1b1b1
+  #x80ffffff #x80c2c2c2 #x80585858 #x80e8e8e8 #x80969696 #x80c7c7c7 #x80c2c2c2 #x80ffffff
+  #x80ebebeb #x80858585 #x80323232 #x805a5a5a #x80c6c6c6 #x80fefefe #x80fdfdfd #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 41
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fdfdfd #x80f1f1f1 #x80555555 #x80c3c3c3
+  #x80ffffff #x80fbfbfb #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80b6b6b6 #x803f3f3f
+  #x80d9d9d9 #x807f7f7f #x808b8b8b #x80e7e7e7 #x809f9f9f #x80f5f5f5 #x80bebebe #x80959595
+  #x805b5b5b #x807e7e7e #x80d9d9d9 #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 42
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fcfcfc #x805a5a5a #x80b3b3b3 #x80ffffff
+  #x80fafafa #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fefefe #x80848484 #x80b9b9b9
+  #x804f4f4f #x80717171 #x80eaeaea #x80c9c9c9 #x80a4a4a4 #x80989898 #x805c5c5c #x80a6a6a6
+  #x80fcfcfc #x80ffffff #x80ffffff #x80fbfbfb #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 43
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80b1b1b1 #x80808080 #x80ffffff #x80fafafa
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80c9c9c9 #x80cacaca
+  #x80969696 #x80393939 #x80c3c3c3 #x807e7e7e #x80808080 #x80545454 #x80cccccc #x80ffffff
+  #x80fcfcfc #x80fcfcfc #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 44
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fefefe #x80fdfdfd #x80fafafa #x80393939 #x80d1d1d1 #x80fdfdfd #x80fdfdfd
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80fcfcfc #x80cdcdcd #x809d9d9d
+  #x80fdfdfd #x80939393 #x80727272 #x80e9e9e9 #x80e3e3e3 #x80ebebeb #x80555555 #x80c9c9c9
+  #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 45
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80ffffff #x80c1c1c1 #x807e7e7e #x80ffffff #x80fcfcfc #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fefefe #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x806b6b6b #x80d6d6d6
+  #x80f0f0f0 #x80979797 #x80a4a4a4 #x80b1b1b1 #x80a9a9a9 #x80ffffff #x80e2e2e2 #x80282828
+  #x80d9d9d9 #x80fefefe #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 46
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fbfbfb #x80ffffff #x806d6d6d #x80ababab #x80fefefe #x80fcfcfc #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd
+  #x80fdfdfd #x80ffffff #x80ffffff #x80fbfbfb #x80cbcbcb #x80989898 #x80969696 #x80a1a1a1
+  #x80c0c0c0 #x806e6e6e #x80c8c8c8 #x80f9f9f9 #x80959595 #x80f7f7f7 #x80ffffff #x80b6b6b6
+  #x80525252 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 47
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80fefefe #x80f0f0f0 #x80565656 #x80eeeeee #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80e4e4e4 #x80ababab #x80969696 #x80b2b2b2 #x80878787 #x809c9c9c #x809f9f9f
+  #x80e2e2e2 #x80b6b6b6 #x80969696 #x80ffffff #x807b7b7b #x80bdbdbd #x80fcfcfc #x80ffffff
+  #x80848484 #x80a6a6a6 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 48
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fdfdfd #x80ffffff #x80d0d0d0 #x804f4f4f #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe #x80cbcbcb
+  #x80777777 #x80989898 #x80c4c4c4 #x80ffffff #x80b8b8b8 #x80575757 #x80c3c3c3 #x80ffffff
+  #x80979797 #x80f6f6f6 #x80777777 #x80eeeeee #x80818181 #x80707070 #x80ffffff #x80f8f8f8
+  #x80f9f9f9 #x804e4e4e #x80d8d8d8 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 49
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fcfcfc #x80fefefe #x80969696 #x80bdbdbd #x80fefefe #x80fcfcfc #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80cecece
+  #x80d5d5d5 #x80ffffff #x80ffffff #x80a6a6a6 #x80777777 #x80e7e7e7 #x80ffffff #x80f6f6f6
+  #x80b0b0b0 #x80ffffff #x80878787 #x80cacaca #x80d3d3d3 #x80222222 #x80dddddd #x80fcfcfc
+  #x80ffffff #x80bcbcbc #x803d3d3d #x80fbfbfb #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 50
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80ffffff #x806c6c6c #x80efefef #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fdfdfd #x80dadada #x809c9c9c #x80ffffff #x80ffffff #x80fdfdfd #x80f7f7f7
+  #x80999999 #x80ffffff #x80868686 #x80848484 #x80ffffff #x808f8f8f #x80808080 #x80ffffff
+  #x80fcfcfc #x80fdfdfd #x80c1c1c1 #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 51
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe
+  #x80ffffff #x80dedede #x806b6b6b #x80f9f9f9 #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe #x80fefefe #x80fafafa
+  #x809b9b9b #x80f4f4f4 #x80bdbdbd #x807b7b7b #x80fefefe #x80d1d1d1 #x80444444 #x80ffffff
+  #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 52
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x80a4a4a4 #x807d7d7d #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80fcfcfc #x80ffffff #x809b9b9b #x80fafafa #x80ffffff #x80545454 #x80838383
+  #x80ffffff #x80fbfbfb #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 53
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x808f8f8f #x80ababab #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80fdfdfd #x80ffffff #x80e9e9e9 #x805f5f5f
+  #x80f7f7f7 #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 54
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x80636363 #x80c4c4c4 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 55
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80fcfcfc #x80898989 #x80e4e4e4 #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 56
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe
+  #x80f6f6f6 #x80616161 #x80ebebeb #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 57
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe
+  #x80f8f8f8 #x804b4b4b #x80e9e9e9 #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 58
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd
+  #x80fefefe #x80666666 #x80dedede #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 59
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x807c7c7c #x80dedede #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 60
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x80636363 #x80c3c3c3 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 61
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb
+  #x80ffffff #x807b7b7b #x80a1a1a1 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 62
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80fefefe #x80b7b7b7 #x80a9a9a9 #x80fdfdfd #x80fbfbfb #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 63
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fdfdfd #x80fefefe #x80fefefe #x80fdfdfd #x80fcfcfc #x80fefefe #x80ffffff
+  #x80ffffff #x80acacac #x80b0b0b0 #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 64
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ebebeb
+  #x80ededed #x80959595 #x807c7c7c #x80d3d3d3 #x80e1e1e1 #x80ededed #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 65
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80efefef #x80b6b6b6 #x80dcdcdc #x80e0e0e0 #x80cbcbcb #x808f8f8f #x80696969 #x806a6a6a
+  #x806f6f6f #x804d4d4d #x803b3b3b #x80707070 #x80656565 #x80707070 #x805f5f5f #x80717171
+  #x80d5d5d5 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 66
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe
+  #x80f4f4f4 #x80a1a1a1 #x80757575 #x80989898 #x80bdbdbd #x80b2b2b2 #x80e3e3e3 #x80ffffff
+  #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80404040 #x80b6b6b6
+  #x80f5f5f5 #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 67
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80f0f0f0 #x80b3b3b3 #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe
+  #x80fefefe #x80ffffff #x80ffffff #x80fafafa #x80fdfdfd #x80c0c0c0 #x80676767 #x80ffffff
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 68
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd
+  #x80ffffff #x80bbbbbb #x80696969 #x80dfdfdf #x80ffffff #x80fcfcfc #x80fcfcfc #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80626262 #x80a1a1a1 #x80fefefe
+  #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 69
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fdfdfd #x80ffffff #x80c3c3c3 #x805d5d5d #x809d9d9d #x80fdfdfd #x80ffffff #x80fcfcfc
+  #x80ffffff #x80ffffff #x80fefefe #x80fefefe #x80e3e3e3 #x805f5f5f #x80fbfbfb #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 70
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fdfdfd #x80ffffff #x80f9f9f9 #x80939393 #x80606060 #x80bebebe #x80ffffff
+  #x80ffffff #x80fefefe #x80fcfcfc #x80ffffff #x80888888 #x809b9b9b #x80ffffff #x80fbfbfb
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 71
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80d5d5d5 #x804d4d4d #x806e6e6e
+  #x80fcfcfc #x80ffffff #x80fcfcfc #x80e9e9e9 #x803c3c3c #x80f7f7f7 #x80fdfdfd #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 72
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80f8f8f8 #x80ffffff #x80ffffff #x807a7a7a
+  #x80444444 #x80ebebeb #x80ffffff #x804a4a4a #x80a0a0a0 #x80fefefe #x80fefefe #x80cecece
+  #x80f4f4f4 #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 73
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80e8e8e8 #x80878787 #x80939393
+  #x806b6b6b #x80343434 #x80878787 #x80505050 #x80ffffff #x80ffffff #x80f3f3f3 #x80838383
+  #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 74
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80ffffff #x80f0f0f0 #x80828282 #x80595959 #x80b1b1b1 #x80fbfbfb
+  #x80e2e2e2 #x803d3d3d #x800b0b0b #x80eaeaea #x80fbfbfb #x80ffffff #x80a3a3a3 #x80b6b6b6
+  #x80fefefe #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 75
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fbfbfb #x80ffffff #x80dddddd #x80464646 #x80888888 #x80f7f7f7 #x80ffffff #x80fdfdfd
+  #x80f6f6f6 #x804b4b4b #x80b5b5b5 #x80ffffff #x80fbfbfb #x80fefefe #x80535353 #x80f0f0f0
+  #x80ffffff #x80fbfbfb #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 76
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb
+  #x80ffffff #x80a2a2a2 #x80555555 #x80ebebeb #x80ffffff #x80ffffff #x80fafafa #x80ffffff
+  #x80d5d5d5 #x80868686 #x80ffffff #x80fcfcfc #x80fdfdfd #x80ffffff #x80545454 #x806e6e6e
+  #x80e7e7e7 #x80ffffff #x80ffffff #x80fcfcfc #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 77
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff
+  #x80b9b9b9 #x80454545 #x80e7e7e7 #x80ffffff #x80fafafa #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80fefefe #x80ffffff #x80f1f1f1 #x809f9f9f
+  #x80585858 #x80555555 #x80dcdcdc #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 78
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80c7c7c7
+  #x80363636 #x80ededed #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80f9f9f9 #x80a0a0a0 #x80484848 #x804e4e4e #x80c0c0c0 #x80ffffff #x80ffffff #x80ffffff
+  #x80fbfbfb #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 79
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fafafa #x80ffffff #x80a2a2a2 #x80282828
+  #x80e0e0e0 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc
+  #x80ffffff #x80ffffff #x80fdfdfd #x80b3b3b3 #x805a5a5a #x805d5d5d #x80919191 #x80ececec
+  #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 80
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80a0a0a0 #x80585858 #x80eeeeee
+  #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80e0e0e0 #x80939393 #x804b4b4b
+  #x80848484 #x80f8f8f8 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 81
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x809e9e9e #x80585858 #x80fcfcfc #x80ffffff
+  #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fdfdfd #x80ffffff #x80ffffff #x80eaeaea
+  #x80828282 #x80424242 #x80d0d0d0 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 82
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fbfbfb #x80ffffff #x80a6a6a6 #x80474747 #x80f3f3f3 #x80ffffff #x80fdfdfd
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc #x80ffffff
+  #x80ffffff #x80a8a8a8 #x80191919 #x80a7a7a7 #x80ffffff #x80fafafa #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 83
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fafafa #x80ffffff #x808f8f8f #x80565656 #x80fcfcfc #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe
+  #x80fafafa #x80ffffff #x80dfdfdf #x803a3a3a #x80a4a4a4 #x80ffffff #x80fbfbfb #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 84
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb
+  #x80ffffff #x80a6a6a6 #x805c5c5c #x80fcfcfc #x80fefefe #x80fdfdfd #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fbfbfb #x80ffffff #x80f0f0f0 #x80303030 #x80ababab #x80ffffff #x80fbfbfb
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 85
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff
+  #x80bababa #x80535353 #x80fbfbfb #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80eaeaea #x80303030 #x80c5c5c5 #x80ffffff
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 86
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80bbbbbb
+  #x80454545 #x80ececec #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80dadada #x803b3b3b #x80e3e3e3
+  #x80fefefe #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 87
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80a5a5a5 #x80454545
+  #x80e6e6e6 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80a5a5a5 #x805c5c5c
+  #x80fefefe #x80fafafa #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 88
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80cbcbcb #x80222222 #x80e4e4e4
+  #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80646464
+  #x80999999 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 89
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80fdfdfd #x80e5e5e5 #x80646464 #x80e0e0e0 #x80ffffff
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc #x80f6f6f6
+  #x80434343 #x80cccccc #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 90
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fefefe #x80fbfbfb #x80ffffff #x80575757 #x80d2d2d2 #x80ffffff #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff
+  #x80bfbfbf #x80272727 #x80f6f6f6 #x80fdfdfd #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 91
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fbfbfb #x80ffffff #x80757575 #x80767676 #x80ffffff #x80fbfbfb #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x807e7e7e #x80404040 #x80ffffff #x80fbfbfb #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 92
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fbfbfb #x80ffffff #x808d8d8d #x80656565 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fbfbfb #x80ffffff #x80787878 #x806a6a6a #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 93
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb
+  #x80ffffff #x80bdbdbd #x80484848 #x80f7f7f7 #x80fdfdfd #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fafafa #x80ffffff #x80606060 #x80727272 #x80ffffff #x80fafafa #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 94
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff
+  #x80bbbbbb #x803d3d3d #x80ececec #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fefefe #x80fcfcfc #x80f7f7f7 #x80363636 #x80a4a4a4 #x80ffffff #x80fbfbfb
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 95
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80cacaca
+  #x80373737 #x80e7e7e7 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80f7f7f7 #x80363636 #x80b7b7b7 #x80ffffff
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 96
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fdfdfd #x80dbdbdb #x80313131
+  #x80cecece #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80cbcbcb #x802f2f2f #x80f3f3f3
+  #x80fdfdfd #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 97
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80505050 #x80a2a2a2
+  #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80aaaaaa #x80414141
+  #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 98
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80aaaaaa #x807c7c7c #x80ffffff
+  #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fafafa #x80ffffff #x80828282
+  #x809e9e9e #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 99
+  #x80ffffff #x80ffffff #x80fdfdfd #x80fefefe #x80e2e2e2 #x80292929 #x80f1f1f1 #x80fefefe
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fbfbfb #x80fbfbfb
+  #x803f3f3f #x80c9c9c9 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 100
+  #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x80585858 #x80b6b6b6 #x80ffffff #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff
+  #x80dcdcdc #x803d3d3d #x80e1e1e1 #x80fefefe #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 101
+  #x80ffffff #x80fbfbfb #x80ffffff #x808d8d8d #x80535353 #x80ffffff #x80fcfcfc #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80ffffff #x80ababab #x806b6b6b #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 102
+  #x80fcfcfc #x80ffffff #x80c6c6c6 #x80545454 #x80fdfdfd #x80fbfbfb #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd
+  #x80fefefe #x80ededed #x80343434 #x80eeeeee #x80fefefe #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd  ;; row 103
+  #x80ffffff #x80dedede #x80505050 #x80ececec #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe
+  #x80ffffff #x80fbfbfb #x80333333 #x80e5e5e5 #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb  ;; row 104
+  #x80f7f7f7 #x804f4f4f #x80adadad #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fcfcfc #x80fdfdfd #x806e6e6e #x80dfdfdf #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff  ;; row 105
+  #x80737373 #x80727272 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fcfcfc #x80ffffff #x80767676 #x80dcdcdc #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe #x80e8e8e8  ;; row 106
+  #x804c4c4c #x80f8f8f8 #x80fcfcfc #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80fdfdfd #x805f5f5f #x80e5e5e5 #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x807c7c7c  ;; row 107
+  #x80a8a8a8 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd
+  #x80ffffff #x80e3e3e3 #x803e3e3e #x80f2f2f2 #x80fefefe #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x803d3d3d  ;; row 108
+  #x80d8d8d8 #x80fefefe #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc
+  #x80fefefe #x80bababa #x80525252 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80565656  ;; row 109
+  #x80eaeaea #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fafafa
+  #x80ffffff #x80848484 #x80999999 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80737373  ;; row 110
+  #x80c0c0c0 #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff
+  #x80e7e7e7 #x80343434 #x80e1e1e1 #x80fefefe #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fbfbfb #x80ffffff #x807d7d7d  ;; row 111
+  #x80999999 #x80fefefe #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80fdfdfd #x80fcfcfc #x80fcfcfc #x80ffffff #x80f5f5f5
+  #x80414141 #x80a2a2a2 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80c1c1c1  ;; row 112
+  #x806f6f6f #x80ffffff #x80f9f9f9 #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fcfcfc #x80fbfbfb
+  #x80fcfcfc #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80c1c1c1 #x80242424
+  #x80a8a8a8 #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe #x80fbfbfb  ;; row 113
+  #x803c3c3c #x80d0d0d0 #x80ffffff #x80fafafa #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80fefefe #x80fcfcfc #x80fdfdfd #x80fcfcfc #x80fbfbfb #x80fbfbfb #x80fbfbfb
+  #x80fbfbfb #x80fbfbfb #x80fcfcfc #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80e9e9e9 #x80d2d2d2 #x809f9f9f #x806c6c6c #x807b7b7b #x80bababa
+  #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fefefe  ;; row 114
+  #x80c4c4c4 #x80444444 #x80bcbcbc #x80ffffff #x80ffffff #x80fdfdfd #x80fcfcfc #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80fefefe #x80fcfcfc #x80fcfcfc #x80fbfbfb #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80f6f6f6 #x80cecece #x80b6b6b6 #x808b8b8b
+  #x806c6c6c #x805a5a5a #x80434343 #x806a6a6a #x80858585 #x80cbcbcb #x80ffffff #x80ffffff
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd  ;; row 115
+  #x80ffffff #x80d9d9d9 #x80454545 #x80858585 #x80dddddd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80fbfbfb #x80fbfbfb #x80fcfcfc #x80fdfdfd #x80fdfdfd #x80fdfdfd
+  #x80fdfdfd #x80fdfdfd #x80fdfdfd #x80fdfdfd #x80fdfdfd #x80fdfdfd #x80fdfdfd #x80fdfdfd
+  #x80fdfdfd #x80fcfcfc #x80fbfbfb #x80fbfbfb #x80fbfbfb #x80fbfbfb #x80fcfcfc #x80fcfcfc
+  #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80f2f2f2 #x80e2e2e2 #x80b7b7b7 #x80c6c6c6 #x80adadad #x807f7f7f #x80737373 #x806e6e6e
+  #x80727272 #x80767676 #x80717171 #x803d3d3d #x80626262 #x805f5f5f #x807b7b7b #x808a8a8a
+  #x80b8b8b8 #x80d8d8d8 #x80f7f7f7 #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 116
+  #x80fcfcfc #x80ffffff #x80fcfcfc #x80bababa #x80747474 #x80737373 #x809b9b9b #x80dddddd
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fcfcfc #x80e3e3e3 #x80d2d2d2 #x80b6b6b6 #x80919191 #x805d5d5d #x80727272
+  #x80616161 #x80656565 #x80727272 #x809e9e9e #x808f8f8f #x80898989 #x809a9a9a #x80868686
+  #x80999999 #x80a4a4a4 #x80cacaca #x80d4d4d4 #x80fafafa #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fbfbfb #x80fdfdfd #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 117
+  #x80ffffff #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80dadada #x808c8c8c #x80595959
+  #x80585858 #x80626262 #x80898989 #x80868686 #x809a9a9a #x80cacaca #x80cbcbcb #x80d0d0d0
+  #x80d2d2d2 #x80d0d0d0 #x80d1d1d1 #x80d0d0d0 #x80cfcfcf #x80cdcdcd #x80cacaca #x80cacaca
+  #x80cacaca #x80a6a6a6 #x80929292 #x80898989 #x80929292 #x80808080 #x808e8e8e #x804a4a4a
+  #x806e6e6e #x805c5c5c #x804d4d4d #x80727272 #x80666666 #x80a3a3a3 #x80adadad #x80dddddd
+  #x80fbfbfb #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fbfbfb #x80fbfbfb
+  #x80fcfcfc #x80fefefe #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 118
+  #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80e4e4e4 #x80b9b9b9 #x809a9a9a #x806d6d6d #x80747474 #x80828282 #x80717171 #x804c4c4c
+  #x80383838 #x80474747 #x80424242 #x80464646 #x80555555 #x80646464 #x80828282 #x80818181
+  #x80828282 #x807a7a7a #x80838383 #x80868686 #x80b4b4b4 #x80b7b7b7 #x80d4d4d4 #x80bebebe
+  #x80d8d8d8 #x80f1f1f1 #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fdfdfd #x80fcfcfc #x80fcfcfc #x80fbfbfb #x80fbfbfb #x80fcfcfc #x80fbfbfb
+  #x80fcfcfc #x80fcfcfc #x80fdfdfd #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 119
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80fbfbfb #x80fcfcfc #x80fcfcfc #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 120
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fefefe #x80fcfcfc #x80fcfcfc #x80fbfbfb #x80fbfbfb #x80fbfbfb #x80fcfcfc #x80fdfdfd
+  #x80fefefe #x80fdfdfd #x80fefefe #x80fdfdfd #x80fdfdfd #x80fcfcfc #x80fbfbfb #x80fbfbfb
+  #x80fbfbfb #x80fbfbfb #x80fbfbfb #x80fbfbfb #x80fcfcfc #x80fcfcfc #x80fefefe #x80fcfcfc
+  #x80fdfdfd #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 121
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 122
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 123
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 124
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 125
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 126
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 127
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 128
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+))
