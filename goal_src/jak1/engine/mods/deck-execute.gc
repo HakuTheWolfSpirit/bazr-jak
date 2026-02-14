@@ -198,6 +198,15 @@
         (go target-wheel))
       (return 0))
 
+    ;; === CROUCH (hold to stay ducked, 1 charge on press) ===
+    (when (= action (card-action card-crouch))
+      (when airborne (return 0))
+      (when (deck-physics-allow-duck?)
+        (deck-use-charge! slot)
+        (set! *deck-duck-active-slot* slot)
+        (go target-duck-stance))
+      (return 0))
+
     ;; === PUNCH (running attack, full 3-hit combo) ===
     (when (= action (card-action card-punch))
       (when airborne (return 0))

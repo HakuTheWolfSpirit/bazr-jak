@@ -1,0 +1,185 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: card-img-crouch.gc
+;; name in dgo: card-img-crouch
+;; dgos: GAME
+
+;; Auto-generated from: JAK_CROUCH.bmp (280x433 -> 28x43)
+;; 28x43 pixels, 1204 total
+;; Pixel format: #xAABBGGRR (matches GOAL rgba struct byte order)
+
+(define *card-img-crouch* (new 'static 'array uint32 1204
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 0
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe
+  #x80fefefe #x80fdfdfd #x80ffffff #x80fefefe #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80fdfdfd #x80fefefe #x80ffffff
+  #x80ffffff #x80fafafa #x80d0d0d0 #x80c0c0c0 #x80dbdbdb #x80f2f2f2 #x80d5d5d5 #x80d8d8d8  ;; row 1
+  #x80c5c5c5 #x80f7f7f7 #x80ffffff #x80fefefe #x80f0f0f0 #x80f6f6f6 #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80fcfcfc #x80bdbdbd #x80cdcdcd #x80b0b0b0 #x80dfdfdf #x80e0e0e0 #x80c9c9c9 #x80d6d6d6  ;; row 2
+  #x80dbdbdb #x80d9d9d9 #x80fefefe #x80d6d6d6 #x80dbdbdb #x80c5c5c5 #x80e7e7e7 #x80e1e1e1
+  #x80f7f7f7 #x80d7d7d7 #x80ffffff #x80f4f4f4 #x80eaeaea #x80ffffff #x80e2e2e2 #x80afafaf
+  #x80fafafa #x80b3b3b3 #x80e0e0e0 #x80ffffff
+  #x80ececec #x80bfbfbf #x80d8d8d8 #x80f1f1f1 #x80ffffff #x80e4e4e4 #x80cfcfcf #x80dddddd  ;; row 3
+  #x80d7d7d7 #x80e2e2e2 #x80e5e5e5 #x80c6c6c6 #x80dfdfdf #x80dfdfdf #x80b8b8b8 #x80bbbbbb
+  #x80bdbdbd #x80a0a0a0 #x80cdcdcd #x80a7a7a7 #x80a5a5a5 #x80c8c8c8 #x80d6d6d6 #x80bebebe
+  #x80cbcbcb #x80a8a8a8 #x80d5d5d5 #x80ffffff
+  #x80fafafa #x80b2b2b2 #x80cacaca #x80fbfbfb #x80ffffff #x80e4e4e4 #x80d8d8d8 #x80cbcbcb  ;; row 4
+  #x80ababab #x80ffffff #x80cbcbcb #x80c7c7c7 #x80d2d2d2 #x80c6c6c6 #x80dbdbdb #x80cfcfcf
+  #x80adadad #x80bbbbbb #x80878787 #x80b8b8b8 #x80e2e2e2 #x80f5f5f5 #x80c0c0c0 #x80c5c5c5
+  #x80a8a8a8 #x80c1c1c1 #x80e0e0e0 #x80ffffff
+  #x80ffffff #x80d9d9d9 #x80b8b8b8 #x80bebebe #x80bcbcbc #x80ededed #x80b1b1b1 #x80c6c6c6  ;; row 5
+  #x80a0a0a0 #x80d9d9d9 #x80e1e1e1 #x80cccccc #x80bebebe #x80e8e8e8 #x80f7f7f7 #x80b8b8b8
+  #x80b3b3b3 #x80b5b5b5 #x80a2a2a2 #x80c6c6c6 #x80bdbdbd #x80d2d2d2 #x80b5b5b5 #x80aeaeae
+  #x80bababa #x80a4a4a4 #x80f0f0f0 #x80ffffff
+  #x80fefefe #x80ffffff #x80dedede #x80c5c5c5 #x80cdcdcd #x80fdfdfd #x80f1f1f1 #x80fefefe  ;; row 6
+  #x80ededed #x80efefef #x80ffffff #x80f7f7f7 #x80ffffff #x80ffffff #x80fdfdfd #x80e8e8e8
+  #x80d6d6d6 #x80f1f1f1 #x80eeeeee #x80c6c6c6 #x80b4b4b4 #x80e0e0e0 #x80bababa #x80d9d9d9
+  #x80cecece #x80c2c2c2 #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 7
+  #x80ffffff #x80ffffff #x80fefefe #x80f9f9f9 #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80fdfdfd #x80fefefe #x80ffffff #x80fefefe #x80ffffff  ;; row 8
+  #x80fefefe #x80fdfdfd #x80ffffff #x80d7d7d7 #x80a1a1a1 #x80dbdbdb #x80e1e1e1 #x80fcfcfc
+  #x80fdfdfd #x80fefefe #x80fefefe #x80fefefe #x80ffffff #x80fefefe #x80fefefe #x80fefefe
+  #x80fefefe #x80fdfdfd #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 9
+  #x80fefefe #x80fefefe #x80f5f5f5 #x80dfdfdf #x80e4e4e4 #x809f9f9f #x80cdcdcd #x80fbfbfb
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 10
+  #x80ffffff #x80ffffff #x80d1d1d1 #x80959595 #x80b9b9b9 #x80d0d0d0 #x80bfbfbf #x80f9f9f9
+  #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe  ;; row 11
+  #x80eeeeee #x80d4d4d4 #x80d8d8d8 #x80cccccc #x809b9b9b #x80a6a6a6 #x809f9f9f #x80d9d9d9
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80dfdfdf  ;; row 12
+  #x80c5c5c5 #x80dbdbdb #x80b7b7b7 #x80c7c7c7 #x80d9d9d9 #x80969696 #x80c3c3c3 #x80cdcdcd
+  #x80dedede #x80fcfcfc #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80e6e6e6  ;; row 13
+  #x80a6a6a6 #x80c6c6c6 #x80c6c6c6 #x80e4e4e4 #x80d4d4d4 #x80b5b5b5 #x80e3e3e3 #x80efefef
+  #x80c7c7c7 #x80c8c8c8 #x80dadada #x80fefefe #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff  ;; row 14
+  #x80d7d7d7 #x80cecece #x80f5f5f5 #x80fdfdfd #x80f8f8f8 #x80f9f9f9 #x80d8d8d8 #x80ededed
+  #x80d9d9d9 #x80c2c2c2 #x80d8d8d8 #x80ffffff #x80ffffff #x80fafafa #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe  ;; row 15
+  #x80adadad #x80adadad #x80b1b1b1 #x80c7c7c7 #x80e0e0e0 #x80dbdbdb #x80ffffff #x80fafafa
+  #x80fcfcfc #x80eeeeee #x80c9c9c9 #x80dfdfdf #x80a9a9a9 #x80d2d2d2 #x80ffffff #x80fdfdfd
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe  ;; row 16
+  #x80dfdfdf #x807d7d7d #x809d9d9d #x80cfcfcf #x80e2e2e2 #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80dedede #x80bdbdbd #x80c3c3c3 #x80c3c3c3 #x80fdfdfd #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe  ;; row 17
+  #x80ffffff #x809a9a9a #x80b1b1b1 #x80dadada #x80d3d3d3 #x80dbdbdb #x80d5d5d5 #x80dedede
+  #x80dadada #x80bebebe #x80c9c9c9 #x80e4e4e4 #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff  ;; row 18
+  #x80e7e7e7 #x80949494 #x80afafaf #x80ffffff #x80ffffff #x80f0f0f0 #x80bfbfbf #x80b8b8b8
+  #x80aaaaaa #x80c1c1c1 #x80ffffff #x80ffffff #x80e8e8e8 #x80e9e9e9 #x80fefefe #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff  ;; row 19
+  #x80d6d6d6 #x80a0a0a0 #x80d5d5d5 #x80bababa #x80aeaeae #x80aeaeae #x80b7b7b7 #x80d8d8d8
+  #x80d7d7d7 #x80a1a1a1 #x80919191 #x808a8a8a #x80ababab #x80ededed #x80ffffff #x80ffffff
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff  ;; row 20
+  #x80ebebeb #x80bababa #x80adadad #x807e7e7e #x809c9c9c #x80e3e3e3 #x80fefefe #x80ffffff
+  #x80fefefe #x80f5f5f5 #x80ebebeb #x80dedede #x80c6c6c6 #x80ebebeb #x80e8e8e8 #x80fafafa
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff  ;; row 21
+  #x80eeeeee #x809b9b9b #x80b9b9b9 #x80eeeeee #x80dedede #x80e9e9e9 #x80ffffff #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80bebebe #x80eaeaea #x80dddddd #x80cdcdcd
+  #x80dcdcdc #x80fefefe #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fcfcfc  ;; row 22
+  #x80b8b8b8 #x80f2f2f2 #x80ffffff #x80ffffff #x80fafafa #x80d1d1d1 #x80cccccc #x80fcfcfc
+  #x80ffffff #x80fdfdfd #x80fdfdfd #x80fefefe #x80cfcfcf #x80eaeaea #x80ffffff #x80ffffff
+  #x80cdcdcd #x80e7e7e7 #x80ffffff #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80d2d2d2  ;; row 23
+  #x80d7d7d7 #x80ffffff #x80ededed #x80ededed #x80ffffff #x80e9e9e9 #x80b8b8b8 #x80cccccc
+  #x80f2f2f2 #x80ffffff #x80fdfdfd #x80ffffff #x80e5e5e5 #x80dcdcdc #x80fdfdfd #x80ffffff
+  #x80ebebeb #x80c3c3c3 #x80ffffff #x80fdfdfd
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe #x80c0c0c0  ;; row 24
+  #x80f8f8f8 #x80ffffff #x80adadad #x80d4d4d4 #x80ffffff #x809d9d9d #x80a6a6a6 #x80d8d8d8
+  #x80b9b9b9 #x80d5d5d5 #x80ffffff #x80ffffff #x80e3e3e3 #x80d3d3d3 #x80ffffff #x80fdfdfd
+  #x80fefefe #x80bdbdbd #x80fcfcfc #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80e5e5e5 #x80dadada  ;; row 25
+  #x80ffffff #x80f9f9f9 #x80c1c1c1 #x80d1d1d1 #x80c1c1c1 #x80b4b4b4 #x80949494 #x808b8b8b
+  #x80d1d1d1 #x80dcdcdc #x80c1c1c1 #x80fafafa #x80e7e7e7 #x80a4a4a4 #x80f7f7f7 #x80fdfdfd
+  #x80ffffff #x80cecece #x80ededed #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80d0d0d0 #x80f9f9f9  ;; row 26
+  #x80ffffff #x80ededed #x80cdcdcd #x80ffffff #x80c2c2c2 #x80b6b6b6 #x80c9c9c9 #x80bababa
+  #x80f5f5f5 #x80ffffff #x80e6e6e6 #x80bfbfbf #x80c9c9c9 #x80e3e3e3 #x80cbcbcb #x80ffffff
+  #x80ffffff #x80cfcfcf #x80dcdcdc #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80f6f6f6 #x80cfcfcf #x80ffffff  ;; row 27
+  #x80ffffff #x80e5e5e5 #x80bdbdbd #x80ffffff #x80ffffff #x80f0f0f0 #x80c7c7c7 #x80d6d6d6
+  #x80f4f4f4 #x80ffffff #x80ffffff #x80eaeaea #x80a2a2a2 #x80ffffff #x80bbbbbb #x80f7f7f7
+  #x80ffffff #x80d1d1d1 #x80dfdfdf #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80e5e5e5 #x80dcdcdc #x80ffffff  ;; row 28
+  #x80ffffff #x80d6d6d6 #x80c3c3c3 #x80ffffff #x80fbfbfb #x80ffffff #x80ffffff #x80dfdfdf
+  #x80c8c8c8 #x80c0c0c0 #x80dedede #x80e6e6e6 #x80e9e9e9 #x80fefefe #x80cfcfcf #x80dcdcdc
+  #x80ffffff #x80c6c6c6 #x80eaeaea #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80d4d4d4 #x80efefef #x80fefefe  ;; row 29
+  #x80f8f8f8 #x80cacaca #x80cfcfcf #x80ffffff #x80fefefe #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80f2f2f2 #x80cccccc #x80acacac #x80fcfcfc #x80fefefe #x80ededed #x80cecece
+  #x80ffffff #x80c0c0c0 #x80f6f6f6 #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80d0d0d0 #x80fdfdfd #x80ffffff  ;; row 30
+  #x80dbdbdb #x80efefef #x80d3d3d3 #x80f3f3f3 #x80ffffff #x80ffffff #x80ffffff #x80fefefe
+  #x80fdfdfd #x80ffffff #x80f5f5f5 #x80cecece #x80f9f9f9 #x80ffffff #x80f3f3f3 #x80b5b5b5
+  #x80f8f8f8 #x80bebebe #x80fefefe #x80fefefe
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80f3f3f3 #x80d0d0d0 #x80ffffff #x80eeeeee  ;; row 31
+  #x80cdcdcd #x80ffffff #x80efefef #x80d6d6d6 #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80fefefe #x80ffffff #x80eaeaea #x80c4c4c4 #x80b2b2b2 #x80cdcdcd #x80b0b0b0
+  #x80adadad #x80adadad #x80ffffff #x80fdfdfd
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80e2e2e2 #x80e2e2e2 #x80fefefe #x80c7c7c7  ;; row 32
+  #x80f7f7f7 #x80f6f6f6 #x80ebebeb #x80c5c5c5 #x80e7e7e7 #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80fefefe #x80fefefe #x80ffffff #x80f9f9f9 #x80afafaf #x80ffffff #x80ffffff
+  #x80ffffff #x80b9b9b9 #x80efefef #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80dddddd #x80bfbfbf #x80aeaeae #x80bababa  ;; row 33
+  #x80d6d6d6 #x80d0d0d0 #x80e1e1e1 #x80f3f3f3 #x80e1e1e1 #x80fbfbfb #x80fefefe #x80ffffff
+  #x80eaeaea #x80d1d1d1 #x80ffffff #x80fafafa #x80ffffff #x80d3d3d3 #x80c0c0c0 #x80bebebe
+  #x80fbfbfb #x80c4c4c4 #x80f4f4f4 #x80ffffff
+  #x80ffffff #x80ffffff #x80fdfdfd #x80ffffff #x80c3c3c3 #x80b9b9b9 #x80e2e2e2 #x80f7f7f7  ;; row 34
+  #x80fcfcfc #x80ffffff #x80ffffff #x80ffffff #x80c3c3c3 #x80eeeeee #x80ffffff #x80ffffff
+  #x80e4e4e4 #x80d1d1d1 #x80ffffff #x80fbfbfb #x80ffffff #x80c0c0c0 #x80d7d7d7 #x80fbfbfb
+  #x80dbdbdb #x80cbcbcb #x80ffffff #x80fdfdfd
+  #x80ffffff #x80ffffff #x80ffffff #x80fafafa #x80c2c2c2 #x80ffffff #x80ffffff #x80fcfcfc  ;; row 35
+  #x80fbfbfb #x80fefefe #x80ffffff #x80ffffff #x80d7d7d7 #x80e3e3e3 #x80ffffff #x80fdfdfd
+  #x80dddddd #x80d9d9d9 #x80ffffff #x80ffffff #x80fbfbfb #x80cbcbcb #x80ffffff #x80e1e1e1
+  #x80b7b7b7 #x80fbfbfb #x80fefefe #x80ffffff
+  #x80ffffff #x80fefefe #x80ffffff #x80eeeeee #x80d6d6d6 #x80fdfdfd #x80efefef #x80c1c1c1  ;; row 36
+  #x80c4c4c4 #x80c2c2c2 #x80c3c3c3 #x80d7d7d7 #x80d8d8d8 #x80aaaaaa #x80f4f4f4 #x80ffffff
+  #x80f3f3f3 #x80b7b7b7 #x80fdfdfd #x80fafafa #x80cccccc #x80bbbbbb #x80e6e6e6 #x80c4c4c4
+  #x80fdfdfd #x80ffffff #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80f4f4f4 #x80c6c6c6 #x80ffffff #x80ffffff #x80ffffff  ;; row 37
+  #x80ffffff #x80fdfdfd #x80f1f1f1 #x80e3e3e3 #x80d7d7d7 #x80c7c7c7 #x80a9a9a9 #x80d8d8d8
+  #x80e1e1e1 #x80c3c3c3 #x80c9c9c9 #x80d7d7d7 #x80cbcbcb #x80e3e3e3 #x80c4c4c4 #x80ebebeb
+  #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80d7d7d7 #x80cacaca #x80f5f5f5 #x80ffffff  ;; row 38
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80d9d9d9 #x80a8a8a8
+  #x80eeeeee #x80ffffff #x80fefefe #x80ffffff #x80dfdfdf #x80d4d4d4 #x80f9f9f9 #x80bababa
+  #x80ffffff #x80fefefe #x80ffffff #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80e0e0e0 #x80cacaca #x80cbcbcb  ;; row 39
+  #x80d5d5d5 #x80ececec #x80ebebeb #x80dddddd #x80d0d0d0 #x80e3e3e3 #x80ffffff #x80d7d7d7
+  #x80fbfbfb #x80fefefe #x80ffffff #x80fdfdfd #x80fefefe #x80b6b6b6 #x80fcfcfc #x80d3d3d3
+  #x80dddddd #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80f1f1f1  ;; row 40
+  #x80d8d8d8 #x80d0d0d0 #x80dddddd #x80ebebeb #x80e5e5e5 #x80d0d0d0 #x80ffffff #x80c5c5c5
+  #x80f7f7f7 #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80eaeaea #x80bebebe #x80fafafa
+  #x80bdbdbd #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80fefefe #x80ffffff  ;; row 41
+  #x80ffffff #x80ffffff #x80ffffff #x80f3f3f3 #x80c9c9c9 #x80f7f7f7 #x80d5d5d5 #x80cfcfcf
+  #x80ffffff #x80fefefe #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80dfdfdf #x80b4b4b4
+  #x80cdcdcd #x80ffffff #x80fefefe #x80ffffff
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80ffffff  ;; row 42
+  #x80fcfcfc #x80fdfdfd #x80d4d4d4 #x809c9c9c #x80c2c2c2 #x80c2c2c2 #x80cacaca #x80ffffff
+  #x80fefefe #x80ffffff #x80ffffff #x80ffffff #x80ffffff #x80fefefe #x80ffffff #x80fcfcfc
+  #x80ffffff #x80ffffff #x80ffffff #x80ffffff
+))

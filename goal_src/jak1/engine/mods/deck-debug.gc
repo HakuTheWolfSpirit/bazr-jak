@@ -89,6 +89,7 @@
 (defun-debug deck-debug-add-orb-magnet ((a object) (b object)) (deck-add-card! (card-action card-orb-magnet)) (the-as object #t))
 (defun-debug deck-debug-add-fast-walk ((a object) (b object)) (deck-add-card! (card-action card-fast-walk)) (the-as object #t))
 (defun-debug deck-debug-add-jump-boost ((a object) (b object)) (deck-add-card! (card-action card-jump-boost)) (the-as object #t))
+(defun-debug deck-debug-add-crouch ((a object) (b object)) (deck-add-card! (card-action card-crouch)) (the-as object #t))
 
 (defun-debug deck-debug-open-select ((arg0 object) (arg1 object))
   "Open the card selection screen."
@@ -183,6 +184,9 @@
 (defun-debug deck-debug-test-blue-eco-charge ((arg0 object) (arg1 object))
   (deck-debug-init-mono! (card-action card-blue-eco-charge)) (the-as object #t))
 
+(defun-debug deck-debug-test-crouch ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-crouch)) (the-as object #t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -200,6 +204,7 @@
     (debug-menu-append-item menu (new-dm-func "Crouch Uppercut" #f deck-debug-add-crouch-uppercut))
     (debug-menu-append-item menu (new-dm-func "Punch Uppercut" #f deck-debug-add-punch-uppercut))
     (debug-menu-append-item menu (new-dm-func "High Jump" #f deck-debug-add-high-jump))
+    (debug-menu-append-item menu (new-dm-func "Crouch" #f deck-debug-add-crouch))
     ;; speedrun tech
     (debug-menu-append-item menu (new-dm-func "Boosted Uppercut" #f deck-debug-add-boosted-uppercut))
     (debug-menu-append-item menu (new-dm-func "Launchpad Jump" #f deck-debug-add-launchpad-jump))
@@ -252,6 +257,7 @@
     (debug-menu-append-item menu (new-dm-func "255x Red Eco Pound" #f deck-debug-test-red-eco-ground-pound))
     (debug-menu-append-item menu (new-dm-func "255x Yellow Eco Shot" #f deck-debug-test-yellow-eco-shot))
     (debug-menu-append-item menu (new-dm-func "255x Blue Eco Charge" #f deck-debug-test-blue-eco-charge))
+    (debug-menu-append-item menu (new-dm-func "255x Crouch" #f deck-debug-test-crouch))
     (new-dm-submenu "Test Decks" menu)))
 
 (defun-debug debug-menu-make-deckbuilder-menu ((ctx debug-menu-context))

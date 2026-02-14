@@ -46,9 +46,11 @@
   ;; passives (25-27)
   (card-orb-magnet 25)
   (card-fast-walk 26)
-  (card-jump-boost 27))
+  (card-jump-boost 27)
+  ;; base movement cont. (28)
+  (card-crouch 28))
 
-(defconstant CARD-ACTION-COUNT 28)
+(defconstant CARD-ACTION-COUNT 29)
 (defconstant DECK-MAX-CARDS 200)
 (defconstant HAND-SIZE 4)
 
