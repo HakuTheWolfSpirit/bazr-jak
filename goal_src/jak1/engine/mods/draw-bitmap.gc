@@ -19,7 +19,7 @@
 ;;   pixel-size controls scaling: 1 = native, 2 = 2x, etc.
 ;;   Pixels are rendered as square regardless of display aspect ratio.
 ;;
-;;   Pixel format: #xAARRGGBB (alpha in high byte, 0x80 = full opacity with blending).
+;;   Pixel format: #xAABBGGRR (matches GOAL rgba struct; 0x80 alpha = full opacity).
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Bitmap renderer
