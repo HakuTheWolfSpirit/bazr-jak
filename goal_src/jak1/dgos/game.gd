@@ -376,6 +376,7 @@
   "card-img-quad-jump.o"
   "card-img-deckback.o"
   "card-img-wet-feet.o"
+  "card-img-heal.o"
   "deck-hud.o"
   "bitmap-test.o"
   ;; keep zoomer stuff loaded
