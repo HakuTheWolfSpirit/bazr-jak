@@ -2127,6 +2127,7 @@
  "mods/deck-execute.gc"
  "mods/deck-snowball.gc"
  "mods/deck-cannon.gc"
+ "mods/deck-bomb-rain.gc"
  "mods/deck-wet-feet.gc"
  "mods/deck-select.gc"
  "mods/draw-bitmap.gc"
@@ -2144,6 +2145,7 @@
  "mods/cards/img/card-img-dive-attack.gc"
  "mods/cards/img/card-img-orb-magnet.gc"
  "mods/cards/img/card-img-yellow-eco-shot.gc"
+ "mods/cards/img/card-img-bomb-rain.gc"
  "mods/deck-hud.gc"
  "mods/bitmap-test.gc"
 )

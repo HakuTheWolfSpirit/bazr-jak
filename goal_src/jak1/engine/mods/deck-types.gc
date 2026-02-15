@@ -53,9 +53,10 @@
   (card-explode 30)
   (card-snowball 31)
   (card-cannon 32)
-  (card-wet-feet 33))
+  (card-wet-feet 33)
+  (card-bomb-rain 34))
 
-(defconstant CARD-ACTION-COUNT 34)
+(defconstant CARD-ACTION-COUNT 35)
 (defconstant DECK-MAX-CARDS 200)
 (defconstant HAND-SIZE 4)
 

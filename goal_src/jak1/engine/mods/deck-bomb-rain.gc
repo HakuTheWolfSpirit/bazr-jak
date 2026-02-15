@@ -1,0 +1,47 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-bomb-rain.gc
+;; name in dgo: deck-bomb-rain
+;; dgos: GAME
+
+;; Bomb Rain passive card: bombs fall from the sky around Jak every ~1 second,
+;; exploding on ground impact with AoE damage (hits enemies AND Jak).
+;; Reuses deck-cannonball from deck-cannon.gc for the projectile + explosion.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Constants
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defconstant BOMB-RAIN-RADIUS 102400.0)   ;; spawn radius around Jak (~25m)
+(defconstant BOMB-RAIN-HEIGHT 163840.0)   ;; spawn height above Jak (~40m)
+(defconstant BOMB-RAIN-INTERVAL (seconds 1))  ;; time between bomb spawns
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; State
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *bomb-rain-last-spawn* (the time-frame 0))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Tick function (called every frame from deck-dispatch-buttons)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-bomb-rain-tick! ()
+  "Spawn a bomb above Jak at a random offset when the interval has elapsed."
+  (when (time-elapsed? *bomb-rain-last-spawn* BOMB-RAIN-INTERVAL)
+    (set! *bomb-rain-last-spawn* (current-time))
+    ;; random position within radius
+    (let ((angle (rand-vu-float-range 0.0 65536.0))
+          (dist  (rand-vu-float-range 0.0 BOMB-RAIN-RADIUS))
+          (pos   (new 'stack-no-clear 'vector))
+          (vel   (new 'stack-no-clear 'vector))
+          (jak-pos (target-pos 0)))
+      (set! (-> pos x) (+ (-> jak-pos x) (* dist (sin angle))))
+      (set! (-> pos y) (+ (-> jak-pos y) BOMB-RAIN-HEIGHT))
+      (set! (-> pos z) (+ (-> jak-pos z) (* dist (cos angle))))
+      (set! (-> pos w) 1.0)
+      ;; zero velocity — gravity handles the fall
+      (set-vector! vel 0.0 0.0 0.0 1.0)
+      (spawn-deck-cannonball pos vel)))
+  (none))

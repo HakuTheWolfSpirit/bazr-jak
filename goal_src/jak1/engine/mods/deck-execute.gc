@@ -13,6 +13,7 @@
 (define-extern target-deck-snowball (state target))
 (define-extern target-deck-cannon (state target))
 (define-extern target-deck-wet-feet-stance (state target))
+(define-extern deck-bomb-rain-tick! (function none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Auto-chain flags
@@ -512,6 +513,10 @@
   (set! *deck-orb-magnet-active*
         (and (-> *deck* passive-active)
              (= (-> *deck* passive action) (card-action card-orb-magnet))))
+  ;; Bomb rain passive: spawn falling bombs around Jak
+  (when (and (-> *deck* passive-active)
+             (= (-> *deck* passive action) (card-action card-bomb-rain)))
+    (deck-bomb-rain-tick!))
   ;; Clear auto-chain flags on ground (only valid during air/duck states)
   (set! *deck-auto-double-jump* #f)
   (set! *deck-auto-flop* #f)

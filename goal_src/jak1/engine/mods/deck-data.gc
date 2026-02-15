@@ -55,6 +55,8 @@
     (new 'static 'card-def :action (card-action card-snowball)        :passive 0 :trash 0 :base-charges 1  :shop-cost 25 :name "Snowball"        :short-name "SNBL")
     (new 'static 'card-def :action (card-action card-cannon)         :passive 0 :trash 0 :base-charges 3  :shop-cost 25 :name "Cannon"          :short-name "CANN")
     (new 'static 'card-def :action (card-action card-wet-feet)       :passive 0 :trash 0 :base-charges 5  :shop-cost 15 :name "Wet Feet"        :short-name "WFET")
+    ;; --- passives cont. (34) ---
+    (new 'static 'card-def :action (card-action card-bomb-rain)      :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Bomb Rain"       :short-name "BRAI")
     ))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

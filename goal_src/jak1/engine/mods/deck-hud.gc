@@ -256,6 +256,8 @@
         (cond
           ((= action (card-action card-orb-magnet))
            (draw-bitmap buf (the (pointer uint32) *card-img-orb-magnet*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
+          ((= action (card-action card-bomb-rain))
+           (draw-bitmap buf (the (pointer uint32) *card-img-bomb-rain*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
           (else
            (card-bmp-fill! (deck-hud-card-color action))
            (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y HUD-CARD-W)

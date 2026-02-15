@@ -363,6 +363,7 @@
   "deck-execute.o"
   "deck-snowball.o"
   "deck-cannon.o"
+  "deck-bomb-rain.o"
   "deck-wet-feet.o"
   "deck-select.o"
   "draw-bitmap.o"
@@ -380,6 +381,7 @@
   "card-img-dive-attack.o"
   "card-img-orb-magnet.o"
   "card-img-yellow-eco-shot.o"
+  "card-img-bomb-rain.o"
   "deck-hud.o"
   "bitmap-test.o"
   ;; keep zoomer stuff loaded

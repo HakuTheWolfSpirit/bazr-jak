@@ -95,6 +95,7 @@
 (defun-debug deck-debug-add-damage-boost ((a object) (b object)) (deck-add-card! (card-action card-damage-boost)) (the-as object #t))
 (defun-debug deck-debug-add-cannon ((a object) (b object)) (deck-add-card! (card-action card-cannon)) (the-as object #t))
 (defun-debug deck-debug-add-wet-feet ((a object) (b object)) (deck-add-card! (card-action card-wet-feet)) (the-as object #t))
+(defun-debug deck-debug-add-bomb-rain ((a object) (b object)) (deck-add-card! (card-action card-bomb-rain)) (the-as object #t))
 
 (defun-debug deck-debug-open-select ((arg0 object) (arg1 object))
   "Open the card selection screen."
@@ -207,6 +208,9 @@
 (defun-debug deck-debug-test-wet-feet ((arg0 object) (arg1 object))
   (deck-debug-init-mono! (card-action card-wet-feet)) (the-as object #t))
 
+(defun-debug deck-debug-test-bomb-rain ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-bomb-rain)) (the-as object #t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -215,6 +219,7 @@
   (let ((menu (new 'debug 'debug-menu ctx "Add Card")))
     (debug-menu-append-item menu (new-dm-func "Blue Eco Charge" #f deck-debug-add-blue-eco-charge))
     (debug-menu-append-item menu (new-dm-func "Blue Eco Full" #f deck-debug-add-blue-eco-full))
+    (debug-menu-append-item menu (new-dm-func "Bomb Rain" #f deck-debug-add-bomb-rain))
     (debug-menu-append-item menu (new-dm-func "Boosted Uppercut" #f deck-debug-add-boosted-uppercut))
     (debug-menu-append-item menu (new-dm-func "Cannon" #f deck-debug-add-cannon))
     (debug-menu-append-item menu (new-dm-func "Crouch" #f deck-debug-add-crouch))
@@ -261,6 +266,7 @@
 (defun-debug debug-menu-make-test-decks-menu ((ctx debug-menu-context))
   (let ((menu (new 'debug 'debug-menu ctx "Test Decks")))
     (debug-menu-append-item menu (new-dm-func "255x Blue Eco Charge" #f deck-debug-test-blue-eco-charge))
+    (debug-menu-append-item menu (new-dm-func "255x Bomb Rain" #f deck-debug-test-bomb-rain))
     (debug-menu-append-item menu (new-dm-func "255x Boosted Uppercut" #f deck-debug-test-boosted-uppercut))
     (debug-menu-append-item menu (new-dm-func "255x Cannon" #f deck-debug-test-cannon))
     (debug-menu-append-item menu (new-dm-func "255x Crouch" #f deck-debug-test-crouch))
