@@ -10,6 +10,7 @@
 (define-extern deck-should-block-input? (function symbol))
 (define-extern deck-try-goggles-yellow-shot (function symbol :behavior target))
 (define-extern *deck-auto-air-kick* symbol)
+(define-extern *deck-yellow-attack* symbol)
 
 ;; DECOMP BEGINS
 
@@ -932,7 +933,7 @@
         (let ((s5-2 (vector-z-quaternion! (new 'stack-no-clear 'vector) (-> self control quat))))
           (set! (-> s5-2 y) 0.0)
           (vector-normalize! s5-2 (-> *TARGET-bank* yellow-projectile-speed))
-          (when (and (= (-> self fact eco-type) (pickup-type eco-yellow)) (>= (-> self fact eco-level) 1.0))
+          (when (or (and (= (-> self fact eco-type) (pickup-type eco-yellow)) (>= (-> self fact eco-level) 1.0)) *deck-yellow-attack*)
             (let ((gp-1 (get-process *default-dead-pool* projectile-yellow #x4000)))
               (set! gp-0
                     (ppointer->handle (when gp-1

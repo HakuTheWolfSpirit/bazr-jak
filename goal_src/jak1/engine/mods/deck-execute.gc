@@ -29,6 +29,8 @@
 (define *deck-auto-air-attack* #f)
 (define *deck-auto-yellow-blast* #f)
 (define *deck-auto-air-kick* #f)
+(define *deck-red-attack* #f)
+(define *deck-yellow-attack* #f)
 (define *deck-duck-active-slot* -1)
 (define *deck-jump-active-slot* -1)
 (define *deck-attack-active-slot* -1)
@@ -342,10 +344,7 @@
       (when (deck-physics-allow-attack?)
         (deck-use-charge! slot)
         (set! *deck-attack-active-slot* slot)
-        (set! (-> *target* fact eco-type) (pickup-type eco-red))
-        (set! (-> *target* fact eco-level) 1.0)
-        (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
-        (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 1)))
+        (set! *deck-red-attack* #t)
         (go target-running-attack))
       (return 0))
 
@@ -354,10 +353,7 @@
       (when (deck-physics-allow-kick?)
         (deck-use-charge! slot)
         (set! *deck-attack-active-slot* slot)
-        (set! (-> *target* fact eco-type) (pickup-type eco-red))
-        (set! (-> *target* fact eco-level) 1.0)
-        (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
-        (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 1)))
+        (set! *deck-red-attack* #t)
         (if airborne (go target-attack-air #f) (go target-attack)))
       (return 0))
 
@@ -368,10 +364,7 @@
         (deck-use-charge! slot)
         (set! *deck-jump-active-slot* slot)
         (set! *deck-auto-flop* #t)
-        (set! (-> *target* fact eco-type) (pickup-type eco-red))
-        (set! (-> *target* fact eco-level) 1.0)
-        (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
-        (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 3)))
+        (set! *deck-red-attack* #t)
         (go target-jump
             (deck-boost-height (-> *TARGET-bank* jump-height-min))
             (deck-boost-height (-> *TARGET-bank* jump-height-max))
@@ -392,15 +385,10 @@
       (return 0))
 
     ;; === YELLOW ECO SHOT (fire one yellow eco projectile) ===
-    ;; Set eco fields directly (no pickup-collectable!) so eco bar doesn't fill.
-    ;; Short timeout ensures eco clears after the shot animation finishes.
     (when (= action (card-action card-yellow-eco-shot))
       (when (deck-physics-allow-attack?)
         (deck-use-charge! slot)
-        (set! (-> *target* fact eco-type) (pickup-type eco-yellow))
-        (set! (-> *target* fact eco-level) 1.0)
-        (set! (-> *target* fact eco-pickup-time) (-> *display* game-frame-counter))
-        (set! (-> *target* fact eco-timeout) (the-as seconds (seconds 1)))
+        (set! *deck-yellow-attack* #t)
         (if airborne (go target-yellow-jump-blast) (go target-yellow-blast)))
       (return 0))
 
@@ -533,6 +521,8 @@
   (set! *deck-auto-air-attack* #f)
   (set! *deck-auto-yellow-blast* #f)
   (set! *deck-auto-air-kick* #f)
+  (set! *deck-red-attack* #f)
+  (set! *deck-yellow-attack* #f)
   (set! *deck-duck-active-slot* -1)
   (set! *deck-jump-active-slot* -1)
   (set! *deck-attack-active-slot* -1)
