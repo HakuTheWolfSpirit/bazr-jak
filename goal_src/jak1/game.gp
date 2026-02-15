@@ -2141,6 +2141,7 @@
  "mods/cards/img/card-img-deckback.gc"
  "mods/cards/img/card-img-wet-feet.gc"
  "mods/cards/img/card-img-heal.gc"
+ "mods/cards/img/card-img-dive-attack.gc"
  "mods/deck-hud.gc"
  "mods/bitmap-test.gc"
 )
