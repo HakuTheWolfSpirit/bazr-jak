@@ -2146,6 +2146,7 @@
  "mods/cards/img/card-img-orb-magnet.gc"
  "mods/cards/img/card-img-yellow-eco-shot.gc"
  "mods/cards/img/card-img-bomb-rain.gc"
+ "mods/cards/img/card-img-gorilla-glue.gc"
  "mods/deck-hud.gc"
  "mods/bitmap-test.gc"
 )

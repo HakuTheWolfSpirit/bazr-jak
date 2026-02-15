@@ -513,6 +513,13 @@
   (set! *deck-orb-magnet-active*
         (and (-> *deck* passive-active)
              (= (-> *deck* passive action) (card-action card-orb-magnet))))
+  ;; Gorilla glue passive: update flag + override surface to prevent slope sliding
+  (set! *deck-gorilla-glue-active*
+        (and *deckbuilder-enabled*
+             (-> *deck* passive-active)
+             (= (-> *deck* passive action) (card-action card-gorilla-glue))))
+  (when *deck-gorilla-glue-active*
+    (set! (-> self control unknown-surface00) *deck-gorilla-glue-mods*))
   ;; Bomb rain passive: spawn falling bombs around Jak
   (when (and (-> *deck* passive-active)
              (= (-> *deck* passive action) (card-action card-bomb-rain)))

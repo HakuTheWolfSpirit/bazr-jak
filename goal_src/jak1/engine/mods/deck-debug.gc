@@ -96,6 +96,7 @@
 (defun-debug deck-debug-add-cannon ((a object) (b object)) (deck-add-card! (card-action card-cannon)) (the-as object #t))
 (defun-debug deck-debug-add-wet-feet ((a object) (b object)) (deck-add-card! (card-action card-wet-feet)) (the-as object #t))
 (defun-debug deck-debug-add-bomb-rain ((a object) (b object)) (deck-add-card! (card-action card-bomb-rain)) (the-as object #t))
+(defun-debug deck-debug-add-gorilla-glue ((a object) (b object)) (deck-add-card! (card-action card-gorilla-glue)) (the-as object #t))
 
 (defun-debug deck-debug-open-select ((arg0 object) (arg1 object))
   "Open the card selection screen."
@@ -211,6 +212,9 @@
 (defun-debug deck-debug-test-bomb-rain ((arg0 object) (arg1 object))
   (deck-debug-init-mono! (card-action card-bomb-rain)) (the-as object #t))
 
+(defun-debug deck-debug-test-gorilla-glue ((arg0 object) (arg1 object))
+  (deck-debug-init-mono! (card-action card-gorilla-glue)) (the-as object #t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -231,6 +235,7 @@
     (debug-menu-append-item menu (new-dm-func "Eco Pill" #f deck-debug-add-green-eco-pill))
     (debug-menu-append-item menu (new-dm-func "Explode" #f deck-debug-add-explode))
     (debug-menu-append-item menu (new-dm-func "Fast Walk" #f deck-debug-add-fast-walk))
+    (debug-menu-append-item menu (new-dm-func "Gorilla Glue" #f deck-debug-add-gorilla-glue))
     (debug-menu-append-item menu (new-dm-func "Green Eco Heal" #f deck-debug-add-green-eco-consume))
     (debug-menu-append-item menu (new-dm-func "High Jump" #f deck-debug-add-high-jump))
     (debug-menu-append-item menu (new-dm-func "Ice" #f deck-debug-add-ice))
@@ -275,6 +280,7 @@
     (debug-menu-append-item menu (new-dm-func "255x Dive" #f deck-debug-test-dive))
     (debug-menu-append-item menu (new-dm-func "255x Double Jump" #f deck-debug-test-double-jump))
     (debug-menu-append-item menu (new-dm-func "255x Explode" #f deck-debug-test-explode))
+    (debug-menu-append-item menu (new-dm-func "255x Gorilla Glue" #f deck-debug-test-gorilla-glue))
     (debug-menu-append-item menu (new-dm-func "255x High Jump" #f deck-debug-test-high-jump))
     (debug-menu-append-item menu (new-dm-func "255x Jump" #f deck-debug-test-jump))
     (debug-menu-append-item menu (new-dm-func "255x Launchpad Jump" #f deck-debug-test-launchpad-jump))

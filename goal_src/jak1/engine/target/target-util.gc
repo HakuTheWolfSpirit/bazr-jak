@@ -9,6 +9,7 @@
 
 ;; og:preserve-this - Deckbuilder mod: forward-declare input gate
 (define-extern deck-should-block-input? (function symbol))
+(define-extern *deck-gorilla-glue-active* symbol)
 
 ;; DECOMP BEGINS
 
@@ -597,6 +598,8 @@
   (none))
 
 (defbehavior slide-down-test target ()
+  ;; og:preserve-this - Deckbuilder mod: gorilla glue passive prevents slope sliding
+  (when *deck-gorilla-glue-active* (return 0))
   (if (and (not (logtest? (-> self control status) (cshape-moving-flags onsurf csmf07)))
            (time-elapsed? (-> self control unknown-dword11) (-> *TARGET-bank* ground-timeout))
            (logtest? (-> self control status) (cshape-moving-flags tsurf))

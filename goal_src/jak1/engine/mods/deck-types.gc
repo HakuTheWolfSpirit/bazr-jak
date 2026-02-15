@@ -54,9 +54,10 @@
   (card-snowball 31)
   (card-cannon 32)
   (card-wet-feet 33)
-  (card-bomb-rain 34))
+  (card-bomb-rain 34)
+  (card-gorilla-glue 35))
 
-(defconstant CARD-ACTION-COUNT 35)
+(defconstant CARD-ACTION-COUNT 36)
 (defconstant DECK-MAX-CARDS 200)
 (defconstant HAND-SIZE 4)
 

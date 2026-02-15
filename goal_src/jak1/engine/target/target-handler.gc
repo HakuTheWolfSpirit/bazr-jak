@@ -4,6 +4,9 @@
 (require "engine/target/logic-target.gc")
 (define-extern target-powerup-effect (function symbol none :behavior target))
 
+;; og:preserve-this - Deckbuilder mod: gorilla glue blocks tube slides
+(define-extern *deck-gorilla-glue-active* symbol)
+
 ;; DECOMP BEGINS
 
 (defbehavior target-generic-event-handler target ((arg0 process) (arg1 int) (arg2 symbol) (arg3 event-message-block))
@@ -511,8 +514,10 @@
        (('flut) (go target-flut-start (process->handle (the-as process (-> arg3 param 1)))))
        (('snowball) (go target-snowball-start (process->handle (the-as process (-> arg3 param 1)))))
        (('tube)
+        ;; og:preserve-this - Deckbuilder mod: gorilla glue blocks tube slides
         (if (and (logtest? (-> self control status) (cshape-moving-flags onsurf))
-                 (not (logtest? (-> self water flags) (water-flags wt09))))
+                 (not (logtest? (-> self water flags) (water-flags wt09)))
+                 (not *deck-gorilla-glue-active*))
           (go target-tube-start (process->handle (the-as process (-> arg3 param 1))))))
        (('periscope)
         (if (logtest? (-> self control status) (cshape-moving-flags onsurf))
