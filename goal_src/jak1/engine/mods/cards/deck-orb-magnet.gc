@@ -1,0 +1,12 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-orb-magnet.gc
+;; name in dgo: deck-orb-magnet
+;; dgos: GAME
+
+;; Config for the Orb Magnet passive card.
+;; Set to #t by deck-dispatch-buttons when orb-magnet passive is equipped.
+;; Checked by money wait state in collectables.gc (via define-extern).
+
+(define *deck-orb-magnet-active* #f)

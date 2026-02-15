@@ -5,103 +5,14 @@
 ;; name in dgo: deck-config
 ;; dgos: GAME
 
-;; Tunable gameplay constants for the Deckbuilder mod.
-;; Card data (charges, names, costs) lives in *card-db* (deck-data.gc).
-;; This file holds execution parameters, timers, and shop config.
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Execution parameters
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-boosted-uppercut-height-factor* 1.4)   ;; vertical boost (1.0 = normal uppercut height)
-(define *deck-boosted-uppercut-forward-vel* 276480.0) ;; boosted forward velocity for flat ground
-(define *deck-launchpad-jump-height* 163840.0)  ;; same as vanilla launch pad default (meters 40)
-(define *deck-jump-boost-factor* 1.15)           ;; jump-boost passive: 15% higher jumps
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Ice card surface mods
-;; Replaces *walk-mods* as unknown-surface00 while ice timer is active.
-;; Values are multiplied with the ground pat-surface (usually stone) via surface-mult!.
-;; Tuned to match the feel of the vanilla *ice-surface* ground type.
-;;
-;; Reference (vanilla ice ground): seek0 24576, fric 23756.8, nonlin-fric-dist 4091904
-;; Reference (stone ground):       seek0 153600, fric 153600, nonlin-fric-dist 5120
-;; So base multipliers: seek ~0.16, fric ~0.155, nonlin-fric-dist ~800
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-ice-walk-mods*
-  (new 'static
-       'surface
-       :name 'deck-ice
-       :turnv 65536.0              ;; half of normal (131072) — matches ice turnv 0.5
-       :turnvv 524288.0            ;; normal (stone turnvv is 1.0)
-       :tiltv 65536.0
-       :tiltvv 131072.0
-       :transv-max 61440.0         ;; 1.5x normal (40960) — ice lets speed build up
-       :target-speed 61440.0
-       :seek0 0.16                 ;; 16% — matches ice seek (24576 / 153600)
-       :seek90 0.16                ;; same in all directions (ice has uniform seek)
-       :seek180 0.096              ;; stone seek180 is 256000, so 24576/256000 = 0.096
-       :fric 0.155                 ;; matches ice fric (23756.8 / 153600)
-       :nonlin-fric-dist 800.0     ;; huge slide distance (4091904 / 5120)
-       :slip-factor 0.7            ;; matches vanilla ice
-       :slide-factor 1.0
-       :slope-up-factor 1.0
-       :slope-down-factor 1.0
-       :slope-slip-angle 16384.0   ;; matches vanilla ice — slips on gentle slopes
-       :impact-fric 1.0
-       :bend-factor 1.0
-       :bend-speed 4.0             ;; matches vanilla ice
-       :alignv 1.0
-       :slope-up-traction 1.0
-       :align-speed 1.0
-       :flags (surface-flags no-turn-around no-rotate-toward-transv)))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Fast walk passive surface mods
-;; Same as *walk-mods* but with 30% higher movement speed.
-;; Applied as unknown-surface00 when fast-walk passive is equipped.
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-fast-walk-mods*
-  (new 'static
-       'surface
-       :name 'deck-fast
-       :turnv 131072.0
-       :turnvv 524288.0
-       :tiltv 65536.0
-       :tiltvv 131072.0
-       :transv-max 53248.0       ;; 40960 * 1.3 = 53248 (30% faster)
-       :target-speed 53248.0
-       :seek0 1.0
-       :seek90 1.0
-       :seek180 1.0
-       :fric 1.0
-       :nonlin-fric-dist 1.0
-       :slip-factor 1.0
-       :slide-factor 1.0
-       :slope-up-factor 1.0
-       :slope-down-factor 1.0
-       :slope-slip-angle 1.0
-       :impact-fric 1.0
-       :bend-factor 1.0
-       :bend-speed 1.0
-       :alignv 1.0
-       :slope-up-traction 1.0
-       :align-speed 1.0
-       :flags (surface-flags allow-look-around)))
+;; System-level config for the Deckbuilder mod.
+;; Card-specific config lives in per-card files under mods/cards/.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Timers
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(define *deck-ice-timer* (seconds 5))        ;; ice slippery duration
 (define *deck-fly-tick* (seconds 1))         ;; 1 charge per this duration
-(define *deck-wet-feet-active* #f)            ;; #t when standing plane is armed
-(define *deck-wet-feet-y* (the float 0))      ;; Y = last ground position (updated while grounded)
-(define *deck-wet-feet-y-set* #f)             ;; #t once Y has been recorded
-(define *deck-wet-feet-fall-dist* (meters 2)) ;; standing plane = ground Y minus this
-(define *deck-wet-feet-stand-dur* (seconds 1)) ;; how long Jak stands on the plane
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Shop pricing
@@ -118,103 +29,8 @@
 (define *deck-shop-stock-count* 6)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Despair trap language swap state
-;; Globals to avoid changing deck-state struct layout.
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *despair-old-lang* -1)            ;; language to restore (-1 = no restore pending)
-(define *despair-lang-restore* (the time-frame 0))  ;; frame to restore at
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Selection screen state
 ;; Defined here so all deck files can see it.
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define *deck-select-active* #f)
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Orb magnet passive state
-;; Set to #t by deck-dispatch-buttons when orb-magnet passive is equipped.
-;; Checked by money wait state in collectables.gc (via define-extern).
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-orb-magnet-active* #f)
-(define *deck-gorilla-glue-active* #f)
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Gorilla glue passive surface mods
-;; Same as *walk-mods* but with slip-factor and slope-down-factor zeroed
-;; to prevent physics-based slope sliding. slide-factor also zeroed.
-;; Applied as unknown-surface00 when gorilla-glue passive is equipped.
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-gorilla-glue-mods*
-  (new 'static
-       'surface
-       :name 'deck-glue
-       :turnv 131072.0
-       :turnvv 524288.0
-       :tiltv 65536.0
-       :tiltvv 131072.0
-       :transv-max 40960.0
-       :target-speed 40960.0
-       :seek0 1.0
-       :seek90 1.0
-       :seek180 1.0
-       :fric 1.0
-       :nonlin-fric-dist 1.0
-       :slip-factor 0.0           ;; no gravity-based slope acceleration
-       :slide-factor 0.0          ;; no lateral slide on contact
-       :slope-up-factor 1.0
-       :slope-down-factor 0.0     ;; no downhill velocity boost
-       :slope-slip-angle 1.0
-       :impact-fric 1.0
-       :bend-factor 1.0
-       :bend-speed 1.0
-       :alignv 1.0
-       :slope-up-traction 1.0
-       :align-speed 1.0
-       :flags (surface-flags allow-look-around)))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Damage boost card launch config
-;; Instant self-damage + directional launch (like walking into spikes).
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-damage-boost-shove-up* (meters 12))    ;; vertical launch strength
-(define *deck-damage-boost-shove-back* (meters 3))   ;; forward push strength
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Snowball card config
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-snowball-speed* 92160.0)   ;; auto-roll forward speed (2.25x walk)
-
-(define *deck-snowball-mods*
-  (new 'static
-       'surface
-       :name 'deck-snowball
-       :turnv 16384.0              ;; 1/8 of normal (131072) — very heavy steering
-       :turnvv 262144.0            ;; half normal angular acceleration — sluggish turn ramp
-       :tiltv 65536.0
-       :tiltvv 131072.0
-       :transv-max 122880.0        ;; 3x walk speed cap
-       :target-speed 122880.0
-       :seek0 1.0
-       :seek90 1.0
-       :seek180 0.5                ;; resist backward deceleration
-       :fric 0.3                   ;; low friction — rolling momentum
-       :nonlin-fric-dist 1.0
-       :slip-factor 1.0
-       :slide-factor 1.0
-       :slope-up-factor 0.25       ;; slows uphill (heavy ball)
-       :slope-down-factor 1.5      ;; accelerates downhill
-       :slope-slip-angle 1.0
-       :impact-fric 1.0
-       :bend-factor 1.0
-       :bend-speed 1.0
-       :alignv 1.0
-       :slope-up-traction 1.0
-       :align-speed 1.0
-       :mode 'attack
-       :flags (surface-flags attacking)))

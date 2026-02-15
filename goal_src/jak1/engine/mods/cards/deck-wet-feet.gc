@@ -10,6 +10,16 @@
 ;; When Jak falls past that height, he stands on it for 1 second,
 ;; allowing card recast (jump, punch, etc.) before resuming the fall.
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Config
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-wet-feet-active* #f)            ;; #t when standing plane is armed
+(define *deck-wet-feet-y* (the float 0))      ;; Y = last ground position (updated while grounded)
+(define *deck-wet-feet-y-set* #f)             ;; #t once Y has been recorded
+(define *deck-wet-feet-fall-dist* (meters 2)) ;; standing plane = ground Y minus this
+(define *deck-wet-feet-stand-dur* (seconds 1)) ;; how long Jak stands on the plane
+
 ;; Forward declarations (these compile after this file)
 (define-extern deck-dispatch-buttons (function none :behavior target))
 (define-extern deck-should-block-input? (function symbol))

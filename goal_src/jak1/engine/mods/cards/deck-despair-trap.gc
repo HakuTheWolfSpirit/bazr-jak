@@ -1,0 +1,12 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-despair-trap.gc
+;; name in dgo: deck-despair-trap
+;; dgos: GAME
+
+;; Config for the Despair Trap trash card.
+;; Language swap state globals (avoid changing deck-state struct layout).
+
+(define *despair-old-lang* -1)            ;; language to restore (-1 = no restore pending)
+(define *despair-lang-restore* (the time-frame 0))  ;; frame to restore at

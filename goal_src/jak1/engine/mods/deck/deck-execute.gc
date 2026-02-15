@@ -9,11 +9,28 @@
 ;; Each card auto-executes its full move sequence (no multi-press combos).
 ;; Supports "any card in any slot" design.
 
-;; Forward declarations: states defined in files that compile after this one
+;; Forward declarations: states/globals defined in card files that compile after this one
 (define-extern target-deck-snowball (state target))
 (define-extern target-deck-cannon (state target))
 (define-extern target-deck-wet-feet-stance (state target))
 (define-extern deck-bomb-rain-tick! (function none))
+
+;; Card config globals (defined in per-card files in mods/cards/)
+(define-extern *deck-ice-walk-mods* surface)
+(define-extern *deck-ice-timer* time-frame)
+(define-extern *deck-fast-walk-mods* surface)
+(define-extern *deck-gorilla-glue-active* symbol)
+(define-extern *deck-gorilla-glue-mods* surface)
+(define-extern *deck-orb-magnet-active* symbol)
+(define-extern *deck-damage-boost-shove-up* float)
+(define-extern *deck-damage-boost-shove-back* float)
+(define-extern *despair-old-lang* int)
+(define-extern *despair-lang-restore* time-frame)
+(define-extern *deck-launchpad-jump-height* float)
+(define-extern *deck-jump-boost-factor* float)
+(define-extern *deck-wet-feet-active* symbol)
+(define-extern *deck-wet-feet-y* float)
+(define-extern *deck-wet-feet-y-set* symbol)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Auto-chain flags

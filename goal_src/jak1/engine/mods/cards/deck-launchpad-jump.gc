@@ -1,0 +1,10 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-launchpad-jump.gc
+;; name in dgo: deck-launchpad-jump
+;; dgos: GAME
+
+;; Config for the Launchpad Jump card.
+
+(define *deck-launchpad-jump-height* 163840.0)  ;; same as vanilla launch pad default (meters 40)

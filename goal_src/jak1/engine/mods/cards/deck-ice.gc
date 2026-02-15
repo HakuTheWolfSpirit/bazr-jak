@@ -1,0 +1,45 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-ice.gc
+;; name in dgo: deck-ice
+;; dgos: GAME
+
+;; Config for the Ice trash card.
+;; Replaces *walk-mods* as unknown-surface00 while ice timer is active.
+;; Values are multiplied with the ground pat-surface (usually stone) via surface-mult!.
+;; Tuned to match the feel of the vanilla *ice-surface* ground type.
+;;
+;; Reference (vanilla ice ground): seek0 24576, fric 23756.8, nonlin-fric-dist 4091904
+;; Reference (stone ground):       seek0 153600, fric 153600, nonlin-fric-dist 5120
+;; So base multipliers: seek ~0.16, fric ~0.155, nonlin-fric-dist ~800
+
+(define *deck-ice-timer* (seconds 5))        ;; ice slippery duration
+
+(define *deck-ice-walk-mods*
+  (new 'static
+       'surface
+       :name 'deck-ice
+       :turnv 65536.0              ;; half of normal (131072) — matches ice turnv 0.5
+       :turnvv 524288.0            ;; normal (stone turnvv is 1.0)
+       :tiltv 65536.0
+       :tiltvv 131072.0
+       :transv-max 61440.0         ;; 1.5x normal (40960) — ice lets speed build up
+       :target-speed 61440.0
+       :seek0 0.16                 ;; 16% — matches ice seek (24576 / 153600)
+       :seek90 0.16                ;; same in all directions (ice has uniform seek)
+       :seek180 0.096              ;; stone seek180 is 256000, so 24576/256000 = 0.096
+       :fric 0.155                 ;; matches ice fric (23756.8 / 153600)
+       :nonlin-fric-dist 800.0     ;; huge slide distance (4091904 / 5120)
+       :slip-factor 0.7            ;; matches vanilla ice
+       :slide-factor 1.0
+       :slope-up-factor 1.0
+       :slope-down-factor 1.0
+       :slope-slip-angle 16384.0   ;; matches vanilla ice — slips on gentle slopes
+       :impact-fric 1.0
+       :bend-factor 1.0
+       :bend-speed 4.0             ;; matches vanilla ice
+       :alignv 1.0
+       :slope-up-traction 1.0
+       :align-speed 1.0
+       :flags (surface-flags no-turn-around no-rotate-toward-transv)))

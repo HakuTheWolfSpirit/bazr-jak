@@ -1,0 +1,10 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-jump-boost.gc
+;; name in dgo: deck-jump-boost
+;; dgos: GAME
+
+;; Config for the Jump Boost passive card.
+
+(define *deck-jump-boost-factor* 1.15)           ;; 15% higher jumps
