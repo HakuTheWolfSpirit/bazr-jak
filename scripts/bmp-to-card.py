@@ -12,7 +12,7 @@ Examples:
     python scripts/bmp-to-card.py custom_assets/jak1/img/JAK_JUMPCARD.bmp jump
     python scripts/bmp-to-card.py custom_assets/jak1/img/DOUBJUMP.bmp double-jump --width 56 --height 86
 
-Output goes to: goal_src/jak1/engine/mods/cards/img/card-img-<card-name>.gc
+Output goes to: goal_src/jak1/engine/mods/hud/img/card-img-<card-name>.gc
 The GOAL symbol will be: *card-img-<card-name>*
 """
 
@@ -29,7 +29,7 @@ except ImportError:
 
 # Project root is one level up from scripts/
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = PROJECT_ROOT / "goal_src" / "jak1" / "engine" / "mods" / "cards" / "img"
+OUT_DIR = PROJECT_ROOT / "goal_src" / "jak1" / "engine" / "mods" / "hud" / "img"
 
 DEFAULT_WIDTH = 28
 DEFAULT_HEIGHT = 43
@@ -105,7 +105,7 @@ def main():
     print()
     print("Don't forget to register in the build system:")
     print(f'  game.gd:  "{f"card-img-{args.name}"}.o"')
-    print(f'  game.gp:  "mods/cards/img/card-img-{args.name}.gc"')
+    print(f'  game.gp:  "mods/hud/img/card-img-{args.name}.gc"')
 
 
 if __name__ == "__main__":

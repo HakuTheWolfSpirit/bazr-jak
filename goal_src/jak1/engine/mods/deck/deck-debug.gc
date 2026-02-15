@@ -1,0 +1,80 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-debug.gc
+;; name in dgo: deck-debug
+;; dgos: GAME
+
+;; Debug menu entries for the Deckbuilder mod.
+(declare-file (debug))
+
+;; forward declaration (deck-select.gc compiles after this file)
+(define-extern deck-select-open! (function none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Debug menu callback functions
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug deck-debug-init-empty ((arg0 object) (arg1 object))
+  "Init an empty deck for testing."
+  (deck-init-empty! (the uint 12345))
+  (the-as object #t))
+
+(defun-debug deck-debug-print ((arg0 object) (arg1 object))
+  "Print the current deck state."
+  (deck-print-state)
+  (the-as object #t))
+
+(defun-debug deck-debug-add-random ((arg0 object) (arg1 object))
+  "Add a random weighted card to the deck."
+  (deck-add-card! (card-random))
+  (the-as object #t))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Generic callbacks
+;; The debug menu passes the card-action enum value as arg0 (id field).
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug deck-debug-add-card-generic ((action object) (msg object))
+  "Add one copy of the given card to the deck. arg0 = card-action enum value."
+  (deck-add-card! (the card-action action))
+  (the-as object #t))
+
+(defun-debug deck-debug-open-select ((arg0 object) (arg1 object))
+  "Open the card selection screen."
+  (deck-select-open!)
+  (the-as object #t))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Build debug menu
+;; Menus are auto-generated from *card-db* — no per-card boilerplate needed.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun-debug debug-menu-make-add-card-menu ((ctx debug-menu-context))
+  (let ((menu (new 'debug 'debug-menu ctx "Add Card")))
+    (dotimes (i CARD-ACTION-COUNT)
+      (when (!= i 0)
+        (debug-menu-append-item menu
+          (new-dm-func (card-get-name (the card-action i))
+                       i deck-debug-add-card-generic))))
+    (debug-menu-append-item menu (new-dm-func "--- Random ---" #f deck-debug-add-random))
+    (new-dm-submenu "Add Card" menu)))
+
+(defun-debug debug-menu-make-deckbuilder-menu ((ctx debug-menu-context))
+  (let ((deck-menu (new 'debug 'debug-menu ctx "Deckbuilder")))
+    ;; enable/disable toggle
+    (debug-menu-append-item deck-menu (new-dm-bool "Enabled?" *deckbuilder-enabled* dm-boolean-toggle-pick-func))
+    ;; init empty deck for testing
+    (debug-menu-append-item deck-menu (new-dm-func "Init Empty" #f deck-debug-init-empty))
+    ;; deck operations
+    (debug-menu-append-item deck-menu (new-dm-func "Print Deck" #f deck-debug-print))
+    (debug-menu-append-item deck-menu (debug-menu-make-add-card-menu ctx))
+    ;; card selection screen
+    (debug-menu-append-item deck-menu (new-dm-func "Card Select Screen" #f deck-debug-open-select))
+    ;; return as submenu item
+    (new-dm-submenu "Deckbuilder" deck-menu)))
+
+;; Append to root debug menu
+(when (-> *debug-menu-context* root-menu)
+  (debug-menu-append-item (-> *debug-menu-context* root-menu)
+                          (debug-menu-make-deckbuilder-menu *debug-menu-context*)))

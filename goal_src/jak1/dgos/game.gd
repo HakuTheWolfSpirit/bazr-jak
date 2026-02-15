@@ -384,7 +384,6 @@
   "card-img-bomb-rain.o"
   "card-img-gorilla-glue.o"
   "deck-hud.o"
-  "bitmap-test.o"
   ;; keep zoomer stuff loaded
   "target-racer-h.o"
   "racer-part.o"

@@ -1,0 +1,114 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-data.gc
+;; name in dgo: deck-data
+;; dgos: GAME
+
+;; Static card database and starter deck presets for the Deckbuilder mod.
+;; All card properties live in *card-db*, indexed by card-action enum value.
+;; To add a new card: add enum value in deck-types.gc, add entry here.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Card database
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *card-db*
+  (new 'static 'inline-array card-def CARD-ACTION-COUNT
+    ;; 0: card-none (placeholder for empty/invalid)
+    (new 'static 'card-def :action (card-action card-none)              :passive 0 :trash 0 :base-charges 0  :shop-cost 0  :name "???"              :short-name "???")
+    ;; alphabetical by enum name
+    (new 'static 'card-def :action (card-action card-blue-eco-charge)   :passive 0 :trash 0 :base-charges 3  :shop-cost 25 :name "Blue Eco Charge"  :short-name "BECO")
+    (new 'static 'card-def :action (card-action card-blue-eco-full)     :passive 0 :trash 0 :base-charges 2  :shop-cost 50 :name "Blue Eco Full"    :short-name "BECF")
+    (new 'static 'card-def :action (card-action card-bomb-rain)         :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Bomb Rain"        :short-name "BRAI")
+    (new 'static 'card-def :action (card-action card-boosted-uppercut)  :passive 0 :trash 0 :base-charges 3  :shop-cost 50 :name "Boosted Uppercut" :short-name "BUPR")
+    (new 'static 'card-def :action (card-action card-cannon)            :passive 0 :trash 0 :base-charges 3  :shop-cost 25 :name "Cannon"           :short-name "CANN")
+    (new 'static 'card-def :action (card-action card-crouch)            :passive 0 :trash 0 :base-charges 5  :shop-cost 5  :name "Crouch"           :short-name "DUCK")
+    (new 'static 'card-def :action (card-action card-crouch-uppercut)   :passive 0 :trash 0 :base-charges 5  :shop-cost 10 :name "Crouch Uppercut"  :short-name "CUPR")
+    (new 'static 'card-def :action (card-action card-damage-boost)      :passive 0 :trash 0 :base-charges 5  :shop-cost 25 :name "Damage Boost"     :short-name "DBST")
+    (new 'static 'card-def :action (card-action card-despair-trap)      :passive 0 :trash 1 :base-charges 1  :shop-cost 0  :name "Despair Trap"     :short-name "DSPR")
+    (new 'static 'card-def :action (card-action card-dive)              :passive 0 :trash 0 :base-charges 6  :shop-cost 10 :name "Dive"             :short-name "DIVE")
+    (new 'static 'card-def :action (card-action card-double-jump)       :passive 0 :trash 0 :base-charges 8  :shop-cost 10 :name "Double Jump"      :short-name "DJMP")
+    (new 'static 'card-def :action (card-action card-explode)           :passive 0 :trash 0 :base-charges 3  :shop-cost 30 :name "Explode"          :short-name "BOOM")
+    (new 'static 'card-def :action (card-action card-fast-walk)         :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Fast Walk"        :short-name "FWLK")
+    (new 'static 'card-def :action (card-action card-gorilla-glue)      :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Gorilla Glue"     :short-name "GLUE")
+    (new 'static 'card-def :action (card-action card-green-eco-consume) :passive 0 :trash 0 :base-charges 3  :shop-cost 25 :name "Green Eco Heal"   :short-name "HEAL")
+    (new 'static 'card-def :action (card-action card-green-eco-pill)    :passive 0 :trash 1 :base-charges 1  :shop-cost 0  :name "Eco Pill"         :short-name "PILL")
+    (new 'static 'card-def :action (card-action card-high-jump)         :passive 0 :trash 0 :base-charges 6  :shop-cost 10 :name "High Jump"        :short-name "HJMP")
+    (new 'static 'card-def :action (card-action card-ice)               :passive 0 :trash 1 :base-charges 1  :shop-cost 0  :name "Ice"              :short-name "ICE")
+    (new 'static 'card-def :action (card-action card-jump)              :passive 0 :trash 0 :base-charges 10 :shop-cost 10 :name "Jump"             :short-name "JMP")
+    (new 'static 'card-def :action (card-action card-jump-boost)        :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Jump Boost"       :short-name "JBST")
+    (new 'static 'card-def :action (card-action card-launchpad-jump)    :passive 0 :trash 0 :base-charges 3  :shop-cost 25 :name "Launchpad Jump"   :short-name "LPJP")
+    (new 'static 'card-def :action (card-action card-orb-magnet)        :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Orb Magnet"       :short-name "OMAG")
+    (new 'static 'card-def :action (card-action card-punch)             :passive 0 :trash 0 :base-charges 8  :shop-cost 10 :name "Punch"            :short-name "PNCH")
+    (new 'static 'card-def :action (card-action card-punch-uppercut)    :passive 0 :trash 0 :base-charges 5  :shop-cost 10 :name "Punch Uppercut"   :short-name "PUPR")
+    (new 'static 'card-def :action (card-action card-quad-jump)         :passive 0 :trash 0 :base-charges 3  :shop-cost 50 :name "Quad Jump"        :short-name "QJMP")
+    (new 'static 'card-def :action (card-action card-red-eco-ground-pound) :passive 0 :trash 0 :base-charges 5 :shop-cost 25 :name "Red Eco Pound"  :short-name "RGPD")
+    (new 'static 'card-def :action (card-action card-red-eco-punch)     :passive 0 :trash 0 :base-charges 5  :shop-cost 25 :name "Red Eco Punch"    :short-name "RPCH")
+    (new 'static 'card-def :action (card-action card-red-eco-spin-kick) :passive 0 :trash 0 :base-charges 5  :shop-cost 25 :name "Red Eco Spin"     :short-name "RSPN")
+    (new 'static 'card-def :action (card-action card-roll)              :passive 0 :trash 0 :base-charges 8  :shop-cost 10 :name "Roll"             :short-name "ROLL")
+    (new 'static 'card-def :action (card-action card-roll-jump)         :passive 0 :trash 0 :base-charges 6  :shop-cost 10 :name "Roll Jump"        :short-name "RJMP")
+    (new 'static 'card-def :action (card-action card-snowball)          :passive 0 :trash 0 :base-charges 1  :shop-cost 25 :name "Snowball"         :short-name "SNBL")
+    (new 'static 'card-def :action (card-action card-spin-kick)         :passive 0 :trash 0 :base-charges 8  :shop-cost 10 :name "Spin Kick"       :short-name "SPIN")
+    (new 'static 'card-def :action (card-action card-trip)              :passive 0 :trash 1 :base-charges 1  :shop-cost 0  :name "Trip"             :short-name "TRIP")
+    (new 'static 'card-def :action (card-action card-wet-feet)          :passive 0 :trash 0 :base-charges 5  :shop-cost 15 :name "Wet Feet"         :short-name "WFET")
+    (new 'static 'card-def :action (card-action card-yellow-eco-shot)   :passive 0 :trash 0 :base-charges 10 :shop-cost 25 :name "Yellow Eco Shot"  :short-name "YECO")
+    ))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Card database lookups
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun card-get-base-charges ((action card-action))
+  "Return the default charge count for a card action."
+  (-> *card-db* (the int action) base-charges))
+
+(defun card-get-shop-cost ((action card-action))
+  "Return the shop cost for a card."
+  (-> *card-db* (the int action) shop-cost))
+
+(defun card-get-name ((action card-action))
+  "Return the display name for a card."
+  (-> *card-db* (the int action) name))
+
+(defun card-get-short-name ((action card-action))
+  "Return a short 3-4 char name for HUD display."
+  (-> *card-db* (the int action) short-name))
+
+(defun card-is-passive? ((action card-action))
+  "Return #t if this card is a passive type."
+  (!= (-> *card-db* (the int action) passive) 0))
+
+(defun card-is-trash? ((action card-action))
+  "Return #t if this card is a trash type."
+  (!= (-> *card-db* (the int action) trash) 0))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Random card selection
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun card-random ()
+  "Return a random non-passive non-trash card-action (uniform distribution).
+   Iterates *card-db* so the pool auto-adapts when cards are added."
+  (let ((count 0))
+    ;; first pass: count eligible cards
+    (dotimes (i CARD-ACTION-COUNT)
+      (when (and (!= i 0)
+                 (= (-> *card-db* i passive) 0)
+                 (= (-> *card-db* i trash) 0))
+        (+! count 1)))
+    ;; pick random index
+    (when (<= count 0) (return (card-action card-jump)))
+    (let ((target (deck-rng-int-range 0 count))
+          (seen 0))
+      ;; second pass: find the nth eligible card
+      (dotimes (i CARD-ACTION-COUNT)
+        (when (and (!= i 0)
+                   (= (-> *card-db* i passive) 0)
+                   (= (-> *card-db* i trash) 0))
+          (when (= seen target)
+            (return (-> *card-db* i action)))
+          (+! seen 1)))))
+  ;; fallback (should not reach here)
+  (card-action card-jump))
+

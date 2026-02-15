@@ -18,8 +18,6 @@
 
 (define *deck* (new 'global 'deck-state))
 (define *deckbuilder-enabled* #f)
-(define *deck-starter-preset* PRESET-STANDARD)
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Helper: get typed cards pointer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -129,32 +127,6 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Deck initialization
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(defun deck-init! ((seed uint) (preset int))
-  "Initialize the deck from a seed and starter preset."
-  (deck-clear-state!)
-  ;; seed the RNG
-  (set! (-> *deck* seed) seed)
-  (set! (-> *deck* rng-state) seed)
-  (deck-rng-init seed)
-  ;; fill the deck based on preset
-  (let ((cards (deck-cards))
-        (count 0))
-    (case preset
-      ((PRESET-CASUAL) (set! count (deck-fill-starter-casual! cards)))
-      ((PRESET-STANDARD) (set! count (deck-fill-starter-standard! cards)))
-      ((PRESET-HARD) (set! count (deck-fill-starter-hard! cards)))
-      ((PRESET-SPEEDRUNNER) (set! count (deck-fill-starter-speedrunner! cards)))
-      (else (set! count (deck-fill-starter-standard! cards))))
-    (set! (-> *deck* card-count) count)
-    ;; shuffle the deck
-    (deck-shuffle-cards! cards count))
-  ;; draw initial hand (4 cards)
-  (dotimes (i HAND-SIZE)
-    (deck-draw-into-slot! i))
-  (set! (-> *deck* initialized) #t)
-  (format 0 "Deckbuilder: initialized with seed ~D, preset ~D, ~D cards~%" seed preset (-> *deck* card-count))
-  (none))
 
 (defun deck-init-empty! ((seed uint))
   "Initialize an empty deck (no starter cards). Used for testing."
