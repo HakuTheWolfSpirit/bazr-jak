@@ -217,9 +217,15 @@
     ;; === EXPLODE (dark eco explosion, damages Jak 1 HP + AoE kills enemies/crates) ===
     (when (= action (card-action card-explode))
       (deck-use-charge! slot)
-      ;; damage Jak 1 HP
-      (pickup-collectable! (-> self fact) (pickup-type eco-green)
-                           (- (-> *FACT-bank* health-single-inc)) (the-as handle #f))
+      ;; visual + audio + haptic (before death check — go is a longjmp)
+      (sound-play "dcrate-break")
+      (process-spawn part-tracker
+                     :init part-tracker-init
+                     (-> *part-group-id-table* 73) ;; group-dark-eco-box-explosion
+                     -1 #f #f #f
+                     (-> self control trans)
+                     :to *entity-pool*)
+      (cpad-set-buzz! (-> *cpad-list* cpads 0) 1 200 (seconds 0.3))
       ;; spawn touch-tracker for AoE damage to enemies and crates
       ;; parent = *target* so: (1) tracker skips Jak (no double damage),
       ;; (2) enemies see attack from target (player-style kill)
@@ -232,15 +238,14 @@
         (when tt
           (set! (-> (the-as touch-tracker (-> tt 0)) event) 'attack)
           (set! (-> (the-as touch-tracker (-> tt 0)) event-mode) 'explode)))
-      ;; visual effect
-      (process-spawn part-tracker
-                     :init part-tracker-init
-                     (-> *part-group-id-table* 73) ;; group-dark-eco-box-explosion
-                     -1 #f #f #f
-                     (-> self control trans)
-                     :to *entity-pool*)
-      ;; haptic feedback
-      (cpad-set-buzz! (-> *cpad-list* cpads 0) 1 200 (seconds 0.3))
+      ;; damage Jak 1 HP
+      (pickup-collectable! (-> self fact) (pickup-type eco-green)
+                           (- (-> *FACT-bank* health-single-inc)) (the-as handle #f))
+      ;; kill Jak if health dropped to 0 (clear attacker handle — we bypassed target-hit
+      ;; which normally initializes it; garbage handle crashes handle->process)
+      (when (and (= (-> self game mode) 'play) (>= 0.0 (-> self fact health)))
+        (set! (-> self attack-info attacker) (the-as handle #f))
+        (go target-death 'explode))
       (return 0))
 
     ;; === PUNCH (running attack, full 3-hit combo) ===
