@@ -2143,6 +2143,7 @@
  "mods/cards/img/card-img-heal.gc"
  "mods/cards/img/card-img-dive-attack.gc"
  "mods/cards/img/card-img-orb-magnet.gc"
+ "mods/cards/img/card-img-yellow-eco-shot.gc"
  "mods/deck-hud.gc"
  "mods/bitmap-test.gc"
 )

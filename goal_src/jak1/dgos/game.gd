@@ -379,6 +379,7 @@
   "card-img-heal.o"
   "card-img-dive-attack.o"
   "card-img-orb-magnet.o"
+  "card-img-yellow-eco-shot.o"
   "deck-hud.o"
   "bitmap-test.o"
   ;; keep zoomer stuff loaded

@@ -191,6 +191,10 @@
            (draw-bitmap-rotated buf (the (pointer uint32) *card-img-orb-magnet*) HUD-CARD-SRC-W HUD-CARD-SRC-H px py HUD-CARD-W shear)
            (draw-string-xy-scaled (string-format "x~D" charges) buf (- (+ x HUD-CARD-W) 2) (- (+ y vis-h) 10)
                                   (font-color white) (font-flags shadow kerning right) HUD-REMAINING-USAGES-SIZE))
+          ((= action (card-action card-yellow-eco-shot))
+           (draw-bitmap-rotated buf (the (pointer uint32) *card-img-yellow-eco-shot*) HUD-CARD-SRC-W HUD-CARD-SRC-H px py HUD-CARD-W shear)
+           (draw-string-xy-scaled (string-format "x~D" charges) buf (- (+ x HUD-CARD-W) 2) (- (+ y vis-h) 10)
+                                  (font-color white) (font-flags shadow kerning right) HUD-REMAINING-USAGES-SIZE))
           (else
            (card-bmp-fill! (deck-hud-card-color action))
            (draw-bitmap-rotated buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H px py HUD-CARD-W shear)
