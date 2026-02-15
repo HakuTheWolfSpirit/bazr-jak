@@ -187,6 +187,10 @@
            (draw-bitmap-rotated buf (the (pointer uint32) *card-img-dive-attack*) HUD-CARD-SRC-W HUD-CARD-SRC-H px py HUD-CARD-W shear)
            (draw-string-xy-scaled (string-format "x~D" charges) buf (- (+ x HUD-CARD-W) 2) (- (+ y vis-h) 10)
                                   (font-color white) (font-flags shadow kerning right) HUD-REMAINING-USAGES-SIZE))
+          ((= action (card-action card-orb-magnet))
+           (draw-bitmap-rotated buf (the (pointer uint32) *card-img-orb-magnet*) HUD-CARD-SRC-W HUD-CARD-SRC-H px py HUD-CARD-W shear)
+           (draw-string-xy-scaled (string-format "x~D" charges) buf (- (+ x HUD-CARD-W) 2) (- (+ y vis-h) 10)
+                                  (font-color white) (font-flags shadow kerning right) HUD-REMAINING-USAGES-SIZE))
           (else
            (card-bmp-fill! (deck-hud-card-color action))
            (draw-bitmap-rotated buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H px py HUD-CARD-W shear)
@@ -245,11 +249,14 @@
          (cx (+ x (/ HUD-CARD-W 2))))
     (when (-> *deck* passive-active)
       (let ((action (-> *deck* passive action)))
-        ;; show passive card with placeholder color + name
-        (card-bmp-fill! (deck-hud-card-color action))
-        (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y HUD-CARD-W)
-        (draw-string-xy-scaled (card-get-short-name action) buf cx (+ y 5)
-                               (font-color white) (font-flags shadow kerning middle) 0.55)
+        (cond
+          ((= action (card-action card-orb-magnet))
+           (draw-bitmap buf (the (pointer uint32) *card-img-orb-magnet*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
+          (else
+           (card-bmp-fill! (deck-hud-card-color action))
+           (draw-bitmap buf (the (pointer uint32) *card-bmp*) HUD-CARD-W HUD-CARD-H x y HUD-CARD-W)
+           (draw-string-xy-scaled (card-get-short-name action) buf cx (+ y 5)
+                                  (font-color white) (font-flags shadow kerning middle) 0.55)))
         ;; label below
         (draw-string-xy-scaled "PASV" buf cx (- (+ y eff-h) 10)
                                (font-color white) (font-flags shadow kerning middle) 0.5))))
