@@ -113,12 +113,9 @@
                (< (vector-vector-distance (target-pos 0) (-> self root trans)) BABAK-NPC-TALK-DIST)
                (not (movie?))
                (not *progress-process*))
-      ;; face Jak while he's near
-      (babak-npc-face-target self)
-      ;; show prompt
+        (babak-npc-face-target self)
       (when (and (hud-hidden?) (can-grab-display? self))
         (babak-npc-draw-prompt)
-        ;; check for circle press
         (when (cpad-pressed? 0 circle)
           (logclear! (-> *cpad-list* cpads 0 button0-abs 0) (pad-buttons circle))
           (logclear! (-> *cpad-list* cpads 0 button0-rel 0) (pad-buttons circle))
@@ -136,35 +133,27 @@
     (case message
       (('attack 'touch) #f)))
   :enter (behavior ()
-    ;; freeze Jak
     (send-event *target* 'change-mode 'grab)
     (set! (-> self talk-line) 0)
-    ;; play notice animation
     (ja-channel-push! 1 (seconds 0.1))
     (ja-no-eval :group! babak-spot-ja :num! (seek!) :frame-num 0.0)
     (until (ja-done? 0)
       (suspend)
       (ja :num! (seek!))))
   :trans (behavior ()
-    ;; always face Jak during conversation
     (babak-npc-face-target self)
-    ;; draw the current dialogue line
     (when (< (-> self talk-line) BABAK-NPC-LINE-COUNT)
       (babak-npc-draw-textbox (-> *babak-npc-lines* (-> self talk-line)))))
   :code (behavior ()
-    ;; loop through each dialogue line
     (while (< (-> self talk-line) BABAK-NPC-LINE-COUNT)
-      ;; idle animation while showing text
       (ja-channel-push! 1 (seconds 0.15))
-      ;; alternate between idle and taunt for personality
+      ;; alternate idle / taunt per line
       (cond
         ((= (logand (-> self talk-line) 1) 1)
-         ;; odd lines: taunt gesture
          (ja-no-eval :group! babak-taunt-ja :num! (seek!) :frame-num 0.0)
          (until (ja-done? 0)
            (suspend)
            (ja :num! (seek!)))
-         ;; hold last frame until button press
          (loop
            (when (cpad-pressed? 0 circle)
              (logclear! (-> *cpad-list* cpads 0 button0-abs 0) (pad-buttons circle))
@@ -172,7 +161,6 @@
              (goto line-done))
            (suspend)))
         (else
-         ;; even lines: idle loop, wait for button
          (loop
            (ja-no-eval :group! babak-idle-ja :num! (seek!) :frame-num 0.0)
            (until (ja-done? 0)
@@ -184,13 +172,12 @@
              (ja :num! (seek!))))))
       (label line-done)
       (+! (-> self talk-line) 1))
-    ;; conversation over -- play give-up wave
+    ;; give-up wave
     (ja-channel-push! 1 (seconds 0.15))
     (ja-no-eval :group! babak-give-up-ja :num! (seek!) :frame-num 0.0)
     (until (ja-done? 0)
       (suspend)
       (ja :num! (seek!)))
-    ;; release Jak
     (send-event *target* 'end-mode)
     (set! (-> self will-talk) #f)
     (set! (-> self last-talk) (-> *display* game-frame-counter))
@@ -205,10 +192,8 @@
   "Initialize the babak NPC at the given position with a borrowed entity."
   (stack-size-set! (-> self main-thread) 512)
   (logior! (-> self mask) (process-mask heap-shrunk))
-  ;; Set borrowed entity so initialize-skeleton finds babak-ag
-  ;; in the correct level's art-group list (not level-default).
+  ;; borrowed entity so initialize-skeleton finds babak-ag
   (set! (-> self entity) ent)
-  ;; collision -- solid sphere so Jak bumps into him
   (let ((cshape (new 'process 'collide-shape self (collide-list-enum hit-by-player))))
     (let ((sphere (new 'process 'collide-shape-prim-sphere cshape (the-as uint 0))))
       (set! (-> sphere prim-core collide-as) (collide-kind enemy))
@@ -221,15 +206,11 @@
     (set! (-> cshape nav-radius) (* 0.75 (-> cshape root-prim local-sphere w)))
     (backup-collide-with-as cshape)
     (set! (-> self root) cshape))
-  ;; position
   (set! (-> self root trans quad) (-> pos quad))
-  ;; skeleton
   (initialize-skeleton self *babak-sg* '())
   (if (type-type? (-> self root type) collide-shape)
     (update-transforms! (the-as collide-shape (-> self root))))
-  ;; face Jak
   (babak-npc-face-target self)
-  ;; state
   (set! (-> self talk-line) 0)
   (set! (-> self will-talk) #t)
   (set! (-> self last-talk) 0)
@@ -255,7 +236,7 @@
 
 (define *babak-npc-pp* (the (pointer process) #f))
 
-;; Fixed position in Sandover Village (near sage's hut — adjust as needed)
+;; Fixed position in Sandover Village (near sage's hut)
 (define *babak-npc-village1-pos*
   (new 'static 'vector :x (meters -153.5) :y (meters 34.0) :z (meters 186.0) :w 1.0))
 
@@ -314,10 +295,8 @@
     (when lev
       (let ((in-village? (= (-> lev name) 'village1)))
         (cond
-          ;; In village1 and no babak → spawn
           ((and in-village? (not (babak-npc-alive?)))
            (babak-npc-spawn-at *babak-npc-village1-pos*))
-          ;; Not in village1 and babak exists → despawn
           ((and (not in-village?) (babak-npc-alive?))
            (babak-npc-kill))))))
   (none))

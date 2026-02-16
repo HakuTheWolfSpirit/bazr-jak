@@ -6,9 +6,7 @@
 ;; dgos: GAME
 
 ;; Config for the Gorilla Glue passive card.
-;; Same as *walk-mods* but with slip-factor and slope-down-factor zeroed
-;; to prevent physics-based slope sliding. slide-factor also zeroed.
-;; Applied as unknown-surface00 when gorilla-glue passive is equipped.
+;; Same as *walk-mods* but with slip/slide/slope-down zeroed to prevent slope sliding.
 
 (define *deck-gorilla-glue-active* #f)
 

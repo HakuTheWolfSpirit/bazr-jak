@@ -6,7 +6,7 @@
 ;; dgos: GAME
 
 ;; Config for the Despair Trap trash card.
-;; Language swap state globals (avoid changing deck-state struct layout).
+;; Globals outside deck-state to avoid struct layout change.
 
-(define *despair-old-lang* -1)            ;; language to restore (-1 = no restore pending)
-(define *despair-lang-restore* (the time-frame 0))  ;; frame to restore at
+(define *despair-old-lang* -1)            ;; -1 = no restore pending
+(define *despair-lang-restore* (the time-frame 0))

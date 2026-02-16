@@ -21,27 +21,23 @@
 ;; Begin function defintions.
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; forward declaration for card selection screen (defined in deck-select.gc)
+;; deck-select.gc
 (define-extern deck-select-render (function none))
-;; forward declaration for deck HUD (defined in deck-hud.gc)
+;; deck-hud.gc
 (define-extern deck-hud-render (function none))
-;; forward declaration for card selection event handlers (defined in deck-select.gc)
+;; deck-select.gc
 (define-extern deck-select-on-fly-pickup (function none))
 (define-extern deck-select-on-cell-end (function none))
 (define-extern deck-select-on-death (function none))
-;; forward declaration for babak NPC auto-spawn (defined in deck-babak-npc.gc)
+;; deck-babak-npc.gc
 (define-extern babak-npc-village-tick (function none))
 
 (defun runs-every-frame ()
   ;;(increase-power-cell-by-one) This is a call to increase-power-cell-by-one defined in mod-common-functions.gc
   (if *show-input-display* (input-display-on) (input-display-off))
-  ;; deck HUD overlay
   (deck-hud-render)
-  ;; card selection screen overlay
   (deck-select-render)
-  ;; babak NPC auto-spawn/despawn
   (babak-npc-village-tick)
-  ;; ensure orb-placer is spawned/killed as requested, debug menu is updated
   (when *debug-segment*
     (orb-placer-maintenance))
   (none))

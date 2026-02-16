@@ -237,7 +237,7 @@
     ;; === EXPLODE (dark eco explosion, damages Jak 1 HP + AoE kills enemies/crates) ===
     (when (= action (card-action card-explode))
       (deck-use-charge! slot)
-      ;; visual + audio + haptic (before death check — go is a longjmp)
+      ;; visual + audio + haptic (before death check - go is a longjmp)
       (sound-play "dcrate-break")
       (process-spawn part-tracker
                      :init part-tracker-init
@@ -261,7 +261,7 @@
       ;; damage Jak 1 HP
       (pickup-collectable! (-> self fact) (pickup-type eco-green)
                            (- (-> *FACT-bank* health-single-inc)) (the-as handle #f))
-      ;; kill Jak if health dropped to 0 (clear attacker handle — we bypassed target-hit
+      ;; kill Jak if health dropped to 0 (clear attacker handle - we bypassed target-hit
       ;; which normally initializes it; garbage handle crashes handle->process)
       (when (and (= (-> self game mode) 'play) (>= 0.0 (-> self fact health)))
         (set! (-> self attack-info attacker) (the-as handle #f))
@@ -279,7 +279,7 @@
 
     ;; === CROUCH UPPERCUT (direct uppercut in place, no punch) ===
     ;; Bypasses the ground-phase wind-up (target-attack-uppercut) which doesn't work
-    ;; from standing — goes directly to the jump phase with animation set up in :enter.
+    ;; from standing - goes directly to the jump phase with animation set up in :enter.
     (when (= action (card-action card-crouch-uppercut))
       (when airborne (return 0))
       (when (deck-physics-allow-attack?)
@@ -432,10 +432,8 @@
     (when (= action (card-action card-damage-boost))
       (when airborne (return 0))
       (deck-use-charge! slot)
-      ;; Deal 1 HP damage
       (pickup-collectable! (-> self fact) (pickup-type eco-green)
                            (- (-> *FACT-bank* health-single-inc)) (the-as handle #f))
-      ;; Launch Jak in facing direction with boosted height
       (let ((info (new 'static 'attack-info)))
         (set! (-> info shove-back) *deck-damage-boost-shove-back*)
         (set! (-> info shove-up) *deck-damage-boost-shove-up*)
@@ -507,7 +505,6 @@
   "Check each button and dispatch to card actions.
    Called from target-stance and target-walk :trans blocks.
    If a card executes, this triggers a go (never returns)."
-  ;; Block dispatch while card selection screen is open
   (when *deck-select-active* (return 0))
   ;; Wet feet: track ground Y while armed (freezes when Jak goes airborne)
   (when *deck-wet-feet-active*
@@ -537,7 +534,6 @@
              (= (-> *deck* passive action) (card-action card-gorilla-glue))))
   (when *deck-gorilla-glue-active*
     (set! (-> self control unknown-surface00) *deck-gorilla-glue-mods*))
-  ;; Bomb rain passive: spawn falling bombs around Jak
   (when (and (-> *deck* passive-active)
              (= (-> *deck* passive action) (card-action card-bomb-rain)))
     (deck-bomb-rain-tick!))

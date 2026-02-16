@@ -7,4 +7,4 @@
 
 ;; Config for the Jump Boost passive card.
 
-(define *deck-jump-boost-factor* 1.15)           ;; 15% higher jumps
+(define *deck-jump-boost-factor* 1.15)

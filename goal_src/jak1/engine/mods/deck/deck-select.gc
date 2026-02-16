@@ -89,7 +89,6 @@
 
 (defun deck-select-draw-card ((buf dma-buffer) (action card-action) (x int) (y int) (selected symbol))
   "Draw a single card panel at the given position."
-  ;; background rectangle
   (let ((bg-color (if selected *select-bg-selected* *select-bg-normal*)))
     (draw-sprite2d-xy buf x y SELECT-CARD-W SELECT-CARD-H bg-color))
   ;; cyan border for selected card
@@ -98,13 +97,10 @@
     (draw-sprite2d-xy buf x (+ y (- SELECT-CARD-H 2)) SELECT-CARD-W 2 *color-cyan*)
     (draw-sprite2d-xy buf x y 2 SELECT-CARD-H *color-cyan*)
     (draw-sprite2d-xy buf (+ x (- SELECT-CARD-W 2)) y 2 SELECT-CARD-H *color-cyan*))
-  ;; text
   (let ((text-color (if selected (font-color menu-selected) (font-color menu)))
         (cx (+ x (/ SELECT-CARD-W 2))))
-    ;; card name
     (draw-string-xy (card-get-name action) buf cx (+ y 20)
                     text-color (font-flags shadow kerning middle))
-    ;; charges
     (let ((charges (card-get-base-charges action)))
       (draw-string-xy-scaled (string-format "x~D charges" charges) buf cx (+ y 50)
                              text-color (font-flags shadow kerning middle) 0.6)))

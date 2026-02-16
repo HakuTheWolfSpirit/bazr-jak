@@ -88,12 +88,7 @@
    (passive-active symbol)
    (seed           uint)
    (rng-state      uint)
-   (eco-card-active  symbol)               ;; bypass eco nullification
-   (eco-card-timer   time-frame)           ;; eco effect remaining
-   (ice-timer        time-frame)           ;; ice trash card effect
-   (fly-active       symbol)               ;; fly card active
-   (fly-charges-left int32)                ;; fly charges remaining
-   (wet-feet-timer   time-frame)           ;; wet feet wade extension
+   (ice-timer        time-frame)
    (initialized      symbol)))
 
 ;; Static card definition (database entry for lookup)

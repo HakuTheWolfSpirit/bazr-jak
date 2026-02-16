@@ -46,11 +46,10 @@
 
 (defun deck-cannonball-collision-reaction ((arg0 collide-shape-moving) (arg1 collide-shape-intersect) (arg2 vector) (arg3 vector))
   (let ((s5-0 0))
-    ;; move to contact point
     (let ((a1-1 (new 'stack-no-clear 'vector)))
       (vector-float*! a1-1 (-> arg1 move-vec) (-> arg1 best-u))
       (move-by-vector! arg0 a1-1))
-    ;; reflect velocity off surface normal with heavy damping
+    ;; reflect + heavy damping
     (let ((f0-2 (vector-dot (-> arg0 transv) (-> arg1 best-tri normal)))
           (v1-6 (new 'stack-no-clear 'vector)))
       (vector-float*! v1-6 (-> arg1 best-tri normal) (* 2.0 f0-2))
@@ -99,10 +98,8 @@
         (suspend)))
   :post
     (behavior ()
-      ;; apply gravity
       (vector-v++! (-> self root transv)
                    (compute-acc-due-to-gravity (-> self root) (new-stack-vector0) 0.0))
-      ;; integrate physics + collision
       (let ((prim (-> self root root-prim)))
         (set! (-> prim prim-core offense) (collide-offense touch)))
       (fill-cache-integrate-and-collide! (-> self root)
@@ -121,7 +118,6 @@
     (behavior ((proc process) (argc int) (message symbol) (block event-message-block))
       (case message
         (('touched)
-         ;; AoE damage to anything we overlap during explosion
          (let* ((s4-0 proc)
                 (v1-2 (if (and (nonzero? s4-0) (type-type? (-> s4-0 type) process-drawable)) s4-0)))
            (when v1-2
@@ -157,16 +153,15 @@
                       (send-event-function proc a1-4)))))))))))
   :code
     (behavior ()
-      ;; play explosion sound
       (sound-play-by-spec (static-sound-spec "explosion") (new-sound-id) (the-as vector #t))
-      ;; visual explosion (global particle group: dark-eco-box-explosion)
+      ;; dark-eco-box-explosion particle group
       (process-spawn part-tracker
                      :init part-tracker-init
                      (-> *part-group-id-table* 73)
                      -1 #f #f #f
                      (-> self root trans)
                      :to *entity-pool*)
-      ;; expand collision to blast radius for overlap detection
+      ;; expand collision to blast radius for AoE overlap
       (ja-channel-set! 0)
       (let ((v1-11 (-> self root root-prim)))
         (set! (-> v1-11 local-sphere w) (-> self blast-radius))
@@ -174,13 +169,11 @@
         (set! (-> v1-11 collide-with) (collide-kind cak-2 cak-3 target crate enemy wall-object))
         (set! (-> v1-11 prim-core collide-as) (collide-kind enemy)))
       (update-transforms! (-> self root))
-      ;; find all overlapping objects for AoE damage
       (let ((a1-3 (new 'stack-no-clear 'overlaps-others-params)))
         (set! (-> a1-3 options) (the-as uint 0))
         (set! (-> a1-3 tlist) *touching-list*)
         (find-overlapping-shapes (-> self root) a1-3))
       (suspend)
-      ;; clear collision, wait, then deactivate
       (clear-collide-with-as (-> self root))
       (let ((gp-0 (current-time)))
         (while (not (time-elapsed? gp-0 (seconds 1)))
@@ -196,7 +189,6 @@
   "Initialize a cannonball projectile at position arg0 with velocity arg1."
   (logior! (-> self mask) (process-mask projectile))
   (logclear! (-> self mask) (process-mask actor-pause))
-  ;; collision shape
   (let ((s5-0 (new 'process 'collide-shape-moving self (collide-list-enum hit-by-player))))
     (set! (-> s5-0 dynam) (copy *standard-dynamics* 'process))
     (set! (-> s5-0 reaction) deck-cannonball-collision-reaction)
@@ -204,7 +196,7 @@
           (the-as (function collide-shape-moving collide-shape-intersect vector vector none) nothing))
     (let ((s4-0 (new 'process 'collide-shape-prim-sphere s5-0 (the-as uint 0))))
       (set! (-> s4-0 prim-core collide-as) (collide-kind enemy))
-      ;; collide with background, crates, enemies, walls — NOT target (don't hit Jak)
+      ;; NOT target (don't hit Jak)
       (set! (-> s4-0 collide-with) (collide-kind background cak-2 cak-3 crate enemy wall-object))
       (set! (-> s4-0 prim-core action) (collide-action solid))
       (set! (-> s4-0 prim-core offense) (collide-offense indestructible))
@@ -216,21 +208,16 @@
     (set! (-> s5-0 event-self) 'touched)
     (set! (-> s5-0 max-iteration-count) (the-as uint 4))
     (set! (-> self root) s5-0))
-  ;; position and velocity
   (set! (-> self root trans quad) (-> arg0 quad))
   (set-vector! (-> self root scale) 0.0 0.0 0.0 1.0)
   (set! (-> self root transv quad) (-> arg1 quad))
-  ;; tumble rotation (fast spin on X axis)
   (quaternion-axis-angle! (-> self tumble-quat) 1.0 0.0 0.0 2184.5334)
-  ;; initial facing from velocity direction
   (let ((dir (new 'stack-no-clear 'vector)))
     (set! (-> dir quad) (-> arg1 quad))
     (set! (-> dir y) 0.0)
     (vector-normalize! dir 1.0)
     (forward-up-nopitch->quaternion (-> self root quat) dir (new 'static 'vector :y 1.0 :w 1.0)))
-  ;; skeleton (buzzer/scout fly — globally loaded)
   (initialize-skeleton self *buzzer-sg* '())
-  ;; blast radius
   (set! (-> self blast-radius) CANNON-BLAST-RADIUS)
   (go deck-cannonball-fly)
   (none))
@@ -259,36 +246,28 @@
       (target-exit))
   :code
     (behavior ()
-      ;; push punch animation channel
       (ja-channel-push! 1 (seconds 0.04))
       (ja :group! eichar-attack-punch-ja :num! min)
-      ;; play until frame ~4 (punch extension), then spawn cannonball
+      ;; spawn cannonball at frame ~4 (punch extension)
       (let ((spawned #f))
         (until (ja-done? 0)
           (when (and (not spawned)
                      (>= (ja-aframe-num 0) 4.0))
-            ;; compute spawn position: Jak's position + forward + up
             (let ((spawn-pos (new 'stack-no-clear 'vector))
                   (spawn-vel (new 'stack-no-clear 'vector))
                   (fwd (new 'stack-no-clear 'vector)))
-              ;; get Jak's facing direction
               (vector-z-quaternion! fwd (-> self control quat))
               (vector-normalize! fwd 1.0)
-              ;; spawn position: Jak + forward offset + up offset
               (set! (-> spawn-pos quad) (-> self control trans quad))
               (vector+float*! spawn-pos spawn-pos fwd CANNON-SPAWN-FORWARD)
               (+! (-> spawn-pos y) CANNON-SPAWN-UP)
-              ;; velocity: forward + upward
               (vector-float*! spawn-vel fwd CANNON-LAUNCH-SPEED)
               (+! (-> spawn-vel y) CANNON-LAUNCH-UP)
-              ;; spawn the cannonball
               (spawn-deck-cannonball spawn-pos spawn-vel))
-            ;; strong haptic on launch
             (cpad-set-buzz! (-> *cpad-list* cpads 0) 1 200 (seconds 0.15))
             (sound-play "cannon-shot")
             (set! spawned #t))
           (suspend)
           (ja :num! (seek!))))
-      ;; punch done, return to stance
       (go target-stance))
   :post target-post)

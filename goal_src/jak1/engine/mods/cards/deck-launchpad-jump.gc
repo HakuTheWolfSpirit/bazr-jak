@@ -7,4 +7,4 @@
 
 ;; Config for the Launchpad Jump card.
 
-(define *deck-launchpad-jump-height* 163840.0)  ;; same as vanilla launch pad default (meters 40)
+(define *deck-launchpad-jump-height* 163840.0)

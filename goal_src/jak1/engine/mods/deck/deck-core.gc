@@ -37,7 +37,6 @@
 
 (defun deck-clear-state! ()
   "Reset the entire deck state to empty."
-  ;; clear entire cards array via typed inline-array pointer
   (let ((cards (deck-cards)))
     (dotimes (i DECK-MAX-CARDS)
       (set! (-> cards i action) (card-action card-none))
@@ -54,11 +53,7 @@
   (set! (-> *deck* passive action) (card-action card-none))
   (set! (-> *deck* passive charges) 0)
   (set! (-> *deck* passive-active) #f)
-  (set! (-> *deck* eco-card-active) #f)
-  (set! (-> *deck* eco-card-timer) 0)
   (set! (-> *deck* ice-timer) 0)
-  (set! (-> *deck* fly-active) #f)
-  (set! (-> *deck* fly-charges-left) 0)
   (set! *despair-old-lang* -1)
   (set! *despair-lang-restore* (the time-frame 0))
   (set! *deck-orb-magnet-active* #f)
@@ -74,17 +69,14 @@
   "Draw the top card from the deck into the given card struct. Returns #t if a card was drawn."
   (when (<= (-> *deck* card-count) 0)
     (return #f))
-  ;; take the last card (top of deck)
   (let ((cards (deck-cards))
         (idx (- (-> *deck* card-count) 1)))
     (set! (-> out action) (-> cards idx action))
     (set! (-> out charges) (-> cards idx charges))
     (set! (-> out max-charges) (-> cards idx max-charges))
-    ;; clear the slot in the deck
     (set! (-> cards idx action) (card-action card-none))
     (set! (-> cards idx charges) 0)
     (set! (-> cards idx max-charges) 0)
-    ;; decrement count
     (set! (-> *deck* card-count) idx))
   #t)
 
@@ -99,21 +91,16 @@
       (set! (-> *deck* hand slot-idx card charges) 0)
       (set! (-> *deck* hand slot-idx card max-charges) 0)
       (return 0))
-    ;; check if drawn card is a passive
     (when (card-is-passive? (-> temp action))
-      ;; auto-equip the passive (replacing old one)
       (set! (-> *deck* passive action) (-> temp action))
       (set! (-> *deck* passive charges) (-> temp charges))
       (set! (-> *deck* passive max-charges) (-> temp max-charges))
       (set! (-> *deck* passive-active) #t)
       (format 0 "Deckbuilder: equipped passive ~S~%" (card-get-name (-> temp action)))
-      ;; redraw for this slot (recursive, will get next non-passive or empty)
+      ;; redraw (recursive, will get next non-passive or empty)
       (deck-draw-into-slot! slot-idx)
       (return 0))
-    ;; check if drawn card is a trash card (instant effect)
     (when (card-is-trash? (-> temp action))
-      ;; trash cards still go into the slot but with 1 charge
-      ;; the execution system will handle the effect and auto-draw
       (set! (-> *deck* hand slot-idx card action) (-> temp action))
       (set! (-> *deck* hand slot-idx card charges) 1)
       (set! (-> *deck* hand slot-idx card max-charges) 1)
@@ -121,7 +108,6 @@
       (set! (-> *deck* hand slot-idx timer) 0)
       (set! (-> *deck* hand slot-idx timer-max) 0)
       (return 0))
-    ;; normal card - place in slot
     (set! (-> *deck* hand slot-idx card action) (-> temp action))
     (set! (-> *deck* hand slot-idx card charges) (-> temp charges))
     (set! (-> *deck* hand slot-idx card max-charges) (-> temp max-charges))
@@ -163,57 +149,6 @@
     (when (<= (-> *deck* hand slot-idx card charges) 0)
       (set! (-> *deck* hand slot-idx occupied) #f)
       (deck-draw-into-slot! slot-idx)))
-  (none))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Slot queries
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(defun deck-slot-has-action? ((slot-idx int) (action card-action))
-  "Check if the given slot has a card with the given action and charges > 0."
-  (and (-> *deck* hand slot-idx occupied)
-       (= (-> *deck* hand slot-idx card action) action)
-       (> (-> *deck* hand slot-idx card charges) 0)))
-
-(defun deck-any-slot-has-action? ((action card-action))
-  "Check if any hand slot has the given card action with charges."
-  (dotimes (i HAND-SIZE)
-    (when (deck-slot-has-action? i action)
-      (return #t)))
-  #f)
-
-(defun deck-slot-get-action ((slot-idx int))
-  "Get the card action for a slot, or card-none if empty."
-  (if (-> *deck* hand slot-idx occupied)
-    (-> *deck* hand slot-idx card action)
-    (card-action card-none)))
-
-(defun deck-slot-get-charges ((slot-idx int))
-  "Get remaining charges for a slot."
-  (if (-> *deck* hand slot-idx occupied)
-    (-> *deck* hand slot-idx card charges)
-    0))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Hand clearing (death penalty)
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(defun deck-clear-hand! ()
-  "Clear all 4 hand slots (cards are lost). Used on death."
-  (dotimes (i HAND-SIZE)
-    (set! (-> *deck* hand i occupied) #f)
-    (set! (-> *deck* hand i card action) (card-action card-none))
-    (set! (-> *deck* hand i card charges) 0)
-    (set! (-> *deck* hand i card max-charges) 0)
-    (set! (-> *deck* hand i timer) 0)
-    (set! (-> *deck* hand i timer-max) 0))
-  (none))
-
-(defun deck-refill-hand! ()
-  "Draw cards from deck to fill all empty hand slots."
-  (dotimes (i HAND-SIZE)
-    (when (not (-> *deck* hand i occupied))
-      (deck-draw-into-slot! i)))
   (none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

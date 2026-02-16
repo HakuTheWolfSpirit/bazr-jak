@@ -122,7 +122,7 @@
   (if (logtest? (-> self control status) (cshape-moving-flags onsurf)) (go target-hit-ground #f))
   ;; og:preserve-this - Deckbuilder wet-feet card: standing plane detection
   ;; Y tracks last ground position (updated by deck-dispatch-buttons while grounded).
-  ;; Plane triggers fall-dist below that ground Y — always height-neutral.
+  ;; Plane triggers fall-dist below that ground Y, always height-neutral.
   (when (and *deck-wet-feet-active*
              *deck-wet-feet-y-set*
              (< (-> self control transv y) 0.0)

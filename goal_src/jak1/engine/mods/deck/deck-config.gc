@@ -9,26 +9,6 @@
 ;; Card-specific config lives in per-card files under mods/cards/.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Timers
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-fly-tick* (seconds 1))         ;; 1 charge per this duration
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Shop pricing
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-shop-price-common* 10)
-(define *deck-shop-price-uncommon* 25)
-(define *deck-shop-price-rare* 50)
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Shop stock size per hub
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(define *deck-shop-stock-count* 6)
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Selection screen state
 ;; Defined here so all deck files can see it.
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

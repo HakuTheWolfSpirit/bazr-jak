@@ -6,7 +6,6 @@
 ;; dgos: GAME
 
 ;; Config for the Damage Boost card.
-;; Instant self-damage + directional launch (like walking into spikes).
 
-(define *deck-damage-boost-shove-up* (meters 12))    ;; vertical launch strength
-(define *deck-damage-boost-shove-back* (meters 3))   ;; forward push strength
+(define *deck-damage-boost-shove-up* (meters 12))
+(define *deck-damage-boost-shove-back* (meters 3))

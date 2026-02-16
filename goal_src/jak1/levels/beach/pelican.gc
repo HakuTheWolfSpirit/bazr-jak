@@ -312,7 +312,7 @@
          ;; og:preserve-this - Deckbuilder: only powerful attacks kill pelican (red eco, yellow eco, explode)
          (case (-> block param 1)
            (('explode 'eco-yellow)
-            ;; Explode card or yellow eco projectile — always kill
+            ;; explode card or yellow eco projectile: always kill
             (let ((a0-2 (handle->process (-> self fuel-cell)))) (if a0-2 (send-event a0-2 'trans (-> self root trans))))
             (go pelican-explode #f)
             #f)
@@ -320,11 +320,11 @@
             (if (and *deckbuilder-enabled*
                      (= (-> *target* fact eco-type) (pickup-type eco-red))
                      (>= (-> *target* fact eco-level) 1.0))
-              ;; Red eco attack — kill pelican
+              ;; red eco attack: kill pelican
               (begin
                 (let ((a0-3 (handle->process (-> self fuel-cell)))) (if a0-3 (send-event a0-3 'trans (-> self root trans))))
                 (go pelican-explode #f))
-              ;; Normal attack — vanilla behavior (angle check → pelican spits)
+              ;; normal attack: vanilla behavior
               (let* ((gp-0 proc)
                      (v1-13 (if (and (nonzero? gp-0) (type-type? (-> gp-0 type) process-drawable)) gp-0))
                      (f30-0 8192.0)

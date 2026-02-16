@@ -5,12 +5,7 @@
 ;; name in dgo: deck-input
 ;; dgos: GAME
 
-;; Input gating layer for the Deckbuilder mod.
-;; When the deckbuilder is active, this blocks all button-mapped actions
-;; so Jak can only walk/run with the analog stick.
-;;
-;; Phase 1: Total block (all buttons disabled).
-;; Phase 2 will extend this to allow actions based on hand slot cards.
+;; Input gating - when deckbuilder is active, blocks all button-mapped actions.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Master gate

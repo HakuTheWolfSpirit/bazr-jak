@@ -7,5 +7,5 @@
 
 ;; Config for the Boosted Uppercut card.
 
-(define *deck-boosted-uppercut-height-factor* 1.4)   ;; vertical boost (1.0 = normal uppercut height)
-(define *deck-boosted-uppercut-forward-vel* 276480.0) ;; boosted forward velocity for flat ground
+(define *deck-boosted-uppercut-height-factor* 1.4)
+(define *deck-boosted-uppercut-forward-vel* 276480.0)

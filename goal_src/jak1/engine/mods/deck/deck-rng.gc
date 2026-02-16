@@ -45,26 +45,3 @@
       min-val
       (+ min-val (mod positive range)))))
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Deck shuffle (Fisher-Yates)
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(defun deck-shuffle-cards! ((cards (inline-array deck-card)) (count int))
-  "Fisher-Yates shuffle of an inline-array of deck-card."
-  (let ((temp-action (card-action card-none))
-        (temp-charges (the int 0))
-        (temp-max (the int 0)))
-    (countdown (i (- count 1))
-      (let ((j (deck-rng-int-range 0 (+ i 1))))
-        (when (!= i j)
-          ;; swap cards[i] and cards[j]
-          (set! temp-action (-> cards i action))
-          (set! temp-charges (-> cards i charges))
-          (set! temp-max (-> cards i max-charges))
-          (set! (-> cards i action) (-> cards j action))
-          (set! (-> cards i charges) (-> cards j charges))
-          (set! (-> cards i max-charges) (-> cards j max-charges))
-          (set! (-> cards j action) temp-action)
-          (set! (-> cards j charges) temp-charges)
-          (set! (-> cards j max-charges) temp-max)))))
-  (none))

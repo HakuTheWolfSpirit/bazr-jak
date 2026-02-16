@@ -15,9 +15,7 @@
 
 (define *card-db*
   (new 'static 'inline-array card-def CARD-ACTION-COUNT
-    ;; 0: card-none (placeholder for empty/invalid)
     (new 'static 'card-def :action (card-action card-none)              :passive 0 :trash 0 :base-charges 0  :shop-cost 0  :name "???"              :short-name "???")
-    ;; alphabetical by enum name
     (new 'static 'card-def :action (card-action card-blue-eco-charge)   :passive 0 :trash 0 :base-charges 3  :shop-cost 25 :name "Blue Eco Charge"  :short-name "BECO")
     (new 'static 'card-def :action (card-action card-blue-eco-full)     :passive 0 :trash 0 :base-charges 2  :shop-cost 50 :name "Blue Eco Full"    :short-name "BECF")
     (new 'static 'card-def :action (card-action card-bomb-rain)         :passive 1 :trash 0 :base-charges 1  :shop-cost 50 :name "Bomb Rain"        :short-name "BRAI")
@@ -62,10 +60,6 @@
 (defun card-get-base-charges ((action card-action))
   "Return the default charge count for a card action."
   (-> *card-db* (the int action) base-charges))
-
-(defun card-get-shop-cost ((action card-action))
-  "Return the shop cost for a card."
-  (-> *card-db* (the int action) shop-cost))
 
 (defun card-get-name ((action card-action))
   "Return the display name for a card."
