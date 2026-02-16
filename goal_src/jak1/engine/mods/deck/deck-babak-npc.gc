@@ -6,8 +6,7 @@
 ;; dgos: GAME
 
 ;; Spawnable neutral babak NPC with Mario-style text-box dialogue.
-;; Debug-only -- spawned from the Deckbuilder debug menu.
-(declare-file (debug))
+;; Auto-spawns in Sandover Village; also available from the debug menu.
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -204,13 +203,11 @@
 
 (defbehavior babak-npc-init babak-npc ((pos vector) (ent entity-actor))
   "Initialize the babak NPC at the given position with a borrowed entity."
-  (format 0 "babak-npc-init: START~%")
   (stack-size-set! (-> self main-thread) 512)
   (logior! (-> self mask) (process-mask heap-shrunk))
   ;; Set borrowed entity so initialize-skeleton finds babak-ag
   ;; in the correct level's art-group list (not level-default).
   (set! (-> self entity) ent)
-  (format 0 "babak-npc-init: entity set~%")
   ;; collision -- solid sphere so Jak bumps into him
   (let ((cshape (new 'process 'collide-shape self (collide-list-enum hit-by-player))))
     (let ((sphere (new 'process 'collide-shape-prim-sphere cshape (the-as uint 0))))
@@ -224,13 +221,10 @@
     (set! (-> cshape nav-radius) (* 0.75 (-> cshape root-prim local-sphere w)))
     (backup-collide-with-as cshape)
     (set! (-> self root) cshape))
-  (format 0 "babak-npc-init: collision done~%")
   ;; position
   (set! (-> self root trans quad) (-> pos quad))
   ;; skeleton
-  (format 0 "babak-npc-init: calling initialize-skeleton~%")
   (initialize-skeleton self *babak-sg* '())
-  (format 0 "babak-npc-init: skeleton done~%")
   (if (type-type? (-> self root type) collide-shape)
     (update-transforms! (the-as collide-shape (-> self root))))
   ;; face Jak
@@ -239,41 +233,91 @@
   (set! (-> self talk-line) 0)
   (set! (-> self will-talk) #t)
   (set! (-> self last-talk) 0)
-  (format 0 "babak-npc-init: going idle~%")
   (go babak-npc-idle))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Spawner (called from debug menu)
+;; Entity helper
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun babak-npc-find-level-entity ()
+  "Grab the first entity-actor from the current level.
+   Used to borrow a level reference so initialize-skeleton can find babak-ag."
+  (let ((lev (level-get-target-inside *level*)))
+    (when (and lev (= (-> lev status) 'active))
+      (let ((actors (-> lev bsp actors)))
+        (when (and (nonzero? actors) (> (-> actors length) 0))
+          (return (-> actors data 0 actor))))))
+  (the-as entity-actor #f))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Spawner
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define *babak-npc-pp* (the (pointer process) #f))
 
-(defun-debug babak-npc-spawn ()
-  "Spawn a babak NPC in front of Jak."
-  (format 0 "babak-npc-spawn: START~%")
+;; Fixed position in Sandover Village (near sage's hut — adjust as needed)
+(define *babak-npc-village1-pos*
+  (new 'static 'vector :x (meters -153.5) :y (meters 34.0) :z (meters 186.0) :w 1.0))
+
+(defun babak-npc-kill ()
+  "Kill the current babak NPC if it exists."
+  (when (and *babak-npc-pp* (-> *babak-npc-pp* 0))
+    (deactivate (-> *babak-npc-pp* 0))
+    (set! *babak-npc-pp* (the (pointer process) #f)))
+  (none))
+
+(defun babak-npc-alive? ()
+  "Check if the babak NPC process is alive."
+  (and *babak-npc-pp* (-> *babak-npc-pp* 0)))
+
+(defun babak-npc-spawn ()
+  "Spawn a babak NPC 5m in front of Jak (debug menu use)."
   (when (not *target*)
-    (format 0 "babak-npc-spawn: no target~%")
     (return 0))
-  ;; Need a babak entity so initialize-skeleton can find babak-ag
-  (let ((babak-ent (entity-by-type babak)))
-    (format 0 "babak-npc-spawn: entity-by-type returned ~A~%" babak-ent)
-    (when (not babak-ent)
-      (format 0 "babak-npc-spawn: no babak entity in active levels~%")
+  (let ((ent (babak-npc-find-level-entity)))
+    (when (not ent)
       (return 0))
-    ;; kill previous one if it exists
-    (when (and *babak-npc-pp* (-> *babak-npc-pp* 0))
-      (deactivate (-> *babak-npc-pp* 0)))
-    ;; compute position 5m in front of Jak
+    (babak-npc-kill)
     (let ((pos (new 'stack-no-clear 'vector))
           (fwd (new 'stack-no-clear 'vector)))
       (vector-copy! pos (-> *target* root trans))
       (vector-z-quaternion! fwd (-> *target* root quat))
       (vector-normalize! fwd (meters 5))
       (vector+! pos pos fwd)
-      (let ((h (process-spawn babak-npc :init babak-npc-init pos babak-ent
-                             :from *debug-dead-pool* :to *entity-pool*)))
-        (format 0 "babak-npc-spawn: process-spawn returned ~A~%" h)
+      (let ((h (process-spawn babak-npc :init babak-npc-init pos ent
+                             :to *entity-pool*)))
         (when h
           (set! *babak-npc-pp* h)))))
-  (format 0 "babak-npc-spawn: DONE~%")
+  (none))
+
+(defun babak-npc-spawn-at ((pos vector))
+  "Spawn a babak NPC at the given world position."
+  (let ((ent (babak-npc-find-level-entity)))
+    (when (not ent)
+      (return 0))
+    (babak-npc-kill)
+    (let ((h (process-spawn babak-npc :init babak-npc-init pos ent
+                           :to *entity-pool*)))
+      (when h
+        (set! *babak-npc-pp* h))))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Auto-spawn tick (called every frame from mod-custom-code)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun babak-npc-village-tick ()
+  "Auto-spawn babak in village1, despawn when leaving."
+  (when (not *target*)
+    (return 0))
+  (let ((lev (level-get-target-inside *level*)))
+    (when lev
+      (let ((in-village? (= (-> lev name) 'village1)))
+        (cond
+          ;; In village1 and no babak → spawn
+          ((and in-village? (not (babak-npc-alive?)))
+           (babak-npc-spawn-at *babak-npc-village1-pos*))
+          ;; Not in village1 and babak exists → despawn
+          ((and (not in-village?) (babak-npc-alive?))
+           (babak-npc-kill))))))
   (none))

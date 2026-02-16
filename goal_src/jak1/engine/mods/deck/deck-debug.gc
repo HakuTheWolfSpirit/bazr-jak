@@ -51,6 +51,54 @@
   (babak-npc-spawn)
   (the-as object #t))
 
+(defun-debug deck-debug-playground ((arg0 object) (arg1 object))
+  "Playground — write whatever you want here!"
+
+  (dotimes (i 21) 
+    (cond 
+      (
+        (and 
+          (zero? (mod i 3)) 
+          (zero? (mod i 5)) 
+        )
+        (format #t "FIZZBUZZ~%")
+      )
+      (
+        (zero? (mod i 3)) 
+        (format #t "FIZZ~%")
+      )
+      (
+        (zero? (mod i 5)) 
+        (format #t "BUZZ~%")
+      )
+      (else
+        (format #t "~d~%" i)
+      )
+    )
+  )
+
+  (let ((pos (target-pos 0)))
+    (format #t "JAKX: ~f~%" (-> pos x)))
+
+  ;; format prints to the on-screen debug output
+  ;; ~% = newline, ~f = float, ~d = integer, ~A = string/symbol
+  (format #t "=== PLAYGROUND ===~%")
+
+  ;; try some math
+  (let ((a 10)
+        (b 3))
+    (format #t "a = ~d, b = ~d~%" a b)
+    (format #t "a + b = ~d~%" (+ a b))
+    (format #t "a * b = ~d~%" (* a b)))
+
+  ;; read Jak's position
+  (let ((pos (target-pos 0)))
+    (format #t "Jak is at: x=~f y=~f z=~f~%"
+            (-> pos x) (-> pos y) (-> pos z)))
+
+  (format #t "=== END ===~%")
+  (the-as object #t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;; Menus are auto-generated from *card-db* — no per-card boilerplate needed.
@@ -79,6 +127,8 @@
     (debug-menu-append-item deck-menu (new-dm-func "Card Select Screen" #f deck-debug-open-select))
     ;; spawn babak NPC
     (debug-menu-append-item deck-menu (new-dm-func "Spawn Babak NPC" #f deck-debug-spawn-babak))
+    ;; playground
+    (debug-menu-append-item deck-menu (new-dm-func "Playground" #f deck-debug-playground))
     ;; return as submenu item
     (new-dm-submenu "Deckbuilder" deck-menu)))
 
