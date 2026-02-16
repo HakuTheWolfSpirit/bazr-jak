@@ -8,8 +8,9 @@
 ;; Debug menu entries for the Deckbuilder mod.
 (declare-file (debug))
 
-;; forward declaration (deck-select.gc compiles after this file)
+;; forward declarations (these files compile after this one)
 (define-extern deck-select-open! (function none))
+(define-extern babak-npc-spawn (function none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Debug menu callback functions
@@ -45,6 +46,11 @@
   (deck-select-open!)
   (the-as object #t))
 
+(defun-debug deck-debug-spawn-babak ((arg0 object) (arg1 object))
+  "Spawn a friendly babak NPC in front of Jak."
+  (babak-npc-spawn)
+  (the-as object #t))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;; Menus are auto-generated from *card-db* — no per-card boilerplate needed.
@@ -71,6 +77,8 @@
     (debug-menu-append-item deck-menu (debug-menu-make-add-card-menu ctx))
     ;; card selection screen
     (debug-menu-append-item deck-menu (new-dm-func "Card Select Screen" #f deck-debug-open-select))
+    ;; spawn babak NPC
+    (debug-menu-append-item deck-menu (new-dm-func "Spawn Babak NPC" #f deck-debug-spawn-babak))
     ;; return as submenu item
     (new-dm-submenu "Deckbuilder" deck-menu)))
 

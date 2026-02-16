@@ -17,6 +17,7 @@
   "tpage-401.go"
   "tpage-1470.go"
   "assistant-ag.go"
+  "babak-ag.go"
   "evilplant-ag.go"
   "explorer-ag.go"
   "farmer-ag.go"

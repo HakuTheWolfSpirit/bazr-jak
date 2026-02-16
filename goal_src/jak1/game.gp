@@ -2139,6 +2139,7 @@
  "mods/cards/deck-bomb-rain.gc"
  "mods/cards/deck-wet-feet.gc"
  "mods/deck/deck-select.gc"
+ "mods/deck/deck-babak-npc.gc"
  "mods/hud/draw-bitmap.gc"
  "mods/hud/img/card-img-jump.gc"
  "mods/hud/img/card-img-spin-kick.gc"

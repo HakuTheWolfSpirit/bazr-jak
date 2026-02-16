@@ -1,0 +1,279 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-babak-npc.gc
+;; name in dgo: deck-babak-npc
+;; dgos: GAME
+
+;; Spawnable neutral babak NPC with Mario-style text-box dialogue.
+;; Debug-only -- spawned from the Deckbuilder debug menu.
+(declare-file (debug))
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Constants
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defconstant BABAK-NPC-TALK-DIST (meters 6))  ;; how close Jak must be
+(defconstant BABAK-NPC-BOX-X 56)
+(defconstant BABAK-NPC-BOX-Y 160)
+(defconstant BABAK-NPC-BOX-W 400)
+(defconstant BABAK-NPC-BOX-H 50)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Dialogue lines
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *babak-npc-lines* (new 'static 'boxed-array :type string :length 6
+  "Oook ook! ...What? You can understand me?"
+  "I'm tired of fighting. Do you know how many times I've been spin-kicked off a cliff?"
+  "The other lurkers laugh at me. They say I'm too friendly."
+  "Sometimes I just want to sit here and watch the precursor orbs float by."
+  "If you see Gol, tell him I quit. I'm done."
+  "...Now shoo. Before someone sees us talking."))
+
+(defconstant BABAK-NPC-LINE-COUNT 6)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Type
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(deftype babak-npc (process-drawable)
+  ((talk-line  int32)
+   (will-talk  symbol)
+   (last-talk  time-frame))
+  (:states
+    babak-npc-idle
+    babak-npc-talk))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Helpers
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun babak-npc-draw-textbox ((line string))
+  "Draw a Mario-style dialogue box at the bottom of the screen."
+  (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf))
+                                (bucket-id debug-no-zbuf))
+    ;; dark background
+    (draw-sprite2d-xy buf BABAK-NPC-BOX-X BABAK-NPC-BOX-Y
+                      BABAK-NPC-BOX-W BABAK-NPC-BOX-H
+                      (new 'static 'rgba :r #x08 :g #x08 :b #x10 :a #x60))
+    ;; border highlight (top edge)
+    (draw-sprite2d-xy buf BABAK-NPC-BOX-X BABAK-NPC-BOX-Y
+                      BABAK-NPC-BOX-W 1
+                      (new 'static 'rgba :r #x60 :g #x80 :b #xa0 :a #x50)))
+  ;; text (uses subtitle bucket so it draws on top)
+  (let ((font-ctx (new 'stack 'font-context *font-default-matrix*
+                       (+ BABAK-NPC-BOX-X 10) (+ BABAK-NPC-BOX-Y 4) 0.0
+                       (font-color default) (font-flags shadow kerning))))
+    (set! (-> font-ctx width) (the float (- BABAK-NPC-BOX-W 20)))
+    (set! (-> font-ctx height) (the float (- BABAK-NPC-BOX-H 8)))
+    (set! (-> font-ctx scale) 0.6)
+    (set! (-> font-ctx flags) (font-flags shadow kerning middle-vert))
+    (print-game-text line font-ctx #f 128 22))
+  (none))
+
+(defun babak-npc-draw-prompt ()
+  "Draw the 'Press O to talk' prompt."
+  (let ((font-ctx (new 'stack 'font-context *font-default-matrix*
+                       32 140 0.0
+                       (font-color default) (font-flags shadow kerning))))
+    (set! (-> font-ctx width) (the float 440))
+    (set! (-> font-ctx height) (the float 60))
+    (set! (-> font-ctx scale) 0.9)
+    (set! (-> font-ctx flags) (font-flags shadow kerning middle-vert large))
+    (print-game-text (lookup-text! *common-text* (text-id press-to-talk) #f)
+                     font-ctx #f 128 22))
+  (none))
+
+(defun babak-npc-face-target ((obj babak-npc))
+  "Rotate the babak to face Jak."
+  (when *target*
+    (let ((dir (new 'stack-no-clear 'vector)))
+      (vector-! dir (target-pos 0) (-> obj root trans))
+      (set! (-> dir y) 0.0)
+      (vector-normalize! dir 1.0)
+      (forward-up->quaternion (-> obj root quat) dir *y-vector*)))
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; States
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defstate babak-npc-idle (babak-npc)
+  :event (behavior ((proc process) (argc int) (message symbol) (block event-message-block))
+    (case message
+      (('attack 'touch)
+       ;; don't take damage -- stay friendly
+       #f)))
+  :enter (behavior ()
+    (ja-channel-push! 1 (seconds 0.2)))
+  :trans (behavior ()
+    (when (and *target*
+               (-> self will-talk)
+               (< (vector-vector-distance (target-pos 0) (-> self root trans)) BABAK-NPC-TALK-DIST)
+               (not (movie?))
+               (not *progress-process*))
+      ;; face Jak while he's near
+      (babak-npc-face-target self)
+      ;; show prompt
+      (when (and (hud-hidden?) (can-grab-display? self))
+        (babak-npc-draw-prompt)
+        ;; check for circle press
+        (when (cpad-pressed? 0 circle)
+          (logclear! (-> *cpad-list* cpads 0 button0-abs 0) (pad-buttons circle))
+          (logclear! (-> *cpad-list* cpads 0 button0-rel 0) (pad-buttons circle))
+          (go babak-npc-talk)))))
+  :code (behavior ()
+    (loop
+      (ja-no-eval :group! babak-idle-ja :num! (seek!) :frame-num 0.0)
+      (until (ja-done? 0)
+        (suspend)
+        (ja :num! (seek!)))))
+  :post transform-post)
+
+(defstate babak-npc-talk (babak-npc)
+  :event (behavior ((proc process) (argc int) (message symbol) (block event-message-block))
+    (case message
+      (('attack 'touch) #f)))
+  :enter (behavior ()
+    ;; freeze Jak
+    (send-event *target* 'change-mode 'grab)
+    (set! (-> self talk-line) 0)
+    ;; play notice animation
+    (ja-channel-push! 1 (seconds 0.1))
+    (ja-no-eval :group! babak-spot-ja :num! (seek!) :frame-num 0.0)
+    (until (ja-done? 0)
+      (suspend)
+      (ja :num! (seek!))))
+  :trans (behavior ()
+    ;; always face Jak during conversation
+    (babak-npc-face-target self)
+    ;; draw the current dialogue line
+    (when (< (-> self talk-line) BABAK-NPC-LINE-COUNT)
+      (babak-npc-draw-textbox (-> *babak-npc-lines* (-> self talk-line)))))
+  :code (behavior ()
+    ;; loop through each dialogue line
+    (while (< (-> self talk-line) BABAK-NPC-LINE-COUNT)
+      ;; idle animation while showing text
+      (ja-channel-push! 1 (seconds 0.15))
+      ;; alternate between idle and taunt for personality
+      (cond
+        ((= (logand (-> self talk-line) 1) 1)
+         ;; odd lines: taunt gesture
+         (ja-no-eval :group! babak-taunt-ja :num! (seek!) :frame-num 0.0)
+         (until (ja-done? 0)
+           (suspend)
+           (ja :num! (seek!)))
+         ;; hold last frame until button press
+         (loop
+           (when (cpad-pressed? 0 circle)
+             (logclear! (-> *cpad-list* cpads 0 button0-abs 0) (pad-buttons circle))
+             (logclear! (-> *cpad-list* cpads 0 button0-rel 0) (pad-buttons circle))
+             (goto line-done))
+           (suspend)))
+        (else
+         ;; even lines: idle loop, wait for button
+         (loop
+           (ja-no-eval :group! babak-idle-ja :num! (seek!) :frame-num 0.0)
+           (until (ja-done? 0)
+             (when (cpad-pressed? 0 circle)
+               (logclear! (-> *cpad-list* cpads 0 button0-abs 0) (pad-buttons circle))
+               (logclear! (-> *cpad-list* cpads 0 button0-rel 0) (pad-buttons circle))
+               (goto line-done))
+             (suspend)
+             (ja :num! (seek!))))))
+      (label line-done)
+      (+! (-> self talk-line) 1))
+    ;; conversation over -- play give-up wave
+    (ja-channel-push! 1 (seconds 0.15))
+    (ja-no-eval :group! babak-give-up-ja :num! (seek!) :frame-num 0.0)
+    (until (ja-done? 0)
+      (suspend)
+      (ja :num! (seek!)))
+    ;; release Jak
+    (send-event *target* 'end-mode)
+    (set! (-> self will-talk) #f)
+    (set! (-> self last-talk) (-> *display* game-frame-counter))
+    (go babak-npc-idle))
+  :post transform-post)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Init
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defbehavior babak-npc-init babak-npc ((pos vector) (ent entity-actor))
+  "Initialize the babak NPC at the given position with a borrowed entity."
+  (format 0 "babak-npc-init: START~%")
+  (stack-size-set! (-> self main-thread) 512)
+  (logior! (-> self mask) (process-mask heap-shrunk))
+  ;; Set borrowed entity so initialize-skeleton finds babak-ag
+  ;; in the correct level's art-group list (not level-default).
+  (set! (-> self entity) ent)
+  (format 0 "babak-npc-init: entity set~%")
+  ;; collision -- solid sphere so Jak bumps into him
+  (let ((cshape (new 'process 'collide-shape self (collide-list-enum hit-by-player))))
+    (let ((sphere (new 'process 'collide-shape-prim-sphere cshape (the-as uint 0))))
+      (set! (-> sphere prim-core collide-as) (collide-kind enemy))
+      (set! (-> sphere collide-with) (collide-kind target))
+      (set! (-> sphere prim-core action) (collide-action solid))
+      (set! (-> sphere prim-core offense) (collide-offense indestructible))
+      (set! (-> sphere transform-index) 3)
+      (set-vector! (-> sphere local-sphere) 0.0 8192.0 0.0 8192.0)
+      (set-root-prim! cshape sphere))
+    (set! (-> cshape nav-radius) (* 0.75 (-> cshape root-prim local-sphere w)))
+    (backup-collide-with-as cshape)
+    (set! (-> self root) cshape))
+  (format 0 "babak-npc-init: collision done~%")
+  ;; position
+  (set! (-> self root trans quad) (-> pos quad))
+  ;; skeleton
+  (format 0 "babak-npc-init: calling initialize-skeleton~%")
+  (initialize-skeleton self *babak-sg* '())
+  (format 0 "babak-npc-init: skeleton done~%")
+  (if (type-type? (-> self root type) collide-shape)
+    (update-transforms! (the-as collide-shape (-> self root))))
+  ;; face Jak
+  (babak-npc-face-target self)
+  ;; state
+  (set! (-> self talk-line) 0)
+  (set! (-> self will-talk) #t)
+  (set! (-> self last-talk) 0)
+  (format 0 "babak-npc-init: going idle~%")
+  (go babak-npc-idle))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Spawner (called from debug menu)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *babak-npc-pp* (the (pointer process) #f))
+
+(defun-debug babak-npc-spawn ()
+  "Spawn a babak NPC in front of Jak."
+  (format 0 "babak-npc-spawn: START~%")
+  (when (not *target*)
+    (format 0 "babak-npc-spawn: no target~%")
+    (return 0))
+  ;; Need a babak entity so initialize-skeleton can find babak-ag
+  (let ((babak-ent (entity-by-type babak)))
+    (format 0 "babak-npc-spawn: entity-by-type returned ~A~%" babak-ent)
+    (when (not babak-ent)
+      (format 0 "babak-npc-spawn: no babak entity in active levels~%")
+      (return 0))
+    ;; kill previous one if it exists
+    (when (and *babak-npc-pp* (-> *babak-npc-pp* 0))
+      (deactivate (-> *babak-npc-pp* 0)))
+    ;; compute position 5m in front of Jak
+    (let ((pos (new 'stack-no-clear 'vector))
+          (fwd (new 'stack-no-clear 'vector)))
+      (vector-copy! pos (-> *target* root trans))
+      (vector-z-quaternion! fwd (-> *target* root quat))
+      (vector-normalize! fwd (meters 5))
+      (vector+! pos pos fwd)
+      (let ((h (process-spawn babak-npc :init babak-npc-init pos babak-ent
+                             :from *debug-dead-pool* :to *entity-pool*)))
+        (format 0 "babak-npc-spawn: process-spawn returned ~A~%" h)
+        (when h
+          (set! *babak-npc-pp* h)))))
+  (format 0 "babak-npc-spawn: DONE~%")
+  (none))
