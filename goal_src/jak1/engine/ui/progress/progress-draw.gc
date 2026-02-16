@@ -858,7 +858,15 @@
         (((progress-screen pal-now-60hz)) (draw-pal-now-60hz this a1-1))
         (((progress-screen no-disc)) (draw-no-disc this a1-1))
         (((progress-screen bad-disc)) (draw-bad-disc this a1-1))
-        (((progress-screen quit)) (draw-quit this a1-1)))))
+        (((progress-screen quit)) (draw-quit this a1-1))
+        (((progress-screen deck-pregame))
+         (set! (-> a1-1 origin x) (the float (- 50 (-> this left-x-offset))))
+         (set! (-> a1-1 origin y) 70.0)
+         (set! (-> a1-1 scale) 0.6)
+         (set! (-> a1-1 width) (the float 300))
+         (set! (-> a1-1 height) (the float 40))
+         (set! (-> a1-1 flags) (font-flags shadow kerning middle middle-vert large))
+         (print-game-text-scaled "TEST" (-> this transition-percentage-invert) a1-1 128)))))
   0
   (none))
 
