@@ -12,18 +12,21 @@
 ;; (inline-array deck-card) to ensure correct element stride.
 ;; Direct (-> *deck* cards i ...) may use wrong stride.
 
-;; Card config globals (defined in per-card files in mods/cards/)
-(define-extern *deck-gorilla-glue-active* symbol)
-(define-extern *deck-orb-magnet-active* symbol)
-(define-extern *despair-old-lang* int)
-(define-extern *despair-lang-restore* time-frame)
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Global state
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define *deck* (new 'global 'deck-state))
 (define *deckbuilder-enabled* #f)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Input gate
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-should-block-input? ()
+  "Returns #t when the deckbuilder should block all button-mapped actions."
+  (and *deckbuilder-enabled* (-> *deck* initialized)))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Helper: get typed cards pointer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

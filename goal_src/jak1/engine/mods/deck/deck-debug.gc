@@ -51,50 +51,6 @@
   (babak-npc-spawn)
   (the-as object #t))
 
-(defun-debug deck-debug-playground ((arg0 object) (arg1 object))
-  "Playground - write whatever you want here!"
-
-  (dotimes (i 21) 
-    (cond 
-      (
-        (and 
-          (zero? (mod i 3)) 
-          (zero? (mod i 5)) 
-        )
-        (format #t "FIZZBUZZ~%")
-      )
-      (
-        (zero? (mod i 3)) 
-        (format #t "FIZZ~%")
-      )
-      (
-        (zero? (mod i 5)) 
-        (format #t "BUZZ~%")
-      )
-      (else
-        (format #t "~d~%" i)
-      )
-    )
-  )
-
-  (let ((pos (target-pos 0)))
-    (format #t "JAKX: ~f~%" (-> pos x)))
-
-  (format #t "=== PLAYGROUND ===~%")
-
-  (let ((a 10)
-        (b 3))
-    (format #t "a = ~d, b = ~d~%" a b)
-    (format #t "a + b = ~d~%" (+ a b))
-    (format #t "a * b = ~d~%" (* a b)))
-
-  (let ((pos (target-pos 0)))
-    (format #t "Jak is at: x=~f y=~f z=~f~%"
-            (-> pos x) (-> pos y) (-> pos z)))
-
-  (format #t "=== END ===~%")
-  (the-as object #t))
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
 ;; Menus are auto-generated from *card-db*, no per-card boilerplate needed.
@@ -118,7 +74,6 @@
     (debug-menu-append-item deck-menu (debug-menu-make-add-card-menu ctx))
     (debug-menu-append-item deck-menu (new-dm-func "Card Select Screen" #f deck-debug-open-select))
     (debug-menu-append-item deck-menu (new-dm-func "Spawn Babak NPC" #f deck-debug-spawn-babak))
-    (debug-menu-append-item deck-menu (new-dm-func "Playground" #f deck-debug-playground))
     (new-dm-submenu "Deckbuilder" deck-menu)))
 
 ;; Append to root debug menu

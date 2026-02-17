@@ -148,6 +148,23 @@
     (else *hud-color-empty*)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Aspect-correction helpers
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-hud-y-scale ()
+  "Compute the Y axis compression ratio for aspect-correct rendering."
+  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
+         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
+         (gs-y-range (the float (- (-> *video-parms* screen-maxy) (-> *video-parms* screen-miny)))))
+    (/ (* fb-w gs-y-range) (* fb-h 512.0))))
+
+(defun deck-hud-screen-h ()
+  "Compute the effective screen height in GS pixels."
+  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
+         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height))))
+    (the int (/ (* fb-h 512.0) fb-w))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Draw one card slot
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -157,11 +174,7 @@
    Top-left draw position and button placement are derived from the pivot."
   ;; derive top-left from bottom-center pivot
   ;; y = bitmap-compatible card top; vis-h = visual height in font-space (compressed by y-scale)
-  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
-         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
-         (gs-y-range (the float (- (-> *video-parms* screen-maxy) (-> *video-parms* screen-miny))))
-         (y-scale (/ (* fb-w gs-y-range) (* fb-h 512.0)))
-         (vis-h (the int (* (the float HUD-CARD-H) y-scale)))
+  (let* ((vis-h (the int (* (the float HUD-CARD-H) (deck-hud-y-scale))))
          (x (- px (/ HUD-CARD-W 2)))
          (y (- py HUD-CARD-H))
          (cx px))
@@ -207,13 +220,7 @@
 
 (defun deck-hud-draw-deck-pile ((buf dma-buffer) (x int) (y int))
   "Draw the deck pile: deckback image with remaining card count."
-  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
-         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
-         (gs-y-range (the float (- (-> *video-parms* screen-maxy) (-> *video-parms* screen-miny))))
-         (y-scale (/ (* fb-w gs-y-range) (* fb-h 512.0)))
-         (eff-h (the int (* (the float HUD-CARD-H) y-scale)))
-         (remaining (-> *deck* card-count)))
-    (draw-bitmap buf (the (pointer uint32) *card-img-deckback*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W))
+  (draw-bitmap buf (the (pointer uint32) *card-img-deckback*) HUD-CARD-SRC-W HUD-CARD-SRC-H x y HUD-CARD-W)
   (none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -222,11 +229,7 @@
 
 (defun deck-hud-draw-passive ((buf dma-buffer) (x int) (y int))
   "Draw the active passive card at the given position."
-  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
-         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
-         (gs-y-range (the float (- (-> *video-parms* screen-maxy) (-> *video-parms* screen-miny))))
-         (y-scale (/ (* fb-w gs-y-range) (* fb-h 512.0)))
-         (eff-h (the int (* (the float HUD-CARD-H) y-scale)))
+  (let* ((eff-h (the int (* (the float HUD-CARD-H) (deck-hud-y-scale))))
          (cx (+ x (/ HUD-CARD-W 2))))
     (when (-> *deck* passive-active)
       (let ((action (-> *deck* passive action))
@@ -256,9 +259,7 @@
   (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf))
                                 (bucket-id debug-no-zbuf))
     ;; compute bottom Y for passive + deck pile
-    (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
-           (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
-           (screen-h (the int (/ (* fb-h 512.0) fb-w)))
+    (let* ((screen-h (deck-hud-screen-h))
            (bottom-y (- screen-h HUD-CARD-H HUD-BOTTOM-MARGIN)))
       (deck-hud-draw-passive buf HUD-PASSIVE-X bottom-y)
       (deck-hud-draw-deck-pile buf HUD-DECK-X bottom-y))
@@ -267,9 +268,7 @@
     (deck-hud-draw-slot buf 2 HUD-CARD2-PX HUD-CARD2-PY *hud-card2-shear*)
     (deck-hud-draw-slot buf 3 HUD-CARD3-PX HUD-CARD3-PY *hud-card3-shear*))
   ;; deck remaining count (separate subtitle bucket)
-  (let* ((fb-w (the float (-> *pc-settings* framebuffer-scissor-width)))
-         (fb-h (the float (-> *pc-settings* framebuffer-scissor-height)))
-         (screen-h (the int (/ (* fb-h 512.0) fb-w)))
+  (let* ((screen-h (deck-hud-screen-h))
          (bottom-y (- screen-h HUD-CARD-H HUD-BOTTOM-MARGIN))
          (text-y (/ (* (+ bottom-y 46) 222) screen-h)))
     (with-dma-buffer-add-bucket ((buf2 (-> (current-frame) global-buf))

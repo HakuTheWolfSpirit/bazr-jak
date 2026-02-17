@@ -83,26 +83,15 @@
 
 (defun card-random ()
   "Return a random non-passive non-trash card-action (uniform distribution).
-   Iterates *card-db* so the pool auto-adapts when cards are added."
-  (let ((count 0))
-    ;; first pass: count eligible cards
+   Single-pass reservoir sampling over *card-db*; auto-adapts when cards are added."
+  (let ((chosen (card-action card-jump))
+        (count 0))
     (dotimes (i CARD-ACTION-COUNT)
       (when (and (!= i 0)
                  (= (-> *card-db* i passive) 0)
                  (= (-> *card-db* i trash) 0))
-        (+! count 1)))
-    ;; pick random index
-    (when (<= count 0) (return (card-action card-jump)))
-    (let ((target (deck-rng-int-range 0 count))
-          (seen 0))
-      ;; second pass: find the nth eligible card
-      (dotimes (i CARD-ACTION-COUNT)
-        (when (and (!= i 0)
-                   (= (-> *card-db* i passive) 0)
-                   (= (-> *card-db* i trash) 0))
-          (when (= seen target)
-            (return (-> *card-db* i action)))
-          (+! seen 1)))))
-  ;; fallback (should not reach here)
-  (card-action card-jump))
+        (+! count 1)
+        (when (= (deck-rng-int-range 0 count) 0)
+          (set! chosen (-> *card-db* i action)))))
+    chosen))
 

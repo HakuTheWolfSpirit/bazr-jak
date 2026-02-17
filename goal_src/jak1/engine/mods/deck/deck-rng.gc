@@ -45,3 +45,10 @@
       min-val
       (+ min-val (mod positive range)))))
 
+(defun deck-rng-float-range ((min-val float) (max-val float))
+  "Return a random float in [min-val, max-val) using seeded RNG."
+  (let* ((raw (the int (deck-rng-next)))
+         (positive (logand raw #x7FFFFFFF))
+         (normalized (/ (the float positive) (the float #x7FFFFFFF))))
+    (+ min-val (* normalized (- max-val min-val)))))
+

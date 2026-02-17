@@ -31,8 +31,8 @@
   "Spawn a bomb above Jak at a random offset when the interval has elapsed."
   (when (time-elapsed? *bomb-rain-last-spawn* BOMB-RAIN-INTERVAL)
     (set! *bomb-rain-last-spawn* (current-time))
-    (let ((angle (rand-vu-float-range 0.0 65536.0))
-          (dist  (rand-vu-float-range 0.0 BOMB-RAIN-RADIUS))
+    (let ((angle (deck-rng-float-range 0.0 65536.0))
+          (dist  (deck-rng-float-range 0.0 BOMB-RAIN-RADIUS))
           (pos   (new 'stack-no-clear 'vector))
           (vel   (new 'stack-no-clear 'vector))
           (jak-pos (target-pos 0)))

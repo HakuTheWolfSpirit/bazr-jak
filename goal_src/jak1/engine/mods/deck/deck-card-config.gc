@@ -1,0 +1,136 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; name: deck-card-config.gc
+;; name in dgo: deck-card-config
+;; dgos: GAME
+
+;; All card-specific configuration globals and surfaces for the Deckbuilder mod.
+;; System-level config (selection screen state) is also here.
+;; Compiles early (before deck-core and deck-execute) so no define-extern needed.
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; System config
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define *deck-select-active* #f)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Simple card config globals
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; Boosted Uppercut
+(define *deck-boosted-uppercut-height-factor* 1.4)
+(define *deck-boosted-uppercut-forward-vel* 276480.0)
+
+;; Damage Boost
+(define *deck-damage-boost-shove-up* (meters 12))
+(define *deck-damage-boost-shove-back* (meters 3))
+
+;; Despair Trap
+(define *despair-old-lang* -1)            ;; -1 = no restore pending
+(define *despair-lang-restore* (the time-frame 0))
+
+;; Jump Boost passive
+(define *deck-jump-boost-factor* 1.15)
+
+;; Launchpad Jump
+(define *deck-launchpad-jump-height* 163840.0)
+
+;; Orb Magnet passive
+(define *deck-orb-magnet-active* #f)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Surface configs
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; Fast Walk passive: same as *walk-mods* but 30% higher movement speed
+(define *deck-fast-walk-mods*
+  (new 'static
+       'surface
+       :name 'deck-fast
+       :turnv 131072.0
+       :turnvv 524288.0
+       :tiltv 65536.0
+       :tiltvv 131072.0
+       :transv-max 53248.0
+       :target-speed 53248.0
+       :seek0 1.0
+       :seek90 1.0
+       :seek180 1.0
+       :fric 1.0
+       :nonlin-fric-dist 1.0
+       :slip-factor 1.0
+       :slide-factor 1.0
+       :slope-up-factor 1.0
+       :slope-down-factor 1.0
+       :slope-slip-angle 1.0
+       :impact-fric 1.0
+       :bend-factor 1.0
+       :bend-speed 1.0
+       :alignv 1.0
+       :slope-up-traction 1.0
+       :align-speed 1.0
+       :flags (surface-flags allow-look-around)))
+
+;; Gorilla Glue passive: slip/slide/slope-down zeroed to prevent slope sliding
+(define *deck-gorilla-glue-active* #f)
+
+(define *deck-gorilla-glue-mods*
+  (new 'static
+       'surface
+       :name 'deck-glue
+       :turnv 131072.0
+       :turnvv 524288.0
+       :tiltv 65536.0
+       :tiltvv 131072.0
+       :transv-max 40960.0
+       :target-speed 40960.0
+       :seek0 1.0
+       :seek90 1.0
+       :seek180 1.0
+       :fric 1.0
+       :nonlin-fric-dist 1.0
+       :slip-factor 0.0           ;; no gravity-based slope acceleration
+       :slide-factor 0.0          ;; no lateral slide on contact
+       :slope-up-factor 1.0
+       :slope-down-factor 0.0     ;; no downhill velocity boost
+       :slope-slip-angle 1.0
+       :impact-fric 1.0
+       :bend-factor 1.0
+       :bend-speed 1.0
+       :alignv 1.0
+       :slope-up-traction 1.0
+       :align-speed 1.0
+       :flags (surface-flags allow-look-around)))
+
+;; Ice trash card: slippery surface while ice timer active
+(define *deck-ice-timer* (seconds 5))
+
+(define *deck-ice-walk-mods*
+  (new 'static
+       'surface
+       :name 'deck-ice
+       :turnv 65536.0
+       :turnvv 524288.0
+       :tiltv 65536.0
+       :tiltvv 131072.0
+       :transv-max 61440.0
+       :target-speed 61440.0
+       :seek0 0.16
+       :seek90 0.16
+       :seek180 0.096
+       :fric 0.155
+       :nonlin-fric-dist 800.0
+       :slip-factor 0.7
+       :slide-factor 1.0
+       :slope-up-factor 1.0
+       :slope-down-factor 1.0
+       :slope-slip-angle 16384.0
+       :impact-fric 1.0
+       :bend-factor 1.0
+       :bend-speed 4.0
+       :alignv 1.0
+       :slope-up-traction 1.0
+       :align-speed 1.0
+       :flags (surface-flags no-turn-around no-rotate-toward-transv)))

@@ -352,24 +352,14 @@
   "orb-placer.o" ;; added
   "mod-custom-code.o" ;; added
   "mod-debug.o" ;; added
-  ;; deckbuilder mod (order matters: types -> config -> rng -> data -> core)
+  ;; deckbuilder mod (order matters: types -> card-config -> rng -> data -> core)
   "deck-types.o"
-  "deck-config.o"
+  "deck-card-config.o"
   "deck-rng.o"
   "deck-data.o"
   "deck-core.o"
   "deck-debug.o"
-  "deck-input.o"
   "deck-execute.o"
-  "deck-boosted-uppercut.o"
-  "deck-damage-boost.o"
-  "deck-despair-trap.o"
-  "deck-fast-walk.o"
-  "deck-gorilla-glue.o"
-  "deck-ice.o"
-  "deck-jump-boost.o"
-  "deck-launchpad-jump.o"
-  "deck-orb-magnet.o"
   "deck-snowball.o"
   "deck-cannon.o"
   "deck-bomb-rain.o"
