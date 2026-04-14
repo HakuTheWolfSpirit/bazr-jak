@@ -23,7 +23,11 @@
 
 ;; deck-core.gc
 (define-extern deck-init-empty! (function uint none))
+(define-extern deck-add-card! (function int none))
 (define-extern deck-should-block-input? (function symbol))
+(define-extern deck-save-to-game-save! (function game-save none))
+(define-extern deck-load-from-game-save! (function game-save none))
+(define-extern *deckbuilder-enabled* symbol)
 (define *deck-pending-init* #f)
 ;; deck-select.gc
 (define-extern deck-select-render (function none))
@@ -42,8 +46,7 @@
              *target*
              (not *progress-process*))
     (set! *deck-pending-init* #f)
-    (set! *deckbuilder-enabled* #t)
-    (deck-init-empty! (the uint (current-time))))
+    (set! *deckbuilder-enabled* #t))
   (when *debug-segment*
     (orb-placer-maintenance))
   (none))
@@ -109,6 +112,18 @@
     (('blackout)
      ;; Code here runs after jak dies (and any death cutscene finishes), during the blackout before he spawns
      ))
+  (none))
+
+(defun runs-on-save ((save game-save))
+  (deck-save-to-game-save! save)
+  (none))
+
+(defun runs-on-load ((save game-save))
+  (deck-load-from-game-save! save)
+  ;; The load function restores initialized to #t if deck data was found.
+  ;; We temporarily set deckbuilder-enabled to check, then clear it.
+  ;; The pending-init flag will re-enable it once in-game.
+  (set! *deck-pending-init* #t)
   (none))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;

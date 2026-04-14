@@ -134,6 +134,12 @@
   (format 0 "Deckbuilder: initialized empty deck with seed ~D~%" seed)
   (none))
 
+(defun deck-init-new-game! ()
+  "Initialize a new deckbuilder run with starter cards."
+  (deck-init-empty! (the uint (current-time)))
+  (deck-add-card! (the int (card-action card-jump)))
+  (none))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Charge management
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -159,34 +165,35 @@
 ;; Adding cards (shop/lootbox)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defun deck-add-card! ((action card-action))
+(defun deck-add-card! ((action int))
   "Add a new card to the deck (shuffled into a random position)."
-  (when (>= (-> *deck* card-count) DECK-MAX-CARDS)
-    (format 0 "Deckbuilder: deck is full! Cannot add card.~%")
-    (return 0))
-  ;; add card at end
-  (let ((cards (deck-cards))
-        (idx (-> *deck* card-count))
-        (charges (card-get-base-charges action)))
-    (set! (-> cards idx action) action)
-    (set! (-> cards idx charges) charges)
-    (set! (-> cards idx max-charges) charges)
-    (set! (-> *deck* card-count) (+ idx 1))
-    ;; shuffle it into a random position (swap with a random card in the deck)
-    (let* ((count (-> *deck* card-count))
-           (new-idx (- count 1))
-           (swap-idx (deck-rng-int-range 0 count)))
-      (when (!= new-idx swap-idx)
-        (let ((ta (-> cards new-idx action))
-              (tc (-> cards new-idx charges))
-              (tm (-> cards new-idx max-charges)))
-          (set! (-> cards new-idx action) (-> cards swap-idx action))
-          (set! (-> cards new-idx charges) (-> cards swap-idx charges))
-          (set! (-> cards new-idx max-charges) (-> cards swap-idx max-charges))
-          (set! (-> cards swap-idx action) ta)
-          (set! (-> cards swap-idx charges) tc)
-          (set! (-> cards swap-idx max-charges) tm)))))
-  (format 0 "Deckbuilder: added ~S to deck (now ~D cards)~%" (card-get-name action) (-> *deck* card-count))
+  (let ((act (the card-action action)))
+    (when (>= (-> *deck* card-count) DECK-MAX-CARDS)
+      (format 0 "Deckbuilder: deck is full! Cannot add card.~%")
+      (return 0))
+    ;; add card at end
+    (let ((cards (deck-cards))
+          (idx (-> *deck* card-count))
+          (charges (card-get-base-charges act)))
+      (set! (-> cards idx action) act)
+      (set! (-> cards idx charges) charges)
+      (set! (-> cards idx max-charges) charges)
+      (set! (-> *deck* card-count) (+ idx 1))
+      ;; shuffle it into a random position (swap with a random card in the deck)
+      (let* ((count (-> *deck* card-count))
+             (new-idx (- count 1))
+             (swap-idx (deck-rng-int-range 0 count)))
+        (when (!= new-idx swap-idx)
+          (let ((ta (-> cards new-idx action))
+                (tc (-> cards new-idx charges))
+                (tm (-> cards new-idx max-charges)))
+            (set! (-> cards new-idx action) (-> cards swap-idx action))
+            (set! (-> cards new-idx charges) (-> cards swap-idx charges))
+            (set! (-> cards new-idx max-charges) (-> cards swap-idx max-charges))
+            (set! (-> cards swap-idx action) ta)
+            (set! (-> cards swap-idx charges) tc)
+            (set! (-> cards swap-idx max-charges) tm)))))
+    (format 0 "Deckbuilder: added ~S to deck (now ~D cards)~%" (card-get-name act) (-> *deck* card-count)))
   ;; auto-fill empty hand slots
   (dotimes (i HAND-SIZE)
     (when (not (-> *deck* hand i occupied))
@@ -223,4 +230,40 @@
               (card-get-short-name (-> cards i action))
               (-> cards i charges))))
   (format 0 "========================~%")
+  (none))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Save / Load
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defconstant DECK-SAVE-SIZE (size-of deck-state))
+
+(defun deck-save-to-game-save! ((save game-save))
+  "Append deck state as a tagged blob to the game-save."
+  (when (not (-> *deck* initialized))
+    (return 0))
+  (let* ((tag-ptr (the-as game-save-tag (&+ (the-as pointer (-> save tag)) (-> save length))))
+         (data-ptr (the-as pointer (&+ (the-as pointer tag-ptr) 16))))
+    (set! (-> tag-ptr elt-type) (game-save-elt deck-state))
+    (set! (-> tag-ptr elt-count) 1)
+    (set! (-> tag-ptr elt-size) (the-as uint DECK-SAVE-SIZE))
+    (mem-copy! data-ptr (the-as pointer *deck*) DECK-SAVE-SIZE)
+    ;; update save length (aligned to 16 bytes)
+    (set! (-> save length) (&- (&+ data-ptr (logand -16 (+ DECK-SAVE-SIZE 15)))
+                                (the-as uint (the-as pointer (-> save tag))))))
+  (format 0 "Deckbuilder: saved deck state (~D bytes)~%" DECK-SAVE-SIZE)
+  (none))
+
+(defun deck-load-from-game-save! ((save game-save))
+  "Scan save tags for deck-state and restore."
+  (let ((data (the-as game-save-tag (-> save tag))))
+    (while (< (the-as int data) (the-as int (&+ (the-as pointer (-> save tag)) (-> save length))))
+      (when (= (-> data elt-type) (game-save-elt deck-state))
+        (let ((src (the-as pointer (&+ (the-as pointer data) 16))))
+          (mem-copy! (the-as pointer *deck*) src (min (the int (-> data elt-size)) DECK-SAVE-SIZE)))
+        (format 0 "Deckbuilder: restored deck state from save~%")
+        (return 0))
+      (set! data
+            (the-as game-save-tag
+                    (&+ (the-as pointer data) (logand -16 (+ (* (the-as int (-> data elt-size)) (-> data elt-count)) 31)))))))
   (none))

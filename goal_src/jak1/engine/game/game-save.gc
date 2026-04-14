@@ -7,6 +7,10 @@
 (require "engine/ps2/memcard-h.gc")
 (require "engine/load/loader.gc")
 
+;; mod hooks for save/load
+(define-extern runs-on-save (function game-save none))
+(define-extern runs-on-load (function game-save none))
+
 ;; The game-save system implements the "background autosave" feature.
 
 ;; The process works like this:
@@ -93,7 +97,8 @@
   (vibration 506)
   (play-hints 507)
   (video-mode 508)
-  (aspect-ratio 509))
+  (aspect-ratio 509)
+  (deck-state 600))
 
 ;; DECOMP BEGINS
 
@@ -1062,6 +1067,7 @@
         ;; for the port we clear the entire spool buffer instead, entirely bypassing this potential issue.
         (set! (-> self save) (new 'loading-level 'game-save (- SPOOL_HEAP_SIZE (psize-of game-save))))
         (save-game! *game-info* (-> self save) "save")
+        (runs-on-save (-> self save))
         (set! loading-level (the-as kheap gp-0))
         ;0
         (when *debug-segment*
@@ -1123,6 +1129,7 @@
       (set-setting! 'sfx-volume 'abs 0.0 0)
       (set! (-> *game-info* mode) 'play)
       (initialize! *game-info* 'game (-> self save) (the-as string #f))
+      (runs-on-load (-> self save))
       (set-master-mode 'game)
       (add-setting! 'process-mask 'set 0.0 (process-mask progress))
       (apply-settings *setting-control*)

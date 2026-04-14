@@ -5,6 +5,7 @@
 ;; deckbuilder
 (define-extern *deckbuilder-enabled* symbol)
 (define-extern *deck-pending-init* symbol)
+(define-extern deck-init-new-game! (function none))
 (define-extern deck-clear-state! (function none))
 
 #| Code for the progress menu in the PC port. The original code is still loaded, this just has some overriden functions. |#
@@ -2969,6 +2970,9 @@
              (else (sound-play "cursor-options") (set! (-> obj next-display-state) (progress-screen invalid)))))
           (((progress-screen deck-pregame))
            (sound-play "start-options")
+           ;; init deck data now (before save slot) so it's included in auto-save
+           (deck-init-new-game!)
+           ;; UI activation deferred until in-game
            (set! *deck-pending-init* #t)
            (set! (-> obj next-display-state) (progress-screen save-game-title)))
           (((progress-screen memcard-format))

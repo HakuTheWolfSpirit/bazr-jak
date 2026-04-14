@@ -28,7 +28,7 @@
 
 (defun-debug deck-debug-add-random ((arg0 object) (arg1 object))
   "Add a random weighted card to the deck."
-  (deck-add-card! (card-random))
+  (deck-add-card! (the int (card-random)))
   (the-as object #t))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -38,7 +38,7 @@
 
 (defun-debug deck-debug-add-card-generic ((action object) (msg object))
   "Add one copy of the given card to the deck. arg0 = card-action enum value."
-  (deck-add-card! (the card-action action))
+  (deck-add-card! (the int action))
   (the-as object #t))
 
 (defun-debug deck-debug-open-select ((arg0 object) (arg1 object))

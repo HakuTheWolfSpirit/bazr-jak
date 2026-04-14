@@ -77,7 +77,7 @@
 (defun deck-select-confirm! ()
   "Confirm the currently highlighted card, add it to the deck, and close."
   (let ((chosen (deck-select-get-choice *deck-select-cursor*)))
-    (deck-add-card! chosen)
+    (deck-add-card! (the int chosen))
     (format 0 "Deckbuilder: selected ~S~%" (card-get-name chosen)))
   (set! *deck-select-active* #f)
   (set-master-mode 'game)
