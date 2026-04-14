@@ -55,6 +55,16 @@
 (defconstant CARD-ACTION-COUNT 36)
 (defconstant DECK-MAX-CARDS 200)
 (defconstant HAND-SIZE 4)
+(defconstant LEVEL-COUNT 16)
+
+;; Minimum card requirements for a level (used by booster pack generation)
+(deftype level-req (structure)
+  ((height    int32)    ;; minimum height-gain charges needed
+   (attack    int32)    ;; minimum attack charges needed
+   (fly-break int32)    ;; minimum scout-fly-breaker charges needed
+   (yeco      int32)    ;; minimum yellow eco shot charges needed
+   (reach     int32)    ;; minimum long-reach charges needed
+   (name      string))) ;; level name for debug
 
 ;; Slot-to-button mapping:
 ;; Slot 0 = Cross (x)
@@ -91,6 +101,16 @@
    (ice-timer        time-frame)
    (initialized      symbol)))
 
+;; Card tags for booster pack generation (bitfield)
+(defenum card-tag
+  :type int32
+  :bitfield #t
+  (height 0)           ;; vertical height gain
+  (attack 1)           ;; any attack move
+  (fly-break 2)        ;; can break scout fly crates
+  (yeco 3)             ;; yellow eco shot
+  (reach 4))           ;; long horizontal gap reach
+
 ;; Static card definition (database entry for lookup)
 (deftype card-def (structure)
   ((action      card-action)
@@ -98,5 +118,6 @@
    (trap        int32)         ;; 1 = trap (negative instant effect), 0 = normal
    (base-charges int32)
    (shop-cost   int32)
+   (tags        card-tag)      ;; bitfield tags for pack generation
    (name        string)
    (short-name  string)))

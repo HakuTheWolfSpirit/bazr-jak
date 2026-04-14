@@ -16,6 +16,165 @@
 (define *deck-select-active* #f)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Level requirements
+;; Minimum charges the player needs (cumulative) to beat each level.
+;; Used by booster pack generation to guarantee beatable runs.
+;; Values are placeholders — tune as levels are play-tested.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defenum level-id
+  :type int32
+  (geyser-rock 0)
+  (sandover-village 1)
+  (sentinel-beach 2)
+  (forbidden-jungle 3)
+  (misty-island 4)
+  (fire-canyon 5)
+  (rock-village 6)
+  (lost-precursor-city 7)
+  (boggy-swamp 8)
+  (precursor-basin 9)
+  (mountain-pass 10)
+  (volcanic-crater 11)
+  (snowy-mountain 12)
+  (spider-cave 13)
+  (lava-tube 14)
+  (citadel 15))
+
+(define *level-reqs*
+  (new 'static 'inline-array level-req LEVEL-COUNT
+    (new 'static 'level-req ;; geyser-rock
+      :height 24
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Geyser Rock"
+    )
+    (new 'static 'level-req ;; sandover-village
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Sandover Village"
+    )
+    (new 'static 'level-req ;; sentinel-beach
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Sentinel Beach"
+    )
+    (new 'static 'level-req ;; forbidden-jungle
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Forbidden Jungle"
+    )
+    (new 'static 'level-req ;; misty-island
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Misty Island"
+    )
+    (new 'static 'level-req ;; fire-canyon
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Fire Canyon"
+    )
+    (new 'static 'level-req ;; rock-village
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Rock Village"
+    )
+    (new 'static 'level-req ;; lost-precursor-city
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Lost Precursor City"
+    )
+    (new 'static 'level-req ;; boggy-swamp
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Boggy Swamp"
+    )
+    (new 'static 'level-req ;; precursor-basin
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Precursor Basin"
+    )
+    (new 'static 'level-req ;; mountain-pass
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Mountain Pass"
+    )
+    (new 'static 'level-req ;; volcanic-crater
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Volcanic Crater"
+    )
+    (new 'static 'level-req ;; snowy-mountain
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Snowy Mountain"
+    )
+    (new 'static 'level-req ;; spider-cave
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Spider Cave"
+    )
+    (new 'static 'level-req ;; lava-tube
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Lava Tube"
+    )
+    (new 'static 'level-req ;; citadel
+      :height 0
+      :attack 0
+      :fly-break 0
+      :yeco 0
+      :reach 0
+      :name "Gol and Maias Citadel"
+    )
+  )
+)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Simple card config globals
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 

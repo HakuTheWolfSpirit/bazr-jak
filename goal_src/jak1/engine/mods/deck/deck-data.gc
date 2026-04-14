@@ -15,43 +15,368 @@
 
 (define *card-db*
   (new 'static 'inline-array card-def CARD-ACTION-COUNT
-    (new 'static 'card-def :action (card-action card-none)              :passive 0 :trap 0 :base-charges 0  :shop-cost 0  :name "???"              :short-name "???")
-    (new 'static 'card-def :action (card-action card-blue-eco-charge)   :passive 0 :trap 0 :base-charges 3  :shop-cost 25 :name "Blue Eco Charge"  :short-name "BECO")
-    (new 'static 'card-def :action (card-action card-blue-eco-full)     :passive 0 :trap 0 :base-charges 2  :shop-cost 50 :name "Blue Eco Full"    :short-name "BECF")
-    (new 'static 'card-def :action (card-action card-bomb-rain)         :passive 1 :trap 0 :base-charges 1  :shop-cost 50 :name "Bomb Rain"        :short-name "BRAI")
-    (new 'static 'card-def :action (card-action card-boosted-uppercut)  :passive 0 :trap 0 :base-charges 3  :shop-cost 50 :name "Boosted Uppercut" :short-name "BUPR")
-    (new 'static 'card-def :action (card-action card-cannon)            :passive 0 :trap 0 :base-charges 3  :shop-cost 25 :name "Cannon"           :short-name "CANN")
-    (new 'static 'card-def :action (card-action card-crouch)            :passive 0 :trap 0 :base-charges 5  :shop-cost 5  :name "Crouch"           :short-name "DUCK")
-    (new 'static 'card-def :action (card-action card-crouch-uppercut)   :passive 0 :trap 0 :base-charges 5  :shop-cost 10 :name "Crouch Uppercut"  :short-name "CUPR")
-    (new 'static 'card-def :action (card-action card-damage-boost)      :passive 0 :trap 0 :base-charges 5  :shop-cost 25 :name "Damage Boost"     :short-name "DBST")
-    (new 'static 'card-def :action (card-action card-despair-trap)      :passive 0 :trap 1 :base-charges 1  :shop-cost 0  :name "Despair Trap"     :short-name "DSPR")
-    (new 'static 'card-def :action (card-action card-dive)              :passive 0 :trap 0 :base-charges 6  :shop-cost 10 :name "Dive"             :short-name "DIVE")
-    (new 'static 'card-def :action (card-action card-double-jump)       :passive 0 :trap 0 :base-charges 8  :shop-cost 10 :name "Double Jump"      :short-name "DJMP")
-    (new 'static 'card-def :action (card-action card-explode)           :passive 0 :trap 0 :base-charges 3  :shop-cost 30 :name "Explode"          :short-name "BOOM")
-    (new 'static 'card-def :action (card-action card-fast-walk)         :passive 1 :trap 0 :base-charges 1  :shop-cost 50 :name "Fast Walk"        :short-name "FWLK")
-    (new 'static 'card-def :action (card-action card-gorilla-glue)      :passive 1 :trap 0 :base-charges 1  :shop-cost 50 :name "Gorilla Glue"     :short-name "GLUE")
-    (new 'static 'card-def :action (card-action card-green-eco-consume) :passive 0 :trap 0 :base-charges 3  :shop-cost 25 :name "Green Eco Heal"   :short-name "HEAL")
-    (new 'static 'card-def :action (card-action card-green-eco-pill)    :passive 0 :trap 1 :base-charges 1  :shop-cost 0  :name "Eco Pill"         :short-name "PILL")
-    (new 'static 'card-def :action (card-action card-high-jump)         :passive 0 :trap 0 :base-charges 6  :shop-cost 10 :name "High Jump"        :short-name "HJMP")
-    (new 'static 'card-def :action (card-action card-ice)               :passive 0 :trap 1 :base-charges 1  :shop-cost 0  :name "Ice"              :short-name "ICE")
-    (new 'static 'card-def :action (card-action card-jump)              :passive 0 :trap 0 :base-charges 10 :shop-cost 10 :name "Jump"             :short-name "JMP")
-    (new 'static 'card-def :action (card-action card-jump-boost)        :passive 1 :trap 0 :base-charges 1  :shop-cost 50 :name "Jump Boost"       :short-name "JBST")
-    (new 'static 'card-def :action (card-action card-launchpad-jump)    :passive 0 :trap 0 :base-charges 3  :shop-cost 25 :name "Launchpad Jump"   :short-name "LPJP")
-    (new 'static 'card-def :action (card-action card-orb-magnet)        :passive 1 :trap 0 :base-charges 1  :shop-cost 50 :name "Orb Magnet"       :short-name "OMAG")
-    (new 'static 'card-def :action (card-action card-punch)             :passive 0 :trap 0 :base-charges 8  :shop-cost 10 :name "Punch"            :short-name "PNCH")
-    (new 'static 'card-def :action (card-action card-punch-uppercut)    :passive 0 :trap 0 :base-charges 5  :shop-cost 10 :name "Punch Uppercut"   :short-name "PUPR")
-    (new 'static 'card-def :action (card-action card-quad-jump)         :passive 0 :trap 0 :base-charges 3  :shop-cost 50 :name "Quad Jump"        :short-name "QJMP")
-    (new 'static 'card-def :action (card-action card-red-eco-ground-pound) :passive 0 :trap 0 :base-charges 5 :shop-cost 25 :name "Red Eco Pound"  :short-name "RGPD")
-    (new 'static 'card-def :action (card-action card-red-eco-punch)     :passive 0 :trap 0 :base-charges 5  :shop-cost 25 :name "Red Eco Punch"    :short-name "RPCH")
-    (new 'static 'card-def :action (card-action card-red-eco-spin-kick) :passive 0 :trap 0 :base-charges 5  :shop-cost 25 :name "Red Eco Spin"     :short-name "RSPN")
-    (new 'static 'card-def :action (card-action card-roll)              :passive 0 :trap 0 :base-charges 8  :shop-cost 10 :name "Roll"             :short-name "ROLL")
-    (new 'static 'card-def :action (card-action card-roll-jump)         :passive 0 :trap 0 :base-charges 6  :shop-cost 10 :name "Roll Jump"        :short-name "RJMP")
-    (new 'static 'card-def :action (card-action card-snowball)          :passive 0 :trap 0 :base-charges 1  :shop-cost 25 :name "Snowball"         :short-name "SNBL")
-    (new 'static 'card-def :action (card-action card-spin-kick)         :passive 0 :trap 0 :base-charges 8  :shop-cost 10 :name "Spin Kick"       :short-name "SPIN")
-    (new 'static 'card-def :action (card-action card-trip)              :passive 0 :trap 1 :base-charges 1  :shop-cost 0  :name "Trip"             :short-name "TRIP")
-    (new 'static 'card-def :action (card-action card-wet-feet)          :passive 0 :trap 0 :base-charges 5  :shop-cost 15 :name "Wet Feet"         :short-name "WFET")
-    (new 'static 'card-def :action (card-action card-yellow-eco-shot)   :passive 0 :trap 0 :base-charges 10 :shop-cost 25 :name "Yellow Eco Shot"  :short-name "YECO")
-    ))
+    (new 'static 'card-def 
+      :action (card-action card-none)              
+      :passive 0 
+      :trap 0 
+      :base-charges 0  
+      :shop-cost 0  
+      :tags (card-tag) 
+      :name "???"              
+      :short-name "???"
+    )
+    (new 'static 'card-def 
+      :action (card-action card-blue-eco-charge)   
+      :passive 0 
+      :trap 0 
+      :base-charges 3  
+      :shop-cost 25 
+      :tags (card-tag fly-break) 
+      :name "Blue Eco Charge"  
+      :short-name "BECO"
+    )
+    (new 'static 'card-def 
+      :action (card-action card-blue-eco-full)     
+      :passive 0 
+      :trap 0 
+      :base-charges 2  
+      :shop-cost 50 
+      :tags (card-tag fly-break) 
+      :name "Blue Eco Full"    
+      :short-name "BECF"
+    )
+    (new 'static 'card-def
+      :action (card-action card-bomb-rain)
+      :passive 1
+      :trap 0
+      :base-charges 1
+      :shop-cost 50
+      :tags (card-tag)
+      :name "Bomb Rain"
+      :short-name "BRAI"
+    )
+    (new 'static 'card-def
+      :action (card-action card-boosted-uppercut)
+      :passive 0
+      :trap 0
+      :base-charges 3
+      :shop-cost 50
+      :tags (card-tag height attack fly-break reach)
+      :name "Boosted Uppercut"
+      :short-name "BUPR"
+    )
+    (new 'static 'card-def
+      :action (card-action card-cannon)
+      :passive 0
+      :trap 0
+      :base-charges 3
+      :shop-cost 25
+      :tags (card-tag attack fly-break)
+      :name "Cannon"
+      :short-name "CANN"
+    )
+    (new 'static 'card-def
+      :action (card-action card-crouch)
+      :passive 0
+      :trap 0
+      :base-charges 5
+      :shop-cost 5
+      :tags (card-tag)
+      :name "Crouch"
+      :short-name "DUCK"
+    )
+    (new 'static 'card-def
+      :action (card-action card-crouch-uppercut)
+      :passive 0
+      :trap 0
+      :base-charges 5
+      :shop-cost 10
+      :tags (card-tag height attack fly-break)
+      :name "Crouch Uppercut"
+      :short-name "CUPR"
+    )
+    (new 'static 'card-def
+      :action (card-action card-damage-boost)
+      :passive 0
+      :trap 0
+      :base-charges 5
+      :shop-cost 25
+      :tags (card-tag attack)
+      :name "Damage Boost"
+      :short-name "DBST"
+    )
+    (new 'static 'card-def
+      :action (card-action card-despair-trap)
+      :passive 0
+      :trap 1
+      :base-charges 1
+      :shop-cost 0
+      :tags (card-tag)
+      :name "Despair Trap"
+      :short-name "DSPR"
+    )
+    (new 'static 'card-def
+      :action (card-action card-dive)
+      :passive 0
+      :trap 0
+      :base-charges 6
+      :shop-cost 10
+      :tags (card-tag attack fly-break)
+      :name "Dive"
+      :short-name "DIVE"
+    )
+    (new 'static 'card-def
+      :action (card-action card-double-jump)
+      :passive 0
+      :trap 0
+      :base-charges 8
+      :shop-cost 10
+      :tags (card-tag height reach)
+      :name "Double Jump"
+      :short-name "DJMP"
+    )
+    (new 'static 'card-def
+      :action (card-action card-explode)
+      :passive 0
+      :trap 0
+      :base-charges 3
+      :shop-cost 30
+      :tags (card-tag attack fly-break)
+      :name "Explode"
+      :short-name "BOOM"
+    )
+    (new 'static 'card-def
+      :action (card-action card-fast-walk)
+      :passive 1
+      :trap 0
+      :base-charges 1
+      :shop-cost 50
+      :tags (card-tag)
+      :name "Fast Walk"
+      :short-name "FWLK"
+    )
+    (new 'static 'card-def
+      :action (card-action card-gorilla-glue)
+      :passive 1
+      :trap 0
+      :base-charges 1
+      :shop-cost 50
+      :tags (card-tag)
+      :name "Gorilla Glue"
+      :short-name "GLUE"
+    )
+    (new 'static 'card-def
+      :action (card-action card-green-eco-consume)
+      :passive 0
+      :trap 0
+      :base-charges 3
+      :shop-cost 25
+      :tags (card-tag)
+      :name "Green Eco Heal"
+      :short-name "HEAL"
+    )
+    (new 'static 'card-def
+      :action (card-action card-green-eco-pill)
+      :passive 0
+      :trap 1
+      :base-charges 1
+      :shop-cost 0
+      :tags (card-tag)
+      :name "Eco Pill"
+      :short-name "PILL"
+    )
+    (new 'static 'card-def
+      :action (card-action card-high-jump)
+      :passive 0
+      :trap 0
+      :base-charges 6
+      :shop-cost 10
+      :tags (card-tag height)
+      :name "High Jump"
+      :short-name "HJMP"
+    )
+    (new 'static 'card-def
+      :action (card-action card-ice)
+      :passive 0
+      :trap 1
+      :base-charges 1
+      :shop-cost 0
+      :tags (card-tag)
+      :name "Ice"
+      :short-name "ICE"
+    )
+    (new 'static 'card-def
+      :action (card-action card-jump)
+      :passive 0
+      :trap 0
+      :base-charges 10
+      :shop-cost 10
+      :tags (card-tag height)
+      :name "Jump"
+      :short-name "JMP"
+    )
+    (new 'static 'card-def
+      :action (card-action card-jump-boost)
+      :passive 1
+      :trap 0
+      :base-charges 1
+      :shop-cost 50
+      :tags (card-tag)
+      :name "Jump Boost"
+      :short-name "JBST"
+    )
+    (new 'static 'card-def
+      :action (card-action card-launchpad-jump)
+      :passive 0
+      :trap 0
+      :base-charges 3
+      :shop-cost 25
+      :tags (card-tag height reach)
+      :name "Launchpad Jump"
+      :short-name "LPJP"
+    )
+    (new 'static 'card-def
+      :action (card-action card-orb-magnet)
+      :passive 1
+      :trap 0
+      :base-charges 1
+      :shop-cost 50
+      :tags (card-tag)
+      :name "Orb Magnet"
+      :short-name "OMAG"
+    )
+    (new 'static 'card-def
+      :action (card-action card-punch)
+      :passive 0
+      :trap 0
+      :base-charges 8
+      :shop-cost 10
+      :tags (card-tag attack)
+      :name "Punch"
+      :short-name "PNCH"
+    )
+    (new 'static 'card-def
+      :action (card-action card-punch-uppercut)
+      :passive 0
+      :trap 0
+      :base-charges 5
+      :shop-cost 10
+      :tags (card-tag height attack fly-break)
+      :name "Punch Uppercut"
+      :short-name "PUPR"
+    )
+    (new 'static 'card-def
+      :action (card-action card-quad-jump)
+      :passive 0
+      :trap 0
+      :base-charges 3
+      :shop-cost 50
+      :tags (card-tag height reach)
+      :name "Quad Jump"
+      :short-name "QJMP"
+    )
+    (new 'static 'card-def
+      :action (card-action card-red-eco-ground-pound)
+      :passive 0
+      :trap 0
+      :base-charges 5
+      :shop-cost 25
+      :tags (card-tag attack)
+      :name "Red Eco Pound"
+      :short-name "RGPD"
+    )
+    (new 'static 'card-def
+      :action (card-action card-red-eco-punch)
+      :passive 0
+      :trap 0
+      :base-charges 5
+      :shop-cost 25
+      :tags (card-tag attack)
+      :name "Red Eco Punch"
+      :short-name "RPCH"
+    )
+    (new 'static 'card-def
+      :action (card-action card-red-eco-spin-kick)
+      :passive 0
+      :trap 0
+      :base-charges 5
+      :shop-cost 25
+      :tags (card-tag attack)
+      :name "Red Eco Spin"
+      :short-name "RSPN"
+    )
+    (new 'static 'card-def
+      :action (card-action card-roll)
+      :passive 0
+      :trap 0
+      :base-charges 8
+      :shop-cost 10
+      :tags (card-tag)
+      :name "Roll"
+      :short-name "ROLL"
+    )
+    (new 'static 'card-def
+      :action (card-action card-roll-jump)
+      :passive 0
+      :trap 0
+      :base-charges 6
+      :shop-cost 10
+      :tags (card-tag height reach)
+      :name "Roll Jump"
+      :short-name "RJMP"
+    )
+    (new 'static 'card-def
+      :action (card-action card-snowball)
+      :passive 0
+      :trap 0
+      :base-charges 1
+      :shop-cost 25
+      :tags (card-tag attack fly-break)
+      :name "Snowball"
+      :short-name "SNBL"
+    )
+    (new 'static 'card-def
+      :action (card-action card-spin-kick)
+      :passive 0
+      :trap 0
+      :base-charges 8
+      :shop-cost 10
+      :tags (card-tag attack)
+      :name "Spin Kick"
+      :short-name "SPIN"
+    )
+    (new 'static 'card-def
+      :action (card-action card-trip)
+      :passive 0
+      :trap 1
+      :base-charges 1
+      :shop-cost 0
+      :tags (card-tag)
+      :name "Trip"
+      :short-name "TRIP"
+    )
+    (new 'static 'card-def
+      :action (card-action card-wet-feet)
+      :passive 0
+      :trap 0
+      :base-charges 5
+      :shop-cost 15
+      :tags (card-tag)
+      :name "Wet Feet"
+      :short-name "WFET"
+    )
+    (new 'static 'card-def
+      :action (card-action card-yellow-eco-shot)
+      :passive 0
+      :trap 0
+      :base-charges 10
+      :shop-cost 25
+      :tags (card-tag attack fly-break yeco)
+      :name "Yellow Eco Shot"
+      :short-name "YECO"
+    )
+    )
+  )
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Card database lookups
@@ -76,6 +401,10 @@
 (defun card-is-trap? ((action card-action))
   "Return #t if this card is a trap type."
   (!= (-> *card-db* (the int action) trap) 0))
+
+(defun card-has-tag? ((action card-action) (tag card-tag))
+  "Return #t if this card has the given tag(s) set."
+  (logtest? (-> *card-db* (the int action) tags) tag))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Random card selection
