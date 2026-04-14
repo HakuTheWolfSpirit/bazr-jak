@@ -365,7 +365,7 @@
   "deck-bomb-rain.o"
   "deck-wet-feet.o"
   "deck-select.o"
-  "deck-babak-npc.o"
+
   "draw-bitmap.o"
   "card-img-jump.o"
   "card-img-spin-kick.o"

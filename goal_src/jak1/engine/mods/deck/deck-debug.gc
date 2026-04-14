@@ -10,7 +10,7 @@
 
 ;; forward declarations (these files compile after this one)
 (define-extern deck-select-open! (function none))
-(define-extern babak-npc-spawn (function none))
+
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Debug menu callback functions
@@ -46,10 +46,6 @@
   (deck-select-open!)
   (the-as object #t))
 
-(defun-debug deck-debug-spawn-babak ((arg0 object) (arg1 object))
-  "Spawn a friendly babak NPC in front of Jak."
-  (babak-npc-spawn)
-  (the-as object #t))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Build debug menu
@@ -73,7 +69,7 @@
     (debug-menu-append-item deck-menu (new-dm-func "Print Deck" #f deck-debug-print))
     (debug-menu-append-item deck-menu (debug-menu-make-add-card-menu ctx))
     (debug-menu-append-item deck-menu (new-dm-func "Card Select Screen" #f deck-debug-open-select))
-    (debug-menu-append-item deck-menu (new-dm-func "Spawn Babak NPC" #f deck-debug-spawn-babak))
+
     (new-dm-submenu "Deckbuilder" deck-menu)))
 
 ;; Append to root debug menu
