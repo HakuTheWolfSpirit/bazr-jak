@@ -95,7 +95,7 @@
 (deftype card-def (structure)
   ((action      card-action)
    (passive     int32)         ;; 1 = passive (auto-equip on draw), 0 = active
-   (trash       int32)         ;; 1 = trash (instant effect), 0 = normal
+   (trap        int32)         ;; 1 = trap (negative instant effect), 0 = normal
    (base-charges int32)
    (shop-cost   int32)
    (name        string)

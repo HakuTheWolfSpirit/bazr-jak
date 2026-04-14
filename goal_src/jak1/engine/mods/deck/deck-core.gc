@@ -103,7 +103,7 @@
       ;; redraw (recursive, will get next non-passive or empty)
       (deck-draw-into-slot! slot-idx)
       (return 0))
-    (when (card-is-trash? (-> temp action))
+    (when (card-is-trap? (-> temp action))
       (set! (-> *deck* hand slot-idx card action) (-> temp action))
       (set! (-> *deck* hand slot-idx card charges) 1)
       (set! (-> *deck* hand slot-idx card max-charges) 1)

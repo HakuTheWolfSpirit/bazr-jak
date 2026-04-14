@@ -159,8 +159,8 @@
       (pickup-collectable! (-> *target* fact) (pickup-type eco-pill) 1.0 (the-as handle #f))
       (return 0))
 
-    ;; Other trash: consume immediately (effects TBD)
-    (when (card-is-trash? action)
+    ;; Other trap: consume immediately (effects TBD)
+    (when (card-is-trap? action)
       (deck-use-charge! slot)
       (return 0))
 
