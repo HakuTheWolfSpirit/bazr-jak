@@ -17,6 +17,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (define *deck* (new 'global 'deck-state))
+(set! (-> *deck* initialized) #f)
 (define *deckbuilder-enabled* #f)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -83,6 +84,9 @@
     (set! (-> *deck* card-count) idx))
   #t)
 
+;; deck-execute.gc (compiles after this file)
+(define-extern deck-execute-trap! (function card-action none))
+
 (define-extern deck-draw-into-slot! (function int none))
 (defun deck-draw-into-slot! ((slot-idx int))
   "Draw the next card from the deck into a hand slot. Handles passives (auto-equip + redraw)."
@@ -104,12 +108,9 @@
       (deck-draw-into-slot! slot-idx)
       (return 0))
     (when (card-is-trap? (-> temp action))
-      (set! (-> *deck* hand slot-idx card action) (-> temp action))
-      (set! (-> *deck* hand slot-idx card charges) 1)
-      (set! (-> *deck* hand slot-idx card max-charges) 1)
-      (set! (-> *deck* hand slot-idx occupied) #t)
-      (set! (-> *deck* hand slot-idx timer) 0)
-      (set! (-> *deck* hand slot-idx timer-max) 0)
+      ;; Trap cards fire immediately on draw, then redraw
+      (deck-execute-trap! (-> temp action))
+      (deck-draw-into-slot! slot-idx)
       (return 0))
     (set! (-> *deck* hand slot-idx card action) (-> temp action))
     (set! (-> *deck* hand slot-idx card charges) (-> temp charges))

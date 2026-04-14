@@ -10,6 +10,28 @@
 ;; Supports "any card in any slot" design.
 
 ;; Forward declarations: states/globals defined in card files that compile after this one
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Trap execution (called from deck-core on draw)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(defun deck-execute-trap! ((action card-action))
+  "Execute a trap card's effect immediately. Called when a trap is drawn from the deck."
+  (format 0 "Deckbuilder: trap ~S triggered on draw~%" (card-get-name action))
+  (case action
+    (((card-action card-trip))
+     (go target-load-wait))
+    (((card-action card-ice))
+     (set! (-> *deck* ice-timer) (current-time)))
+    (((card-action card-despair-trap))
+     (set! *despair-old-lang* (the int (-> *setting-control* current language)))
+     (set-language (language-enum japanese))
+     (ambient-hint-spawn "WAR-LO1B" (target-pos 0) *entity-pool* 'ambient)
+     (set! *despair-lang-restore* (+ (current-time) (seconds 0.1))))
+    (((card-action card-green-eco-pill))
+     (pickup-collectable! (-> *target* fact) (pickup-type eco-pill) 1.0 (the-as handle #f))))
+  (none))
+
+;; Forward declarations: states/globals defined in card files that compile after this one
 (define-extern target-deck-snowball (state target))
 (define-extern target-deck-cannon (state target))
 (define-extern target-deck-wet-feet-stance (state target))

@@ -2,6 +2,11 @@
 (in-package goal)
 (require "engine/ui/progress/progress.gc")
 
+;; deckbuilder
+(define-extern *deckbuilder-enabled* symbol)
+(define-extern *deck-pending-init* symbol)
+(define-extern deck-clear-state! (function none))
+
 #| Code for the progress menu in the PC port. The original code is still loaded, this just has some overriden functions. |#
 
 ;;---------------------------
@@ -2843,6 +2848,7 @@
              ((< (-> obj option-index) 4)
               (when (nonzero? (-> s5-0 file (-> obj option-index) present))
                 (sound-play "start-options")
+                (set! *deck-pending-init* #t)
                 (set! (-> *progress-state* which) (-> obj option-index))
                 (set! (-> obj next-display-state) (progress-screen memcard-loading))))
              (else (sound-play "cursor-options") (set! (-> obj next-display-state) (progress-screen invalid)))))
@@ -2954,6 +2960,8 @@
            (cond
              ((-> *progress-state* yes-no-choice)
               (set! *quit-to-title* #t)
+              (set! *deckbuilder-enabled* #f)
+              (deck-clear-state!)
               (sound-play "start-options")
               (sound-volume-off)
               (set! (-> *game-info* mode) 'play)
@@ -2961,6 +2969,7 @@
              (else (sound-play "cursor-options") (set! (-> obj next-display-state) (progress-screen invalid)))))
           (((progress-screen deck-pregame))
            (sound-play "start-options")
+           (set! *deck-pending-init* #t)
            (set! (-> obj next-display-state) (progress-screen save-game-title)))
           (((progress-screen memcard-format))
            (cond

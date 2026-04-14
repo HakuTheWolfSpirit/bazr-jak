@@ -21,6 +21,10 @@
 ;; Begin function defintions.
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+;; deck-core.gc
+(define-extern deck-init-empty! (function uint none))
+(define-extern deck-should-block-input? (function symbol))
+(define *deck-pending-init* #f)
 ;; deck-select.gc
 (define-extern deck-select-render (function none))
 ;; deck-hud.gc
@@ -34,6 +38,12 @@
   (if *show-input-display* (input-display-on) (input-display-off))
   (deck-hud-render)
   (deck-select-render)
+  (when (and *deck-pending-init*
+             *target*
+             (not *progress-process*))
+    (set! *deck-pending-init* #f)
+    (set! *deckbuilder-enabled* #t)
+    (deck-init-empty! (the uint (current-time))))
   (when *debug-segment*
     (orb-placer-maintenance))
   (none))
@@ -89,8 +99,6 @@
 
 (defun runs-on-jak-spawn ()
   ;; Code here runs every time jak spawns (loading a file new game or death)
-  ;;uncomment this to use custom music for custom levels - the function is in mod-common-functions.gc
-  ;;(process-spawn-function process music-manager-proc)
   (none))
 
 (defun runs-on-jak-death ((death-event symbol))
